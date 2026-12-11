@@ -1,0 +1,29 @@
+.manual-main { max-width: 1450px; }
+.manual-tools { padding: 1.1rem; display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin-bottom: 1rem; }
+.manual-tools label { display: grid; gap: .4rem; flex: 1 1 20rem; }
+.manual-tools input { font: inherit; border: 1px solid var(--line); padding: .6rem; border-radius: .4rem; width: 100%; }
+.manual-tools p { flex-basis: 100%; margin: 0; }
+.manual-tools .btn { display: inline-flex; align-items: center; justify-content: center; padding: .6rem .8rem; border: 1px solid #1461a9; border-radius: .4rem; background: #1461a9; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+.manual-tools .btn.secondary { background: #f4f9fe; color: #205c99; }
+.manual-layout { display: grid; grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.manual-nav { position: sticky; top: .7rem; max-height: calc(100dvh - 1.4rem); overflow: auto; padding: 1rem; }
+.manual-nav h2 { margin: 0 0 .7rem; }
+.manual-nav h3 { font-size: .88rem; color: var(--muted); margin: 1rem 0 .4rem; }
+.manual-nav a { display: block; padding: .35rem .45rem; border-radius: .3rem; line-height: 1.4; font-size: .92rem; color: #205c99; }
+.manual-nav a[aria-current="location"] { background: #e6f0fb; font-weight: bold; }
+.manual-content { min-width: 0; }
+.manual-chapter { padding: 1.3rem; margin-bottom: 1rem; scroll-margin-top: 1rem; }
+.manual-chapter h2 { border-bottom: 1px solid var(--line); padding-bottom: .6rem; margin-top: 0; }
+.manual-chapter h3 { margin-top: 1.5rem; }
+.manual-chapter h4 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; scroll-margin-top: 1rem; }
+.manual-chapter p, .manual-chapter li { line-height: 1.65; }
+.manual-chapter a { overflow-wrap: anywhere; }
+.manual-chapter code { overflow-wrap: anywhere; font-size: .9em; }
+.manual-chapter pre { overflow: auto; background: #eef5fc; padding: 1rem; border-left: 3px solid #1461a9; }
+.manual-chapter table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9rem; }
+.manual-chapter th, .manual-chapter td { border: 1px solid var(--line); padding: .6rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.manual-chapter th { background: #eef5fc; }
+.manual-chapter figure { margin: 1rem 0; }
+.manual-chapter img { width: 100%; height: auto; }
+.manual-chapter :target { background-color: #fff4e8; }
+@media (max-width: 800px) { .manual-layout { grid-template-columns: 1fr; } .manual-nav { position: static; max-height: 22rem; } .manual-chapter { padding: 1rem; } .manual-chapter table { font-size: .78rem; } }

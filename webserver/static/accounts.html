@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="Burgwaldhydro · User accounts">Burgwaldhydro · User accounts</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/stations.css">
+  <script src="/station-i18n.js" defer></script><script src="/auth-client.js" defer></script><script src="/accounts.js" defer></script>
+</head>
+<body>
+  <header class="bar"><div class="bar-inner"><a class="brand" href="/stations">Burgwaldhydro</a>
+    <label class="station-language"><span data-i18n="Language">Language</span><select id="station-language" aria-label="Language" data-i18n-aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+  </div></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow" data-i18n="Administration">Administration</p><h1 data-i18n="User accounts">User accounts</h1>
+      <p class="subtitle" data-i18n="Administrator: accounts and publication · Operator: internal editing · Viewer: internal read-only access.">Administrator: accounts and publication · Operator: internal editing · Viewer: internal read-only access.</p></div></div>
+    <p id="account-message" class="message" role="status" hidden></p>
+    <div class="inventory-layout">
+      <section class="card setup"><h2 data-i18n="Accounts">Accounts</h2><div class="inventory-scroll"><table id="account-table"><thead><tr><th data-i18n="Username">Username</th><th data-i18n="Role">Role</th><th data-i18n="Active">Active</th><th data-i18n="Last sign-in">Last sign-in</th><th></th></tr></thead><tbody></tbody></table></div></section>
+      <section class="card setup"><h2 id="account-form-title"><span data-i18n="Add account">Add account</span></h2>
+        <form id="account-form" class="login-form" method="post" action="/api/accounts/add">
+          <label><span data-i18n="Username">Username</span><input name="username" required pattern="[a-z0-9][a-z0-9_.\-]{1,39}" autocomplete="off"></label>
+          <label><span data-i18n="Role">Role</span><select name="role"><option value="viewer" data-i18n="Viewer · internal read only">Viewer · internal read only</option><option value="operator" data-i18n="Operator · internal editing">Operator · internal editing</option><option value="admin" data-i18n="Administrator">Administrator</option></select></label>
+          <label><span data-i18n="Temporary password">Temporary password</span><input name="password" type="password" minlength="12" maxlength="256" required autocomplete="new-password"></label>
+          <label class="checkbox-label"><input name="active" type="checkbox" checked><span data-i18n="Active account">Active account</span></label>
+          <p class="detail-hint" data-i18n="A new or reset password must be changed on the account's next sign-in. Disabling an account ends its sessions.">A new or reset password must be changed on the account's next sign-in. Disabling an account ends its sessions.</p>
+          <button class="button primary" type="submit" data-i18n="Save account">Save account</button><button id="new-account" class="button secondary" type="button" data-i18n="New account">New account</button>
+        </form>
+      </section>
+    </div>
+    <section class="card setup login-monitor" id="login-monitor" aria-labelledby="activity-title">
+      <h2 id="activity-title" data-i18n="Sign-in monitor">Sign-in monitor</h2>
+      <p id="activity-coverage" class="detail-hint"></p>
+      <div class="monitor-controls"><label><span data-i18n="User">User</span><select id="activity-user"><option value="" data-i18n="All accounts">All accounts</option></select></label>
+        <button id="activity-refresh" class="button secondary" data-i18n="Refresh">Refresh</button>
+      </div>
+      <p id="activity-error" class="message error" role="alert" hidden></p>
+      <div class="inventory-scroll"><table id="activity-table"><caption class="sr-only" data-i18n="Successful sign-ins, newest first">Successful sign-ins, newest first</caption><thead><tr><th data-i18n="User">User</th><th data-i18n="Time (Europe/Berlin)">Time (Europe/Berlin)</th><th data-i18n="Role at sign-in">Role at sign-in</th><th data-i18n="Event">Event</th></tr></thead><tbody></tbody></table></div>
+      <p id="activity-empty" class="detail-hint" hidden data-i18n="No recorded sign-ins for this selection.">No recorded sign-ins for this selection.</p>
+      <button id="activity-older" class="button secondary" disabled data-i18n="Older entries">Older entries</button>
+    </section>
+  </main>
+  <dialog id="delete-account-dialog" aria-labelledby="delete-account-title">
+    <form method="dialog" class="setup">
+      <h2 id="delete-account-title" data-i18n="Delete account">Delete account</h2>
+      <p id="delete-account-description"></p>
+      <p data-i18n="Access and existing sessions will be removed. Recorded sign-in history is retained.">Access and existing sessions will be removed. Recorded sign-in history is retained.</p>
+      <div class="detail-actions"><button class="button secondary" value="cancel" data-i18n="Cancel">Cancel</button><button id="confirm-delete-account" class="button primary" value="delete" data-i18n="Delete account">Delete account</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

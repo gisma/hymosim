@@ -1,0 +1,39 @@
+version = 1
+SPDX-PackageName = "HyMoSim"
+SPDX-PackageSupplier = "Chris Reudenbach"
+
+[[annotations]]
+path = ["hymosim/**", "analysis/**", "spec/**", "station_management/**", "webserver/**", "install/**", "scripts/**", "MANIFEST.in", "pyproject.toml", ".gitignore"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = ["*.md", "**/*.md", "docs/**/*.svg", "licensing/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["docs/manual/*.py", "docs/manual/*.mjs"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = "docs/manual/print.css"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "AGPL-3.0-or-later OR CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["CITATION.cff", ".zenodo.draft.json", "REUSE.toml", "LICENSES/manifest.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "PUBLICATION_STATUS.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Chris Reudenbach"
+SPDX-License-Identifier = "CC0-1.0"

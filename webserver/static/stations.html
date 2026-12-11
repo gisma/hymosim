@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="Burgwaldhydro · Station hardware">Burgwaldhydro · Station hardware</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/stations.css">
+  <script src="/station-i18n.js" defer></script>
+  <script src="/auth-client.js" defer></script>
+  <script src="/stations-map.js" defer></script>
+  <script src="/stations.js" defer></script>
+</head>
+<body>
+  <header class="bar"><div class="bar-inner">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">≈</span>Burgwaldhydro</a>
+    <label class="station-language"><span data-i18n="Language">Language</span><select id="station-language" aria-label="Language" data-i18n-aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    <nav aria-label="Workspace" data-i18n-aria-label="Workspace"><a href="/"><span data-i18n="Hydrological workspace">Hydrological workspace</span></a><a href="/stations" aria-current="page"><span data-i18n="Station hardware">Station hardware</span></a><a href="/#network"><span data-i18n="Monitoring network">Monitoring network</span></a><a href="/#pipeline"><span data-i18n="Data status">Data status</span></a></nav>
+  </div></header>
+  <main>
+    <div class="preview-notice" id="preview-notice" hidden><strong><span data-i18n="Synthetic preview">Synthetic preview</span></strong><span><span data-i18n="All records are examples. Changes stay in this temporary preview.">All records are examples. Changes stay in this temporary preview.</span></span></div>
+    <div class="intro"><div><p class="eyebrow"><span data-i18n="Field equipment · Sites · Deployment history">Field equipment · Sites · Deployment history</span></p>
+      <h1><span data-i18n="Station hardware">Station hardware</span></h1><p class="subtitle"><span data-i18n="Keep track of your instruments, where they are, and when they moved.">Keep track of your instruments, where they are, and when they moved.</span></p></div>
+      <span class="local-label"><span data-i18n="Local operator workspace">Local operator workspace</span></span>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <section class="card setup" id="setup" hidden><h2><span data-i18n="Start your hardware inventory">Start your hardware inventory</span></h2>
+      <p><span data-i18n="Create an empty registry in this workspace&#x27;s data directory. You can then add equipment and sites; no receiver or data connection is required.">Create an empty registry in this workspace's data directory. You can then add equipment and sites; no receiver or data connection is required.</span></p>
+      <button class="button primary" id="initialise"><span data-i18n="Create empty registry">Create empty registry</span></button>
+    </section>
+    <section class="summary-grid" aria-label="Inventory overview" data-i18n-aria-label="Inventory overview">
+      <div class="card metric"><span><span data-i18n="Devices">Devices</span></span><strong id="count-devices">—</strong><small><span data-i18n="Hardware records · verify identity">Hardware records · verify identity</span></small></div>
+      <div class="card metric"><span><span data-i18n="Sites">Sites</span></span><strong id="count-sites">—</strong><small><span data-i18n="Planning and actual locations">Planning and actual locations</span></small></div>
+      <div class="card metric"><span><span data-i18n="Current deployments">Current deployments</span></span><strong id="count-current">—</strong><small><span data-i18n="Equipment at a recorded site">Equipment at a recorded site</span></small></div>
+      <div class="card metric"><span><span data-i18n="Needs attention">Needs attention</span></span><strong id="count-attention">—</strong><small><span data-i18n="Flagged for checking or repair">Flagged for checking or repair</span></small></div>
+    </section>
+    <section class="card station-map-card" aria-label="Interactive inventory map" data-i18n-aria-label="Interactive inventory map">
+      <header class="map-heading"><div><h2><span data-i18n="Sites and equipment">Sites and equipment</span></h2><p id="map-summary"><span data-i18n="Positions are loading.">Positions are loading.</span></p></div>
+        <div class="map-options"><label><span data-i18n="Base map">Base map</span><select id="station-basemap"><option value="osm">OpenStreetMap</option><option value="osm-grey" data-i18n="OpenStreetMap · grey">OpenStreetMap · grey</option><option value="topo">OpenTopoMap</option><option value="none" data-i18n="Coordinate grid · offline">Coordinate grid · offline</option></select></label>
+        <label><span data-i18n="Labels">Labels</span><select id="station-labels"><option value="auto" data-i18n="On hover / selection">On hover / selection</option><option value="code" data-i18n="Station codes">Station codes</option><option value="name" data-i18n="Site names">Site names</option><option value="none" data-i18n="None">None</option></select></label></div>
+      </header>
+      <div id="station-map" class="station-map"><canvas id="station-map-canvas" tabindex="0" aria-label="Site map. Drag to pan; use the mouse wheel or plus and minus keys to zoom." data-i18n-aria-label="Site map. Drag to pan; use the mouse wheel or plus and minus keys to zoom."></canvas>
+        <div id="station-map-markers"></div>
+        <div class="station-map-controls"><button id="station-map-in" aria-label="Zoom in" data-i18n-aria-label="Zoom in">+</button><button id="station-map-out" aria-label="Zoom out" data-i18n-aria-label="Zoom out">−</button><button id="station-map-fit"><span data-i18n="Fit sites">Fit sites</span></button></div>
+        <output id="station-map-position"></output><a id="station-map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden><span data-i18n="© OpenStreetMap contributors">© OpenStreetMap contributors</span></a>
+      </div>
+      <div class="device-group-legend" id="station-device-legend" aria-label="Device groups" data-i18n-aria-label="Device groups"></div>
+      <p class="device-group-note" data-i18n="Color indicates the device group; segments indicate multiple groups. Hover for planning, deployment and site verification details.">Color indicates the device group; segments indicate multiple groups. Hover for planning, deployment and site verification details.</p>
+      <div class="map-legend">
+        <button id="show-unlocated" class="text-button"><span data-i18n="Show devices without a location">Show devices without a location</span></button></div>
+    </section>
+    <div class="review-bar"><span id="review-summary"></span><label><input id="review-only" type="checkbox"><span data-i18n="Show records to complete">Show records to complete</span></label></div>
+    <div class="inventory-layout">
+      <section class="card inventory-card">
+        <div class="inventory-tabs" role="tablist" aria-label="Registry records" data-i18n-aria-label="Registry records">
+          <button role="tab" id="tab-devices" aria-controls="inventory-panel" aria-selected="true" data-table="devices"><span data-i18n="Devices">Devices</span></button>
+          <button role="tab" id="tab-sites" aria-controls="inventory-panel" aria-selected="false" data-table="sites" tabindex="-1"><span data-i18n="Sites">Sites</span></button>
+          <button role="tab" id="tab-deployments" aria-controls="inventory-panel" aria-selected="false" data-table="deployments" tabindex="-1"><span data-i18n="Deployments">Deployments</span></button>
+          <button role="tab" id="tab-stations" aria-controls="inventory-panel" aria-selected="false" data-table="stations" tabindex="-1"><span data-i18n="Stations">Stations</span></button>
+          <button role="tab" id="tab-streams" aria-controls="inventory-panel" aria-selected="false" data-table="streams" tabindex="-1"><span data-i18n="Data sources">Data sources</span></button>
+          <button role="tab" id="tab-assignments" aria-controls="inventory-panel" aria-selected="false" data-table="assignments" tabindex="-1"><span data-i18n="Measurement assignments">Measurement assignments</span></button>
+        </div>
+        <div role="tabpanel" id="inventory-panel" aria-labelledby="tab-devices">
+          <div class="inventory-toolbar"><label class="search-label"><span class="sr-only"><span data-i18n="Search records">Search records</span></span>
+            <input id="search" type="search" placeholder="Search name, model or inventory ID…" autocomplete="off" data-i18n-placeholder="Search name, model or inventory ID…"></label>
+            <button class="button primary" id="add-record" disabled><span data-i18n="Add device">Add device</span></button></div>
+          <p class="table-description" id="table-description"><span data-i18n="Sensors, loggers, radio nodes and gateways, regardless of manufacturer.">Sensors, loggers, radio nodes and gateways, regardless of manufacturer.</span></p>
+          <div class="inventory-scroll"><table id="records"><caption class="sr-only" id="table-caption"><span data-i18n="Devices">Devices</span></caption><thead></thead><tbody></tbody></table></div>
+          <div class="empty-state" id="empty-state" hidden><h3><span data-i18n="No devices yet">No devices yet</span></h3><p><span data-i18n="Add your first piece of equipment. You can record its installation later.">Add your first piece of equipment. You can record its installation later.</span></p></div>
+          <div class="inventory-footer"><span id="record-count"><span data-i18n="Loading inventory…">Loading inventory…</span></span><button class="text-button" id="refresh"><span data-i18n="Refresh">Refresh</span></button></div>
+        </div>
+      </section>
+      <aside class="card detail-card" aria-label="Selected record" data-i18n-aria-label="Selected record"><div id="record-detail"><p class="eyebrow"><span data-i18n="Equipment record">Equipment record</span></p>
+        <h2><span data-i18n="Select a device">Select a device</span></h2><p class="detail-hint"><span data-i18n="Open a record to see its location, installation history and field notes.">Open a record to see its location, installation history and field notes.</span></p>
+      </div></aside>
+    </div>
+    <p class="boundary-note"><span data-i18n="LoRaWAN gateways have their own equipment records and locations. Receiving a sensor&#x27;s signal does not create a fixed sensor–gateway assignment.">LoRaWAN gateways have their own equipment records and locations. Receiving a sensor's signal does not create a fixed sensor–gateway assignment.</span></p>
+    <noscript><p class="message error"><span data-i18n="Enable JavaScript to view and edit the station registry.">Enable JavaScript to view and edit the station registry.</span></p></noscript>
+  </main>
+  <dialog id="record-dialog" aria-labelledby="dialog-title">
+    <form id="record-form"><header class="dialog-header"><div><p class="eyebrow" id="dialog-eyebrow"><span data-i18n="Hardware inventory">Hardware inventory</span></p><h2 id="dialog-title"><span data-i18n="Add device">Add device</span></h2></div>
+      <button type="button" class="close-button" id="close-dialog" aria-label="Close form" data-i18n-aria-label="Close form">×</button></header>
+      <p id="form-description" class="form-description"></p>
+      <div id="form-fields" class="form-grid"></div>
+      <p id="form-error" class="message error" role="alert" hidden></p>
+      <footer class="dialog-footer"><span><span data-i18n="Required fields are marked *">Required fields are marked *</span></span><div><button type="button" class="button secondary" id="cancel-dialog"><span data-i18n="Cancel">Cancel</span></button>
+        <button type="submit" class="button primary" id="save-record"><span data-i18n="Save device">Save device</span></button></div></footer>
+    </form>
+  </dialog>
+</body>
+</html>

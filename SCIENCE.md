@@ -1,0 +1,70 @@
+# HyMoSim scientific scope
+
+HyMoSim is a workflow framework designed for reuse in other catchments. It integrates
+sources and external models; it is not itself a universal calibrated hydrological
+model. Regional assumptions and validation belong to the selected application.
+The first reference is BurgwaldHydro (private regional application).
+
+## Quantities and evidence
+
+Distinguish observations, derived quantities, simulations and forecasts. Store
+units, interval/issue/validity times, CRS/grid support, spatial/temporal coverage,
+dataset identifiers and provenance where they affect the calculation. A registered
+source, available directory, passing budget or HTTP response does not prove complete
+input coverage, a verified field installation or agreement with observations.
+
+Physical instrument positions, reviewed observation assignments, model-reference
+sites, snapped calculation cells and catchments are separate objects. Unknown
+positions remain unknown. Device suffixes or gateway reception do not establish
+sensor deployment. Stage derivation requires reviewed assignments, relevant datum
+geometry and validity; calendar-day inventory dates do not establish exact sensing
+times. Observed discharge/rating validation is not implemented.
+
+## Rainfall and forcing
+
+The independent adapter supplies public DWD station, radar and ICON products through
+small exported interfaces. Preserve product-specific units, interval conventions,
+source grid and issue time. Depth-to-rate conversion uses the represented interval;
+fine display grids do not create source-scale information. The operational ICON
+consumer requires 193 cumulative values at 15-minute leads over 48 h, giving 192
+depths, and checks bundle identity, payload, time, units and grid order.
+
+Native-triangle overlap supports area-weighted charts. Model-cell assignment and
+five-minute forcing use a different spatial operation. These roles must not be
+presented as interchangeable measurements. Gross rainfall precedes infiltration;
+effective rainfall is the prepared model forcing after the selected losses.
+
+## Implemented infiltration and hydraulic routing
+
+The current Itzi workflow can use spatial Green-Ampt rainfall preprocessing or a
+constant-capacity comparison, including zero. The test pulse has zero infiltration.
+The implemented Green-Ampt branch removes rainfall losses before hydraulic routing;
+it does not implement run-on reinfiltration, soil redistribution, groundwater,
+evapotranspiration or a continuous soil-water balance.
+
+Prepared products record conductivity, suction-deficit and imperviousness parameters.
+The initial moisture proxy and regional texture/roughness mappings are provisional.
+An ordinary event starts cumulative infiltration at the selected window; a subset
+of a prepared effective-rain product retains its preceding infiltration history.
+The hydraulic solver applies no second Green-Ampt loss. Parameter rasters are not
+maps of actual infiltrated water or measured current soil moisture.
+
+Itzi routes surface water over the prepared terrain, initial state and boundaries.
+An inventory culvert is not automatically an active hydraulic structure. A closed
+water budget with zero outlet discharge requires interpretation of rainfall,
+losses and outlet configuration; budget closure alone is not validation.
+
+## Time scales and result interpretation
+
+Solver maximum step, saved hydraulic frames and presentation intervals are separate.
+The default maximum solver step is 0.25 s; hydraulic/rainfall artifacts can retain five-minute
+support. Display offers 15 min, 30 min, 1 h and 24 h: rainfall layers sum represented
+intervals, hydraulic maps are snapshots, and whole-run rain/infiltration totals are
+static. Aggregating display does not change model equations or recompute routing.
+
+Continuous GR5H, CMF, HBV-light, calibrated observed-flow evaluation and additional
+sensor readers remain planned where recorded. Reuse in another catchment requires
+source coverage, explicit regional parameters, consistent interfaces and appropriate
+scientific evaluation. An independent real-catchment transfer remains to be demonstrated.
+See the regional source/literature catalog (private regional application)
+and [the model matrix (implemented and planned)](analysis/modelling/MODEL_MATRIX.md).

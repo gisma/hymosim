@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="DWD ICON-D2 · Burgwaldhydro">DWD ICON-D2 · Burgwaldhydro</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/stations.css"><link rel="stylesheet" href="/model-display.css">
+<script src="/station-i18n.js" defer></script><script src="/model-display.js" defer></script><script src="/weather.js" defer></script>
+</head><body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="/public">Burgwaldhydro</a>
+<nav><a href="/public" data-i18n="Public station catalog">Public station catalog</a><a href="/models?view=forecast" data-i18n="Public model results">Public model results</a></nav>
+<label class="help-language"><span data-i18n="Language">Language</span><select id="station-language">
+<option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select></label>
+</div></header>
+<main>
+<div class="intro"><div><h1 data-i18n="ICON-D2 precipitation forecast">ICON-D2 precipitation forecast</h1>
+<p class="subtitle" data-i18n="DWD precipitation for Rotes Wasser and Bentreff, every 15 minutes for 48 hours.">DWD precipitation for Rotes Wasser and Bentreff, every 15 minutes for 48 hours.</p></div></div>
+<section class="card setup">
+<h2 data-i18n="Latest complete DWD run">Latest complete DWD run</h2>
+<p id="weather-status" role="status" data-i18n="Loading forecast status.">Loading forecast status.</p>
+<dl class="kv" id="weather-times" hidden>
+<dt data-i18n="Model start">Model start</dt><dd><time id="weather-run"></time></dd>
+<dt data-i18n="Valid until">Valid until</dt><dd><time id="weather-until"></time></dd>
+</dl>
+<p id="weather-download" hidden><a class="button" id="weather-download-link" data-i18n="Download forecast (ZIP)">Download forecast (ZIP)</a></p>
+<p id="weather-previous" hidden><a id="weather-previous-link" data-i18n="Download previous complete run (ZIP)">Download previous complete run (ZIP)</a> · <time id="weather-previous-time"></time></p>
+<details>
+<summary data-i18n="How to read this forecast">How to read this forecast</summary>
+<p data-i18n="The latest complete run remains available while a newer run is incomplete. Check the status for freshness. The preceding complete run has a separate ZIP download.">The latest complete run remains available while a newer run is incomplete. Check the status for freshness. The preceding complete run has a separate ZIP download.</p>
+<p data-i18n="The charts show gross precipitation in millimetres, averaged over each catchment by the area covered by each native DWD grid cell. The cumulative chart adds the intervals from the start of the selected run. Use the slider to read each 15-minute interval in UTC.">The charts show gross precipitation in millimetres, averaged over each catchment by the area covered by each native DWD grid cell. The cumulative chart adds the intervals from the start of the selected run. Use the slider to read each 15-minute interval in UTC.</p>
+</details>
+</section>
+<section class="card setup" id="weather-series" hidden>
+<h2 data-i18n="Precipitation in the catchments">Precipitation in the catchments</h2>
+<p id="weather-series-status" role="status" hidden></p>
+<div id="weather-plots" hidden>
+<ul class="legend" id="weather-series-legend"></ul>
+<canvas class="plot" id="weather-depth-plot" width="900" height="230" role="img" aria-label="Precipitation per 15 minutes" data-i18n-aria-label="Precipitation per 15 minutes"></canvas>
+<canvas class="plot" id="weather-sum-plot" width="900" height="230" role="img" aria-label="Cumulative precipitation" data-i18n-aria-label="Cumulative precipitation"></canvas>
+<label for="weather-interval" data-i18n="Forecast interval">Forecast interval</label>
+<input id="weather-interval" type="range" min="0" max="191" value="0">
+<p id="weather-interval-readout" aria-live="polite"></p>
+</div>
+</section>
+<section class="card setup">
+<h2 data-i18n="Recent DWD runs">Recent DWD runs</h2>
+<table id="weather-runs" hidden><thead><tr>
+<th scope="col" data-i18n="Model start">Model start</th>
+<th scope="col" data-i18n="Status">Status</th>
+<th scope="col" data-i18n="Verified time steps">Verified time steps</th>
+</tr></thead><tbody></tbody></table>
+<p><a href="/api/public/weather/icon-d2" data-i18n="API status (JSON)">API status (JSON)</a></p>
+<p data-i18n="Data source: Deutscher Wetterdienst, ICON-D2 Open Data.">Data source: Deutscher Wetterdienst, ICON-D2 Open Data.</p>
+<p><a href="https://www.dwd.de/copyright" data-i18n="DWD terms of use">DWD terms of use</a></p>
+</section>
+</main></body></html>

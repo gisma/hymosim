@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="Burgwaldhydro · Workspace">Burgwaldhydro · Workspace</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/model-display.css">
+</head>
+<body>
+<header class="bar"><div class="bar-inner">
+  <a class="brand" href="/"><span class="brand-icon">≈</span>Burgwaldhydro</a>
+  <div class="workspace-help-tools">
+    <a class="overview-trigger" href="/help"><span data-i18n="Documentation and help">Documentation and help</span></a>
+    <a class="overview-trigger" href="/stations"><span data-i18n="Station hardware">Station hardware</span></a>
+    <button type="button" class="overview-trigger" data-help-open="overview" aria-haspopup="dialog" aria-controls="field-help"><span data-i18n="Workflow overview">Workflow overview</span></button>
+    <div class="help-language"><label for="station-language"><span data-i18n="Language">Language</span></label>
+      <select id="station-language" data-language-chooser data-help="language">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+      </select>
+    </div>
+  </div>
+</div></header>
+<main>
+  <div class="intro"><div><p class="eyebrow"><span data-i18n="Rainfall · Simulation · Analysis · Monitoring">Rainfall · Simulation · Analysis · Monitoring</span></p><h1><span data-i18n="Burgwald workspace">Burgwald workspace</span></h1>
+    <p class="subtitle"><span data-i18n="Prepare rainfall events from DWD data, run Itzï, read the results. The page queues work; the analysis worker executes it.">Prepare rainfall events from DWD data, run Itzï, read the results. The page queues work; the analysis worker executes it.</span></p></div>
+    <div class="casebar"><label><span data-i18n="Catchment">Catchment</span><select id="case" data-help="catchment"></select></label><p class="muted" id="case-note"></p><p id="outlet-note"></p></div></div>
+
+  <div class="tabs" role="tablist">
+    <a href="/stations"><span data-i18n="Station management">Station management</span></a>
+    <button role="tab" data-tab="catchment" aria-selected="true"><span data-i18n="1 · Catchment">1 · Catchment</span></button>
+    <button role="tab" data-tab="events" aria-selected="false"><span data-i18n="2 · Rainfall events">2 · Rainfall events</span></button>
+    <button role="tab" data-tab="simulate" aria-selected="false"><span data-i18n="3 · Set up a run">3 · Set up a run</span></button>
+    <button role="tab" data-tab="runs" aria-selected="false"><span data-i18n="4 · Runs and results">4 · Runs and results</span></button>
+    <button role="tab" data-tab="compare" aria-selected="false"><span data-i18n="5 · Compare runs">5 · Compare runs</span></button>
+    <button role="tab" data-tab="network" aria-selected="false"><span data-i18n="Monitoring network">Monitoring network</span></button>
+    <button role="tab" data-tab="pipeline" aria-selected="false"><span data-i18n="Data status">Data status</span></button>
+  </div>
+
+  <!-- ============================================================ catchment -->
+  <section class="panel" id="tab-catchment">
+    <div class="card" style="margin-bottom:1.1rem"><header class="card-heading"><div><h2><span data-i18n="Catchment map">Catchment map</span></h2><p id="cat-map-note"><span data-i18n="Click a catchment to select it. Green: prepared · amber dashed: review flag open · grey: not prepared.">Click a catchment to select it. Green: prepared · amber dashed: review flag open · grey: not prepared.</span></p></div></header>
+      <div class="mapbox"><canvas id="cat-map" width="900" height="620"></canvas><div class="mapctl"><button data-z="in">+</button><button data-z="out">−</button><button data-z="reset">⤢</button></div><div class="maphint"><span data-i18n="Scroll to zoom · drag to pan · click to select">Scroll to zoom · drag to pan · click to select</span></div><div class="maptip"></div></div>
+      <div class="legend" style="padding:.5rem 1.3rem"><span><i style="background:#dff3e6;border:2px solid #17603a"></i><span data-i18n="prepared">prepared</span></span><span><i style="background:#fff1d6;border:2px dashed #b07800"></i><span data-i18n="review flag open">review flag open</span></span><span><i style="background:#e6edf5;border:2px solid #8aa3bd"></i><span data-i18n="not prepared">not prepared</span></span><span><i style="background:#145da655;border:2px solid #145da6"></i><span data-i18n="selected">selected</span></span><span><i style="background:#12253d"></i><span data-i18n="outlet site">outlet site</span></span></div></div>
+    <div class="card" style="margin-bottom:1.1rem"><header class="card-heading"><div><h2><span data-i18n="Catchments">Catchments</span></h2><p><span data-i18n="Start here: choose the catchment that all following steps use. One hydraulic case per delineated outlet. A catchment with review flags can be prepared once it has been released with a reason; preparing builds the domain, the model case and its layers (several minutes, run by the worker).">Start here: choose the catchment that all following steps use. One hydraulic case per delineated outlet. A catchment with review flags can be prepared once it has been released with a reason; preparing builds the domain, the model case and its layers (several minutes, run by the worker).</span></p></div><button class="btn secondary" id="cat-refresh"><span data-i18n="Refresh">Refresh</span></button></header>
+      <div class="pad" style="overflow:auto"><table class="data" id="cat-table"><thead><tr><th><span data-i18n="Station">Station</span></th><th><span data-i18n="Watercourse">Watercourse</span></th><th class="num"><span data-i18n="Area (km²)">Area (km²)</span></th><th><span data-i18n="Review">Review</span></th><th><span data-i18n="Status">Status</span></th><th></th></tr></thead><tbody></tbody></table><p class="muted" id="cat-status"></p></div></div>
+  </section>
+
+  <!-- ============================================================ events -->
+  <section class="panel" id="tab-events" hidden>
+    <div class="grid2">
+      <div class="stack">
+        <div class="card"><header class="card-heading"><div><h2><span data-i18n="Standard day">Standard day</span></h2><p id="sd-title">—</p></div></header>
+          <div class="pad"><p class="muted" id="sd-purpose"></p>
+            <div class="row" style="margin-top:.8rem"><button class="btn secondary" id="sd-prepare" data-help="standard-prepare"><span data-i18n="Prepare rainfall products">Prepare rainfall products</span></button></div>
+            <p class="muted" id="sd-status" style="margin-top:.5rem"></p>
+            <div class="sdmodels">
+              <div class="sdmodel"><h3>Itzï</h3><p class="muted" id="sd-itzi"></p><button class="btn" data-sd="itzi" data-help="standard-run" disabled><span data-i18n="Run Itzï standard day">Run Itzï standard day</span></button></div>
+            </div></div></div>
+        <form class="card" id="ev-form"><header class="card-heading"><div><h2><span data-i18n="Fetch and prepare an event">Fetch and prepare an event</span></h2><p><span data-i18n="Any past period up to three days. Times in UTC, aligned to five minutes.">Any past period up to three days. Times in UTC, aligned to five minutes.</span></p></div></header>
+          <div class="pad steps">
+            <div class="step"><h3><span data-i18n="Period (UTC)">Period (UTC)</span></h3>
+              <div class="row"><label><span data-i18n="Start">Start</span><input type="datetime-local" name="start" step="300" data-help="event-start" required></label><label><span data-i18n="End">End</span><input type="datetime-local" name="end" step="300" data-help="event-end" required></label></div></div>
+            <div class="step"><h3><span data-i18n="Source">Source</span></h3>
+              <div class="choice">
+                <label><span><input type="radio" name="source" value="stations" data-help="source-stations" checked><span data-i18n="DWD stations, 5 min">DWD stations, 5 min</span></span><small><span data-i18n="Point measurements interpolated to the 10 m case grid.">Point measurements interpolated to the 10 m case grid.</span></small></label>
+                <label><span><input type="radio" name="source" value="radar" data-help="source-radar"><span data-i18n="RADOLAN YW, 5 min">RADOLAN YW, 5 min</span></span><small><span data-i18n="Quasi gauge-adjusted 1 km radar composite, remapped to 10 m.">Quasi gauge-adjusted 1 km radar composite, remapped to 10 m.</span></small></label>
+                <label><span><input type="radio" name="source" value="icon_archive" data-help="source-icon-archive"><span data-i18n="ICON-D2, own archive">ICON-D2, own archive</span></span><small><span data-i18n="Forecast +15 to +180 min of each run, 15-min sums, ~2 km triangles; from 1 Dec 2026.">Forecast +15 to +180 min of each run, 15-min sums, ~2 km triangles; from 1 Dec 2026.</span></small></label>
+                <label><span><input type="radio" name="source" value="icon_openmeteo" data-help="source-icon-openmeteo"><span data-i18n="ICON-D2, Open-Meteo">ICON-D2, Open-Meteo</span></span><small><span data-i18n="Chained short-range forecast, hourly sums, ~2 km; from 24 Nov 2022.">Chained short-range forecast, hourly sums, ~2 km; from 24 Nov 2022.</span></small></label>
+              </div></div>
+            <div class="step"><h3><span data-i18n="Method">Method</span></h3>
+              <div class="row"><label><span data-i18n="Method">Method</span><select name="method" id="ev-method" data-help="method"></select></label><span id="ev-params" class="row"></span></div></div>
+            <div class="step"><h3><span data-i18n="Run">Run</span></h3>
+              <label class="muted" id="ev-fetch"><input type="checkbox" name="fetch" data-help="fetch" checked> <span data-i18n="Fetch the data for this period first">Fetch the data for this period first</span></label>
+              <div class="row" style="margin-top:.6rem"><button class="btn" type="submit" data-help="event-prepare"><span data-i18n="Fetch and prepare">Fetch and prepare</span></button></div>
+              <p class="muted" id="ev-status"></p></div>
+          </div></form>
+      </div>
+      <div class="stack">
+        <div class="card"><header class="card-heading"><div><h2><span data-i18n="Prepared rainfall products">Prepared rainfall products</span></h2><p><span data-i18n="Select products to compare their catchment rainfall and, for station methods, the leave-one-station-out error.">Select products to compare their catchment rainfall and, for station methods, the leave-one-station-out error.</span></p></div><button class="btn secondary" id="ev-refresh"><span data-i18n="Refresh">Refresh</span></button></header>
+          <div class="pad" style="overflow:auto"><table class="data" id="ev-table"><thead><tr><th><span class="help-heading" data-help="rainfall-compare"><span data-i18n="Compare">Compare</span></span></th><th><span data-i18n="Event (UTC)">Event (UTC)</span></th><th><span data-i18n="Source · method">Source · method</span></th><th class="num"><span data-i18n="Rain (mm)">Rain (mm)</span></th><th class="num"><span data-i18n="Volume (m³)">Volume (m³)</span></th><th class="num"><span class="help-heading" data-help="cross-validation"><span data-i18n="LOO RMSE">LOO RMSE</span></span></th><th class="num"><span data-i18n="LOO bias">LOO bias</span></th><th></th></tr></thead><tbody></tbody></table>
+            <p class="muted" style="margin-top:.5rem"><span data-i18n="LOO: each station left out in turn and predicted from the others, every rainy 5-min interval (mm / 5 min). Lower RMSE = better reproduction of unseen gauges. Not available for radar.">LOO: each station left out in turn and predicted from the others, every rainy 5-min interval (mm / 5 min). Lower RMSE = better reproduction of unseen gauges. Not available for radar.</span></p></div></div>
+        <div class="card"><header class="card-heading"><div><h2><span data-i18n="Catchment rainfall">Catchment rainfall</span></h2><p id="ev-chart-note"><span data-i18n="Mean over the active cells of the case, per 5 minutes.">Mean over the active cells of the case, per 5 minutes.</span></p></div></header>
+          <div class="pad"><canvas class="plot" id="ev-hyeto" width="1000" height="230"></canvas><div class="legend" id="ev-legend"></div>
+            <canvas class="plot" id="ev-cum" width="1000" height="180" style="height:180px"></canvas></div></div>
+        <div class="card"><header class="card-heading"><div><h2 id="ev-map-title"><span data-i18n="Rain field">Rain field</span></h2><p id="ev-map-note"><span data-i18n="Open a product with “Map”.">Open a product with “Map”.</span></p></div></header>
+          <div class="mapbox"><canvas id="ev-map" width="813" height="750"></canvas><div class="mapctl"><button data-z="in" title="Zoom in" data-i18n-title="Zoom in">+</button><button data-z="out" title="Zoom out" data-i18n-title="Zoom out">−</button><button data-z="reset" title="Whole catchment" data-i18n-title="Whole catchment">⤢</button></div><div class="maphint"><span data-i18n="Scroll to zoom · drag to pan · double-click to reset">Scroll to zoom · drag to pan · double-click to reset</span></div><div class="maptip"></div></div>
+          <div class="timebar"><button class="btn secondary" id="ev-play">▶</button><input type="range" id="ev-time" min="0" max="0" value="0" aria-label="Rainfall interval" data-help="event-frame" data-i18n-aria-label="Rainfall interval"><strong id="ev-time-label">—</strong></div>
+          <div class="scale" id="ev-scale"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ run setup -->
+  <section class="panel" id="tab-simulate" hidden>
+    <div class="grid2 wide-left">
+      <form class="card" id="recipe"><header class="card-heading"><div><h2><span data-i18n="Set up a run">Set up a run</span></h2><p><span data-i18n="One model per run. Choose the model first; only its own settings are shown.">One model per run. Choose the model first; only its own settings are shown.</span></p></div></header>
+        <div class="pad steps">
+          <div class="step"><h3><span data-i18n="Model">Model</span></h3>
+            <div class="choice">
+              <label><span><input type="radio" name="model" value="itzi" data-help="model" checked>Itzï 26.6</span><small><span data-i18n="2D surface flow on the 10 m grid.">2D surface flow on the 10 m grid.</span></small></label>
+            </div></div>
+          <div class="step"><h3><span data-i18n="Rainfall">Rainfall</span></h3>
+            <div class="row"><label><span data-i18n="Rainfall product">Rainfall product</span><select id="rc-product" name="product" data-help="rainfall-product"></select></label></div>
+            <div class="row" id="rc-window" style="margin-top:.6rem"><label><span data-i18n="First interval">First interval</span><select name="event_start" id="rc-start" data-help="first-interval"></select></label><label><span data-i18n="Intervals of 5 min">Intervals of 5 min</span><input name="event_steps" id="rc-steps" type="number" min="1" step="1" value="24" data-help="interval-count"></label><span class="muted" id="rc-window-note"></span></div>
+            <div class="row" id="rc-pulse" style="margin-top:.6rem" hidden><label><span data-i18n="Intensity (mm/h)">Intensity (mm/h)</span><input name="intensity" type="number" min="0.1" max="150" step="0.1" value="20" data-help="intensity"></label><label><span data-i18n="Rain (min)">Rain (min)</span><input name="rain_minutes" type="number" min="5" max="120" step="5" value="30" data-help="rain-duration"></label><label><span data-i18n="Dry follow-up (min)">Dry follow-up (min)</span><input name="dry_minutes" type="number" min="0" max="120" step="5" value="30" data-help="dry-duration"></label></div></div>
+          <div class="step"><h3 id="rc-model-title"><span data-i18n="Itzï settings">Itzï settings</span></h3>
+            <div class="row"><label id="rc-infiltration-method"><span data-i18n="Infiltration">Infiltration</span><select name="infiltration_method" data-help="infiltration-method">
+              <option value="green_ampt" data-i18n="Spatial Green-Ampt">Spatial Green-Ampt</option>
+              <option value="constant" data-i18n="Constant infiltration">Constant infiltration</option>
+            </select></label><label id="rc-infiltration-rate"><span data-i18n="Infiltration capacity (mm/h)">Infiltration capacity (mm/h)</span><input name="infiltration" type="number" min="0" max="150" step="0.1" value="0" data-help="infiltration"></label>
+              <label data-model="itzi"><span data-i18n="Max. surface-flow step (s)">Max. surface-flow step (s)</span><input name="dtmax" type="number" min="0.1" max="1" step="0.05" value="0.25" data-help="dtmax"></label>
+              <label data-model="itzi"><span data-i18n="Rain pattern">Rain pattern</span><select name="rain_pattern" data-help="rain-pattern"><option value="field" data-i18n="Field per cell">Field per cell</option><option value="catchment_mean" data-i18n="Catchment mean (same volume, uniform)">Catchment mean (same volume, uniform)</option></select></label></div>
+            <p class="muted" id="rc-infiltration-note" role="status"></p>
+            <button type="button" class="btn secondary" id="rc-show-parameters" data-help="infiltration-maps"><span data-i18n="View infiltration maps">View infiltration maps</span></button>
+            <p class="muted" id="rc-model-note"></p></div>
+          <div class="step"><h3><span data-i18n="Check and start">Check and start</span></h3>
+            <div class="row"><button type="button" class="btn secondary" id="check" data-help="recipe-check"><span data-i18n="Check recipe">Check recipe</span></button><button type="button" class="btn" id="start" data-help="run-start" disabled><span data-i18n="Start">Start</span></button></div><p class="muted" id="recipe-status"></p></div>
+        </div></form>
+      <div class="stack">
+        <div class="card"><header class="card-heading"><div><h2><span data-i18n="Model setup">Model setup</span></h2><p><span data-i18n="Itzï 26.6 surface-flow model.">Itzï 26.6 surface-flow model.</span></p></div></header>
+          <div class="pad"><table class="data supply"><tbody>
+            <tr><td><span data-i18n="Terrain">Terrain</span></td><td><span data-i18n="10 m mean of HVBG DGM1 for the selected catchment">10 m mean of HVBG DGM1 for the selected catchment</span></td></tr>
+            <tr><td><span data-i18n="Roughness">Roughness</span></td><td><span data-i18n="Manning n per cell from CORINE classes (working values, not calibrated)">Manning n per cell from CORINE classes (working values, not calibrated)</span></td></tr>
+            <tr><td><span data-i18n="Outlet">Outlet</span></td><td><span data-i18n="Outlet cell held at zero water depth; all other edges closed">Outlet cell held at zero water depth; all other edges closed</span></td></tr>
+            <tr><td><span data-i18n="Rain">Rain</span></td><td><span data-i18n="Field per 10 m cell and 5-min interval, or catchment mean with the same volume">Field per 10 m cell and 5-min interval, or catchment mean with the same volume</span></td></tr>
+            <tr><td><span data-i18n="Infiltration">Infiltration</span></td><td><span data-i18n="Green-Ampt uses soil and land cover per cell. Constant capacity is available for comparison.">Green-Ampt uses soil and land cover per cell. Constant capacity is available for comparison.</span></td></tr>
+            <tr><td><span data-i18n="Start state">Start state</span></td><td><span data-i18n="Dry surface">Dry surface</span></td></tr>
+            <tr><td><span data-i18n="Solver">Solver</span></td><td><span data-i18n="Full shallow water, max. step as set, CFL 0.4">Full shallow water, max. step as set, CFL 0.4</span></td></tr>
+            <tr><td><span data-i18n="Results">Results</span></td><td><span data-i18n="Depth maps every 5 min, budget, outlet flow">Depth maps every 5 min, budget, outlet flow</span></td></tr>
+          </tbody></table></div></div>
+        <div class="card"><header class="card-heading"><div><h2><span data-i18n="Checked recipe">Checked recipe</span></h2><p><span data-i18n="What the worker will run.">What the worker will run.</span></p></div></header><div class="pad" id="recipe-result"><p class="muted"><span data-i18n="Not checked yet.">Not checked yet.</span></p></div></div>
+      </div>
+    </div>
+    <section class="card" id="rc-infiltration-preview" hidden style="margin-top:1.1rem">
+      <header class="card-heading"><div><h2 data-i18n="Infiltration parameter maps">Infiltration parameter maps</h2><p data-i18n="Derived model parameters, not measured soil properties. These maps do not show the actual infiltration during a rain event.">Derived model parameters, not measured soil properties. These maps do not show the actual infiltration during a rain event.</p></div></header>
+      <div class="pad"><p id="rc-parameter-status" role="status"></p><p id="rc-parameter-source" class="muted"></p></div>
+      <div id="rc-parameter-maps" class="infiltration-preview-grid"></div>
+      <details class="pad" id="rc-parameter-details" hidden><summary data-i18n="Sources and model assumptions">Sources and model assumptions</summary><div id="rc-parameter-table"></div></details>
+    </section>
+  </section>
+
+  <!-- ============================================================ runs -->
+  <section class="panel" id="tab-runs" hidden>
+    <div class="card"><header class="card-heading"><div><h2><span data-i18n="Runs">Runs</span></h2><p><span data-i18n="Click a run to open its result. Tick runs for “Compare runs”.">Click a run to open its result. Tick runs for “Compare runs”.</span></p></div><button class="btn secondary" id="refresh-runs"><span data-i18n="Refresh">Refresh</span></button></header>
+      <div class="pad" style="overflow:auto"><table class="data run-table" id="run-table"><thead><tr><th><span class="help-heading" data-help="run-compare"><span data-i18n="Compare">Compare</span></span></th><th><span data-i18n="Run">Run</span></th><th><span data-i18n="Rainfall">Rainfall</span></th><th><span data-i18n="Window">Window</span></th><th><span data-i18n="Infiltration">Infiltration</span></th><th><span data-i18n="Status">Status</span></th><th><span data-i18n="Updated">Updated</span></th><th><span class="help-heading" data-help="run-actions"><span data-i18n="Actions">Actions</span></span></th></tr></thead><tbody></tbody></table><p class="muted" id="runs-status"></p></div></div>
+    <div class="grid2" style="margin-top:1.1rem" id="run-detail" hidden>
+      <div class="card"><header class="card-heading"><div><h2 id="rd-title"><span data-i18n="Run">Run</span></h2><p id="rd-sub"></p></div></header>
+        <div class="pad"><div class="run-review" id="rd-review" role="note" hidden></div><section class="run-partition" id="rd-partition" hidden></section><p class="verdict" id="rd-verdict"></p>
+          <canvas class="plot" id="rd-rain" width="1000" height="150" style="height:150px"></canvas>
+          <canvas class="plot" id="rd-flow" width="1000" height="230"></canvas>
+          <dl class="kv" id="rd-kv" style="margin-top:.8rem"></dl><ul class="notes" id="rd-notes"></ul>
+          <div class="row" style="margin-top:.8rem" id="rd-links"></div></div></div>
+      <div class="card"><header class="card-heading"><div><h2><span data-i18n="Result map">Result map</span></h2><p id="rd-map-note">—</p></div></header>
+        <div class="timebar"><label class="muted"><span data-i18n="Layer">Layer</span> <select id="rd-layer" data-help="result-layer"><option value="max" data-i18n="Maximum water depth">Maximum water depth</option><option value="depth" data-i18n="Water depth at time">Water depth at time</option><option value="discharge" data-i18n="Discharge at time">Discharge at time</option></select></label>
+          <label class="muted"><span data-i18n="Display interval">Display interval</span> <select id="rd-resolution" data-help="result-frame"><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>1 h</option><option value="1440">24 h</option></select></label>
+          <input type="range" id="rd-time" min="0" max="0" value="0" aria-label="Result time" data-help="result-frame" data-i18n-aria-label="Result time"><button class="btn secondary" id="rd-play" type="button">▶</button><span class="muted" id="rd-time-label"></span></div>
+        <p class="muted pad" id="rd-layer-note"></p>
+        <div class="mapbox"><canvas id="rd-map" width="813" height="750"></canvas><div class="mapctl"><button data-z="in">+</button><button data-z="out">−</button><button data-z="reset">⤢</button></div><div class="maphint"><span data-i18n="Scroll to zoom · drag to pan · click a cell for its time series">Scroll to zoom · drag to pan · click a cell for its time series</span></div><div class="maptip"></div></div>
+        <div class="scale" id="rd-scale"></div>
+        <details class="pad" id="rd-infiltration" hidden open><summary data-i18n="Infiltration parameters">Infiltration parameters</summary><div id="rd-infiltration-table"></div></details>
+        <div class="pad"><p class="muted" id="rd-point"><span data-i18n="Click a cell in the map for water depth and discharge over time.">Click a cell in the map for water depth and discharge over time.</span></p>
+          <canvas class="plot" id="rd-pdepth" width="900" height="170" style="height:170px"></canvas>
+          <canvas class="plot" id="rd-pq" width="900" height="170" style="height:170px"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ compare -->
+  <section class="panel" id="tab-compare" hidden>
+    <div class="card"><header class="card-heading"><div><h2><span data-i18n="Outlet discharge of the selected runs">Outlet discharge of the selected runs</span></h2><p id="cmp-note"><span data-i18n="Tick runs in “Runs and results”.">Tick runs in “Runs and results”.</span></p></div></header>
+      <div class="pad"><canvas class="plot" id="cmp-plot" width="1200" height="300" style="height:300px"></canvas><div class="legend" id="cmp-legend"></div>
+        <div style="overflow:auto"><table class="data" id="cmp-table"></table></div><ul class="notes" id="cmp-warn"></ul></div></div>
+  </section>
+
+  <!-- ============================================================ network -->
+  <section class="panel" id="tab-network" hidden>
+    <p class="callout"><span data-i18n="Sites and installed hardware come from the">Sites and installed hardware come from the</span> <a href="/stations"><span data-i18n="station registry">station registry</span></a><span data-i18n=". Model calculation cells are separate derived locations.">. Model calculation cells are separate derived locations.</span> <a href="/stations#assignments"><span data-i18n="Review sensor assignments">Review sensor assignments</span></a>.</p>
+    <div class="grid2 wide-left">
+      <div class="card"><header class="card-heading"><div><h2><span data-i18n="Sites and candidate catchments">Sites and candidate catchments</span></h2><p id="net-source">—</p></div></header>
+        <div class="mapbox"><canvas id="net-map" width="900" height="830"></canvas><div class="mapctl"><button data-z="in">+</button><button data-z="out">−</button><button data-z="reset">⤢</button></div><div class="maphint"><span data-i18n="Scroll to zoom · drag to pan · click a site">Scroll to zoom · drag to pan · click a site</span></div><div class="maptip"></div></div>
+        <div class="legend" style="padding:.5rem 1.3rem"><span><i style="background:#126dc2"></i><span data-i18n="ultrasonic (DDS75)">ultrasonic (DDS75)</span></span><span><i style="background:#c2412d"></i><span data-i18n="pressure (PS-LB)">pressure (PS-LB)</span></span><span><i style="background:#7d8a99"></i><span data-i18n="HOBO / other">HOBO / other</span></span><span><i style="border:2px solid #17603a;background:none"></i><span data-i18n="hydraulic case built">hydraulic case built</span></span><span><i style="border:2px dashed #b07800;background:none"></i><span data-i18n="review flag open">review flag open</span></span></div></div>
+      <div class="stack">
+        <div class="card"><header class="card-heading"><div><h2 id="site-title"><span data-i18n="Select a site">Select a site</span></h2><p><span data-i18n="Click a site on the map.">Click a site on the map.</span></p></div></header><div class="pad" id="site-detail"><p class="muted"><span data-i18n="No site selected.">No site selected.</span></p></div></div>
+        <div class="card"><header class="card-heading"><div><h2><span data-i18n="Sensor data">Sensor data</span></h2><p id="dev-note"><span data-i18n="Uplinks from gisma/mikrotik-burgwald.">Uplinks from gisma/mikrotik-burgwald.</span></p></div></header>
+          <div class="pad"><div class="row" style="margin-bottom:.6rem"><label><span data-i18n="Device">Device</span><select id="dev-select" data-help="device"></select></label><label><span data-i18n="Variable">Variable</span><select id="dev-var" data-help="variable"></select></label><button class="btn secondary" data-task="mikrotik_ingest" data-help="task-sensor-fetch"><span data-i18n="Fetch sensor data">Fetch sensor data</span></button><button class="btn secondary" data-task="derive_stage" data-help="task-derive-stage"><span data-i18n="Derive water level">Derive water level</span></button></div>
+            <canvas class="plot" id="dev-plot" width="900" height="230"></canvas><p class="muted" id="dev-meta"></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ pipeline -->
+  <section class="panel" id="tab-pipeline" hidden>
+    <p class="callout"><a href="/stations"><span data-i18n="Manage stations, hardware and sites">Manage stations, hardware and sites</span></a> · <a href="/stations#assignments"><span data-i18n="Complete measurement assignments">Complete measurement assignments</span></a></p>
+    <div class="grid2 wide-left">
+      <div class="card"><header class="card-heading"><div><h2><span data-i18n="Products per module">Products per module</span></h2><p><span data-i18n="M0 domain · M1 acquisition · M2 observations · M3 forcing · M4 runs · M5 evaluation">M0 domain · M1 acquisition · M2 observations · M3 forcing · M4 runs · M5 evaluation</span></p></div></header>
+        <div class="pad" style="overflow:auto"><table class="data" id="pipe-table"><thead><tr><th><span data-i18n="Module">Module</span></th><th><span data-i18n="Product">Product</span></th><th><span data-i18n="State">State</span></th><th><span data-i18n="Detail">Detail</span></th><th><span data-i18n="Updated (UTC)">Updated (UTC)</span></th></tr></thead><tbody></tbody></table></div></div>
+      <div class="card"><header class="card-heading"><div><h2><span class="help-heading" data-help="data-tasks"><span data-i18n="Data tasks">Data tasks</span></span></h2><p><span data-i18n="Queued here, executed by the analysis worker.">Queued here, executed by the analysis worker.</span></p></div></header>
+        <div class="pad"><div class="row" id="task-buttons" style="margin-bottom:.8rem"></div><div id="task-list"></div></div></div>
+    </div>
+  </section>
+</main>
+<dialog class="info-dialog" id="release-dialog" aria-labelledby="release-title">
+  <form method="dialog" class="release-form">
+    <h2 id="release-title"><span data-i18n="Release catchment">Release catchment</span></h2>
+    <ul class="notes" id="release-flags"></ul>
+    <label><span data-i18n="Reason for release">Reason for release</span>
+      <textarea name="reason" minlength="10" maxlength="500" rows="4" data-help="release-reason" required></textarea>
+    </label>
+    <div class="dialog-actions">
+      <button class="btn secondary" value="cancel" formnovalidate><span data-i18n="Cancel">Cancel</span></button>
+      <button class="btn" value="release"><span data-i18n="Release">Release</span></button>
+    </div>
+  </form>
+</dialog>
+<dialog class="info-dialog field-help" id="field-help" aria-labelledby="field-help-title" aria-describedby="field-help-text">
+  <form method="dialog" id="field-help-form">
+    <h2 id="field-help-title"></h2>
+    <p id="field-help-text"></p>
+    <div id="field-help-overview" class="help-overview" hidden></div>
+    <figure class="help-figure">
+      <canvas width="720" height="288" aria-hidden="true"></canvas>
+      <figcaption></figcaption>
+    </figure>
+    <div id="field-help-sections" class="help-sections"></div>
+    <div class="dialog-actions"><button class="btn secondary" autofocus><span data-i18n="Close">Close</span></button></div>
+  </form>
+</dialog>
+<script src="/station-i18n.js"></script>
+<script src="/auth-client.js"></script>
+<script src="/help-diagrams.js"></script>
+<script src="/workspace-help.js"></script>
+<script src="/model-display.js"></script>
+<script src="/workspace.js"></script>
+</body>
+</html>

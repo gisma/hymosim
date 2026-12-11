@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hymosim"
+version = "0.1.0.dev0"
+description = "Hydrological monitoring, environmental data integration and modular simulation."
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Chris Reudenbach"}]
+
+[project.optional-dependencies]
+science = ["numpy", "scipy", "netCDF4"]
+
+[project.scripts]
+hymosim = "hymosim.cli:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "LICENSES/*.txt", "LICENSING.md", "DATA_LICENSES.md", "THIRD_PARTY_NOTICES.md", "CREDITS.md", "CITATION.cff", "licensing/*.json"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hymosim*", "analysis*", "spec*", "station_management*", "webserver*", "install*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"*" = ["*.R", "*.sh", "*.json", "*.js", "*.html", "*.css", "*.svg"]

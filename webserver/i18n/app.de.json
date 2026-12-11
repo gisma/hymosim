@@ -1,0 +1,2350 @@
+{
+  "language": "de",
+  "messages": {
+    "View infiltration maps": "Infiltrationskarten ansehen",
+    "Infiltration parameter maps": "Karten der Infiltrationsparameter",
+    "Derived model parameters, not measured soil properties. These maps do not show the actual infiltration during a rain event.": "Abgeleitete Modellparameter, keine gemessenen Bodeneigenschaften. Diese Karten zeigen nicht die tatsächliche Infiltration während eines Regenereignisses.",
+    "Sources and model assumptions": "Datenquellen und Modellannahmen",
+    "Loading saved parameter maps…": "Gespeicherte Parameterkarten werden geladen…",
+    "No saved parameter maps are available for this catchment yet. The analysis worker prepares them when a Green-Ampt run starts.": "Für dieses Einzugsgebiet sind noch keine Parameterkarten gespeichert. Der Analyseprozess bereitet sie beim Start eines Green-Ampt-Laufs auf.",
+    "Saved parameters for the selected catchment. A new run records its own parameters; the saved dataset below is a preview.": "Gespeicherte Parameter für das gewählte Einzugsgebiet. Ein neuer Lauf speichert seine eigenen Parameter; der hier genannte Datensatz dient als Vorschau.",
+    "Catchment: {case}. Saved dataset: {product}.": "Einzugsgebiet: {case}. Gespeicherter Datensatz: {product}.",
+    "How quickly saturated soil can absorb water. Higher values allow more infiltration. This is a soil parameter, not the infiltration rate at every moment.": "Wie schnell ein gesättigter Boden Wasser aufnehmen kann. Höhere Werte ermöglichen mehr Infiltration. Dies ist ein Bodenparameter, keine zu jedem Zeitpunkt geltende Infiltrationsrate.",
+    "Suction head multiplied by the initial moisture deficit. Higher values strengthen the initial uptake of rain; this effect decreases as water infiltrates. Initial soil moisture is assumed, not measured.": "Saughöhe multipliziert mit dem anfänglichen Feuchtedefizit. Höhere Werte verstärken die anfängliche Aufnahme des Regens; dieser Effekt nimmt mit fortschreitender Infiltration ab. Die anfängliche Bodenfeuchte ist angenommen, nicht gemessen.",
+    "Estimated sealed fraction of each cell from land cover. This share of the rain bypasses soil infiltration. 0% means no sealing; 100% means fully sealed.": "Aus der Landbedeckung geschätzter versiegelter Anteil jeder Rasterzelle. Dieser Anteil des Regens umgeht die Bodeninfiltration. 0 % bedeutet keine Versiegelung, 100 % vollständige Versiegelung.",
+    "The test pulse uses zero infiltration. Select a prepared rainfall product above to use spatial Green-Ampt. If none is listed, prepare rainfall in step 2 first.": "Der Testimpuls verwendet keine Infiltration. Wähle oben ein aufbereitetes Niederschlagsprodukt, um räumliches Green-Ampt zu nutzen. Falls keines aufgeführt ist, bereite zuerst unter Schritt 2 Niederschlag auf.",
+    "This rainfall product already includes Green-Ampt infiltration. Its method is fixed to prevent a second infiltration loss.": "Dieses Niederschlagsprodukt enthält bereits die Green-Ampt-Infiltration. Das Verfahren ist festgelegt, damit die Infiltration nicht doppelt abgezogen wird.",
+    "Select spatial Green-Ampt or constant infiltration for this rainfall product.": "Wähle für dieses Niederschlagsprodukt räumliches Green-Ampt oder konstante Infiltration.",
+    "Spatial Green-Ampt": "Räumliches Green-Ampt",
+    "Constant infiltration": "Konstante Infiltration",
+    "Green-Ampt uses soil and land cover per cell. Constant capacity is available for comparison.": "Green-Ampt nutzt Boden und Landbedeckung je Rasterzelle. Zum Vergleich ist eine konstante Kapazität wählbar.",
+    "Rainfall shown here is before infiltration. The worker applies spatial Green-Ampt from the first selected interval.": "Hier steht der Niederschlag vor Infiltration. Die räumliche Green-Ampt-Berechnung beginnt mit dem ersten gewählten Intervall.",
+    "Spatial infiltration needs prepared land cover, soil groups and field capacity.": "Für räumliche Infiltration werden Landbedeckung, Bodengruppen und Feldkapazität benötigt.",
+    "Spatial Green-Ampt requires a rainfall field per cell.": "Räumliches Green-Ampt benötigt ein Niederschlagsfeld je Zelle.",
+    "Infiltration layers are not available for this run yet.": "Für diesen Lauf sind noch keine Infiltrationskarten verfügbar.",
+    "Suction head × moisture deficit (mm)": "Saughöhe × Feuchtedefizit (mm)",
+    "Soil source": "Bodendaten",
+    "Land cover": "Landbedeckung",
+    "Initial soil moisture": "Anfangsbodenfeuchte",
+    "Soil group → texture proxy": "Bodengruppe → angenommene Textur",
+    "Cells with extrapolated soil": "Zellen mit übertragenen Bodendaten",
+    "Peat and water cells treated as saturated": "Als gesättigt angesetzte Moor- und Wasserzellen",
+    "Model assumptions": "Modellannahmen",
+    "Parameter reference": "Parameterquelle",
+    "HLNUG field-capacity class midpoint; assumed initial state": "Mittelwert der HLNUG-Feldkapazitätsklasse als angenommener Anfangszustand",
+    "Provisional substrate-to-texture proxies, not calibrated field parameters.": "Vorläufige Texturzuordnung aus Bodengruppen. Die Parameter sind noch nicht im Feld kalibriert.",
+    "Mapped peat/water treated as saturated surface input; no peat storage model.": "Kartierte Moor- und Wasserzellen gelten als gesättigt. Moorspeicherung wird nicht modelliert.",
+    "No downslope run-on infiltration, redistribution or evapotranspiration.": "Keine Infiltration von zufließendem Oberflächenwasser, keine Umverteilung und keine Evapotranspiration.",
+    "Hydraulic surface starts from the prepared case initial state.": "Die Oberfläche startet mit dem Anfangszustand des vorbereiteten Modellgebiets.",
+    "loamy_sand": "lehmiger Sand",
+    "sandy_loam": "sandiger Lehm",
+    "silt_loam": "schluffiger Lehm",
+    "clay_loam": "toniger Lehm",
+    "loam": "Lehm",
+    "sand": "Sand",
+    "Precipitation in the catchments": "Niederschlag in den Einzugsgebieten",
+    "Precipitation per 15 minutes": "Viertelstundenregen",
+    "Cumulative precipitation": "Kumulierte Regensumme",
+    "Forecast interval": "Vorhersageintervall",
+    "Catchment precipitation is temporarily unavailable.": "Der Gebietsniederschlag ist vorübergehend nicht verfügbar.",
+    "Precipitation per 15 minutes (mm)": "Viertelstundenregen (mm)",
+    "Cumulative precipitation (mm)": "Kumulierte Regensumme (mm)",
+    "Download previous complete run (ZIP)": "Vorherigen vollständigen Lauf herunterladen (ZIP)",
+    "ICON-D2 precipitation forecast": "ICON-D2-Niederschlagsprognose",
+    "DWD precipitation for Rotes Wasser and Bentreff, every 15 minutes for 48 hours.": "DWD-Niederschlagsprognose für Rotes Wasser und Bentreff im 15-Minuten-Takt bis +48 Stunden.",
+    "Latest complete DWD run": "Neuester vollständiger DWD-Lauf",
+    "Loading forecast status.": "Prognosestand wird geladen.",
+    "Model start": "Modellstart",
+    "Valid until": "Gültig bis",
+    "Download forecast (ZIP)": "Prognosedaten herunterladen (ZIP)",
+    "Recent DWD runs": "Letzte DWD-Läufe",
+    "Verified time steps": "Geprüfte Zeitschritte",
+    "API status (JSON)": "Status für Programme (JSON)",
+    "Data source: Deutscher Wetterdienst, ICON-D2 Open Data.": "Datenbasis: Deutscher Wetterdienst, ICON-D2 Open Data.",
+    "DWD terms of use": "Nutzungsbedingungen des DWD",
+    "Complete": "Vollständig",
+    "Still receiving data": "Daten werden noch übernommen",
+    "Waiting for data": "Wartet auf Daten",
+    "Verification or download failed": "Prüfung oder Abruf fehlgeschlagen",
+    "A current forecast is ready.": "Eine aktuelle Prognose liegt vor.",
+    "The latest complete run is stale.": "Der letzte vollständige Lauf ist veraltet.",
+    "Waiting for the first complete run.": "Der erste vollständige Lauf steht noch aus.",
+    "The DWD forecast status is temporarily unavailable.": "Der DWD-Prognosestand ist vorübergehend nicht verfügbar.",
+    "A calendar date stays day-precise. Exact times are entered in UTC.": "Ein Kalendertag behält die Tagesgenauigkeit. Genaue Zeitpunkte werden in UTC eingegeben.",
+    "A collector's source identifier linked to its hardware record. Receiving gateways are independent.": "Quellkennung eines Datenkollektors mit Bezug zum Geräteeintrag. Empfangende Gateways bleiben unabhängig.",
+    "A source stream already has an overlapping confirmed assignment.": "Für diesen Datenstrom besteht bereits eine zeitlich überlappende bestätigte Zuordnung.",
+    "Account": "Konto",
+    "Actual measurement, storage and infrastructure locations. Coordinates can remain unknown.": "Tatsächliche Mess-, Lager- und Infrastrukturstandorte. Unbekannte Koordinaten können leer bleiben.",
+    "Add a device and review an actual site before recording a deployment. Planning locations must first be reviewed in Edit site.": "Erfassen Sie vor einem Einsatz ein Gerät und prüfen Sie den tatsächlichen Standort. Planungsstandorte müssen zunächst unter „Standort bearbeiten“ geprüft werden.",
+    "Add a site first.": "Erfassen Sie zuerst einen Standort.",
+    "Add deployment": "Einsatz hinzufügen",
+    "Add device": "Gerät hinzufügen",
+    "Add hardware first.": "Erfassen Sie zuerst ein Gerät.",
+    "Add measurement assignment": "Messzuordnung hinzufügen",
+    "Add site": "Standort hinzufügen",
+    "Add source stream": "Datenstrom hinzufügen",
+    "Add station": "Station hinzufügen",
+    "Add your first piece of equipment. You can record its installation later.": "Fügen Sie das erste Gerät hinzu. Den Einbau können Sie später erfassen.",
+    "Admin": "Administration",
+    "Administrator access is required.": "Administrationsrechte sind erforderlich.",
+    "All records are examples. Changes stay in this temporary preview.": "Alle Einträge sind Beispiele. Änderungen bleiben in dieser temporären Ansicht.",
+    "Assignment": "Messzuordnung",
+    "Assignment ID": "Zuordnungskennung",
+    "Assignment id": "Zuordnungskennung",
+    "Assignment not verified": "Zuordnung nicht geprüft",
+    "Assignments": "Messzuordnungen",
+    "Background unavailable. Choose another map.": "Hintergrundkarte nicht verfügbar. Wählen Sie eine andere Karte.",
+    "Barometric correction": "Luftdruckkorrektur",
+    "Barometrically corrected": "Luftdruckkorrigiert",
+    "Base map": "Hintergrundkarte",
+    "Burgwaldhydro · Station hardware": "Burgwaldhydro · Stationshardware",
+    "Calendar date · day known": "Kalendertag · Tag bekannt",
+    "Calendar-date timezone": "Zeitzone des Kalendertags",
+    "Cancel": "Abbrechen",
+    "Cannot confirm assignment: {issues}": "Zuordnung kann nicht bestätigt werden: {issues}",
+    "Close form": "Formular schließen",
+    "Collector": "Datenkollektor",
+    "Collector has no stage adapter": "Keine Pegelableitung für diesen Datenkollektor",
+    "Condition": "Zustand",
+    "Confirm only after checking physical identity and Burgwald ownership.": "Bestätigen Sie den Eintrag erst nach Prüfung der Geräteidentität und Zugehörigkeit zu Burgwald.",
+    "Confirm or review the actual site before installing hardware at a planned location.": "Prüfen oder bestätigen Sie den tatsächlichen Standort, bevor Sie einen Einbau an einem Planungsstandort erfassen.",
+    "Confirmed": "Bestätigt",
+    "Confirmed binding": "Bestätigte Zuordnung",
+    "Confirmed hardware needs a source reference.": "Bestätigte Geräte benötigen einen Herkunftsnachweis.",
+    "Confirmed site": "Bestätigter Standort",
+    "Coordinate grid · offline": "Koordinatengitter · offline",
+    "Coordinates not recorded": "Koordinaten fehlen",
+    "Could not load the station registry: {detail}": "Stationsverwaltung konnte nicht geladen werden: {detail}",
+    "Create an empty registry in this workspace's data directory. You can then add equipment and sites; no receiver or data connection is required.": "Legen Sie eine leere Verwaltung für diesen Arbeitsbereich an. Danach können Sie Geräte und Standorte erfassen; Empfänger oder Datenverbindung sind dafür nicht erforderlich.",
+    "Create empty registry": "Leere Verwaltung anlegen",
+    "Current condition unknown": "Aktueller Zustand unbekannt",
+    "Current deployments": "Aktuelle Einsätze",
+    "Current location": "Aktueller Standort",
+    "Current location not recorded": "Aktueller Standort fehlt",
+    "Custodian": "Verantwortliche Person",
+    "Custodian not recorded": "Verantwortliche Person fehlt",
+    "Data source": "Datenquelle",
+    "Data sources": "Datenquellen",
+    "Data status": "Datenstatus",
+    "Date timezone": "Zeitzone des Datums",
+    "Deployment": "Einsatz",
+    "Deployment ID": "Einsatzkennung",
+    "Deployment does not match source and site": "Einsatz passt nicht zu Quelle und Standort",
+    "Deployment end must be after its start.": "Das Einsatzende muss nach dem Beginn liegen.",
+    "Deployment history": "Einsatzverlauf",
+    "Deployment id": "Einsatzkennung",
+    "Deployment is already closed; its historical interval is preserved.": "Der Einsatz ist bereits beendet; sein historischer Zeitraum bleibt erhalten.",
+    "Deployment missing": "Einsatz fehlt",
+    "Deployment recorded. Earlier installations are preserved.": "Einsatz erfasst. Frühere Einbauten bleiben erhalten.",
+    "Deployments": "Einsätze",
+    "Description": "Beschreibung",
+    "Device": "Gerät",
+    "Device / deployment": "Gerät / Einsatz",
+    "Device added. You can now record its deployment.": "Gerät hinzugefügt. Sie können nun seinen Einsatz erfassen.",
+    "Device already has an overlapping deployment: {id}": "Für dieses Gerät besteht bereits ein zeitlich überlappender Einsatz: {id}",
+    "Device id": "Gerätekennung",
+    "Device updated.": "Gerät aktualisiert.",
+    "Devices": "Geräte",
+    "Drainage group": "Einzugsgebietsgruppe",
+    "Edit assignment": "Messzuordnung bearbeiten",
+    "Edit device": "Gerät bearbeiten",
+    "Edit site": "Standort bearbeiten",
+    "Empty registry created. Start by adding your equipment.": "Leere Verwaltung angelegt. Erfassen Sie nun Ihre Geräte.",
+    "Enable JavaScript to view and edit the station registry.": "Aktivieren Sie JavaScript, um die Stationsverwaltung anzuzeigen und zu bearbeiten.",
+    "End": "Ende",
+    "End recorded by": "Ausbau erfasst von",
+    "End source": "Nachweis zum Ausbau",
+    "End the deployment of {device} at {site}. Its original location and start remain in the history.": "Beenden Sie den Einsatz von {device} an {site}. Ursprünglicher Standort und Beginn bleiben im Verlauf erhalten.",
+    "Enter finite coordinates and uncertainty.": "Geben Sie endliche Zahlen für Koordinaten und Unsicherheit ein.",
+    "Equipment at a recorded site": "Geräte an einem erfassten Standort",
+    "Equipment record": "Geräteeintrag",
+    "Evidence for identity": "Identitätsnachweis",
+    "Evidence for the hardware record; required for confirmed records.": "Nachweis zum Geräteeintrag; bei bestätigten Einträgen erforderlich.",
+    "Evidence missing": "Herkunftsnachweis fehlt",
+    "Exact installation times missing": "Genaue Einbauzeiten fehlen",
+    "Exact time · UTC": "Genauer Zeitpunkt · UTC",
+    "Family": "Sensortyp",
+    "Faulty": "Defekt",
+    "Field equipment · Sites · Deployment history": "Feldgeräte · Standorte · Einsatzverlauf",
+    "Field notes": "Feldnotizen",
+    "Fit sites": "Alle Standorte",
+    "Flagged for checking or repair": "Zur Prüfung oder Reparatur markiert",
+    "For example, the dated field record.": "Zum Beispiel das datierte Feldprotokoll.",
+    "Gateway": "Gateway",
+    "Group related sites under a station. Independent sites do not need a station.": "Gruppieren Sie zusammengehörige Standorte unter einer Station. Unabhängige Standorte benötigen keine Station.",
+    "Hardware": "Gerät",
+    "Hardware inventory": "Gerätebestand",
+    "Hardware or site not verified": "Gerät oder Standort nicht bestätigt",
+    "Hardware records · verify identity": "Geräteeinträge · Identität prüfen",
+    "Horizontal uncertainty": "Horizontale Unsicherheit",
+    "Horizontal uncertainty · m": "Horizontale Unsicherheit · m",
+    "Hydrological workspace": "Hydrologischer Arbeitsbereich",
+    "Information to complete": "Fehlende Angaben",
+    "Infrastructure": "Infrastruktur",
+    "Installation notes": "Einbaunotizen",
+    "Interactive inventory map": "Interaktive Bestandskarte",
+    "Inventory ID": "Inventarkennung",
+    "Inventory overview": "Bestandsübersicht",
+    "Keep planning locations distinct from confirmed sensor positions. Leave unknown coordinates empty. A model outlet is a separate location.": "Unterscheiden Sie Planungsstandorte von bestätigten Sensorpositionen. Lassen Sie unbekannte Koordinaten leer. Ein Modellauslass ist eine separate Position.",
+    "Keep the existing stable public ID, including after withdrawal.": "Behalten Sie die bestehende öffentliche Kennung auch nach einem Freigabewiderruf bei.",
+    "Keep track of your instruments, where they are, and when they moved.": "Verwalten Sie Ihre Geräte, deren Standorte und Standortwechsel.",
+    "Kind": "Art",
+    "Known coordinates require a position_method.": "Bekannte Koordinaten erfordern eine Angabe zur Positionsermittlung.",
+    "Labels": "Beschriftung",
+    "Language": "Sprache",
+    "Latitude · WGS84 degrees": "Breitengrad · WGS84 Grad",
+    "Link a collector identifier to its hardware record. Check identity before confirming measurement assignments.": "Verknüpfen Sie eine Datenkollektor-Kennung mit ihrem Geräteeintrag. Prüfen Sie die Identität vor der Bestätigung von Messzuordnungen.",
+    "LoRaWAN gateways have their own equipment records and locations. Receiving a sensor's signal does not create a fixed sensor–gateway assignment.": "LoRaWAN-Gateways haben eigene Geräteeinträge und Standorte. Der Empfang eines Sensorsignals begründet keine feste Sensor-Gateway-Zuordnung.",
+    "Loading inventory…": "Bestand wird geladen…",
+    "Local operator workspace": "Interner Arbeitsbereich",
+    "Logger": "Datenlogger",
+    "Longitude · WGS84 degrees": "Längengrad · WGS84 Grad",
+    "Manufacturer": "Hersteller",
+    "Manufacturer / model": "Hersteller / Modell",
+    "Measurement": "Messstandort",
+    "Measurement assignments": "Messzuordnungen",
+    "Measurement validity requires an explicit timestamp with UTC offset.": "Die Messgültigkeit erfordert einen genauen Zeitstempel mit UTC-Offset.",
+    "Missing or unexpected form fields.": "Formularfelder fehlen oder sind unerwartet.",
+    "Model": "Modell",
+    "Model reference site": "Modellbezugsstandort",
+    "Monitoring network": "Messnetz",
+    "Monitoring station": "Messstation",
+    "Name": "Name",
+    "Needs attention": "Prüfbedarf",
+    "Needs check": "Prüfung erforderlich",
+    "No": "Nein",
+    "No assignments yet": "Noch keine Messzuordnungen",
+    "No deployments recorded.": "Keine Einsätze erfasst.",
+    "No deployments yet": "Noch keine Einsätze",
+    "No devices yet": "Noch keine Geräte",
+    "No matching records": "Keine passenden Einträge",
+    "No recorded current deployment": "Kein aktueller Einsatz erfasst",
+    "No sites assigned.": "Keine Standorte zugeordnet.",
+    "No sites yet": "Noch keine Standorte",
+    "No source assigned": "Keine Datenquelle zugeordnet",
+    "No station assigned": "Keine Station zugeordnet",
+    "No stations yet": "Noch keine Stationen",
+    "No streams yet": "Noch keine Datenströme",
+    "None": "Keine",
+    "Not assigned": "Nicht zugeordnet",
+    "Not recorded": "Nicht erfasst",
+    "Notes": "Notizen",
+    "On hover / selection": "Bei Berührung oder Auswahl",
+    "Only confirmed bindings with checked hardware, site and exact installation times enter the analysis. Geometry is in metres relative to the site's stage datum.": "Nur bestätigte Zuordnungen mit geprüftem Gerät, Standort und genauen Einbauzeiten gehen in die Analyse ein. Die Geometrie wird in Metern relativ zum Pegelnullpunkt des Standorts angegeben.",
+    "Only measurement sites can be selected as model references.": "Nur Messstandorte können als Modellbezug ausgewählt werden.",
+    "Only the public ID, public name and record status are released. Coordinates need a separate selection. Internal IDs, hardware details, notes and sources remain private.": "Nur öffentliche Kennung, öffentlicher Name und Prüfstatus werden freigegeben. Koordinaten erfordern eine eigene Auswahl. Interne Kennungen, Gerätedetails, Notizen und Herkunftsnachweise bleiben privat.",
+    "Open": "Offen",
+    "Open a record to see its details and deployment history.": "Öffnen Sie einen Eintrag, um Details und Einsatzverlauf anzuzeigen.",
+    "Open a record to see its location, installation history and field notes.": "Öffnen Sie einen Eintrag, um Standort, Einbauverlauf und Feldnotizen zu sehen.",
+    "OpenStreetMap · grey": "OpenStreetMap · grau",
+    "Operator": "Bearbeitung",
+    "Optional organisational groups. A site or device does not need a parent station.": "Optionale organisatorische Gruppen. Ein Standort oder Gerät benötigt keine übergeordnete Station.",
+    "Other": "Sonstiges",
+    "Password": "Passwort",
+    "Persistent local inventory": "Dauerhafter lokaler Bestand",
+    "Physical identity needs confirmation": "Geräteidentität muss bestätigt werden",
+    "Planned": "Geplant",
+    "Planned sensor families": "Geplante Sensortypen",
+    "Planned sensor families · comma separated": "Geplante Sensortypen · durch Komma getrennt",
+    "Planning and actual locations": "Geplante und tatsächliche Standorte",
+    "Planning location; actual site not confirmed": "Planungsstandort; tatsächlicher Standort nicht bestätigt",
+    "Position": "Position",
+    "Position accuracy requires coordinates.": "Positionsgenauigkeit kann nur mit Koordinaten angegeben werden.",
+    "Position changes require rebuilding model geometry.": "Positionsänderungen erfordern eine Neuberechnung der Modellgeometrie.",
+    "Position to verify": "Position zu prüfen",
+    "Position · WGS84 · latitude, longitude": "Position · WGS84 · Breite, Länge",
+    "Positioning method": "Positionsermittlung",
+    "Positions are loading.": "Positionen werden geladen.",
+    "Probe above stage datum · m": "Sonde über Pegelnullpunkt · m",
+    "Public ID: 3–64 letters, digits, underscores or hyphens.": "Öffentliche Kennung: 3–64 Buchstaben, Ziffern, Unterstriche oder Bindestriche.",
+    "Public name": "Öffentlicher Name",
+    "Public settings": "Öffentliche Freigabe",
+    "Public station selection updated.": "Öffentliche Stationsauswahl aktualisiert.",
+    "Public station settings": "Öffentliche Stationsfreigabe",
+    "Public view": "Öffentliche Ansicht",
+    "Publish this station": "Diese Station veröffentlichen",
+    "Radio node": "Funkknoten",
+    "Record deployment": "Einsatz erfassen",
+    "Record removal": "Ausbau erfassen",
+    "Record saved.": "Eintrag gespeichert.",
+    "Record status": "Prüfstatus",
+    "Record the physical instrument or hardware. A hub, radio ID and measurement connection are not required.": "Erfassen Sie das tatsächliche Gerät. Hub, Funkkennung und Messdatenverbindung sind dafür nicht erforderlich.",
+    "Record where this physical device is installed. Close its previous deployment first if it has moved. No receiving gateway is assigned.": "Erfassen Sie den Einbauort dieses Geräts. Beenden Sie bei einem Standortwechsel zuerst den bisherigen Einsatz. Es wird kein empfangendes Gateway zugeordnet.",
+    "Recorded by": "Erfasst von",
+    "Recorded by {name}{source}": "Erfasst von {name}{source}",
+    "Reference geometry missing": "Bezugsgeometrie fehlt",
+    "Reference height · m": "Bezugshöhe · m",
+    "Refresh": "Aktualisieren",
+    "Registry records": "Verwaltungseinträge",
+    "Release coordinates": "Koordinaten freigeben",
+    "Removal recorded. The deployment remains in the history.": "Ausbau erfasst. Der Einsatz bleibt im Verlauf erhalten.",
+    "Removal source reference": "Nachweis zum Ausbau",
+    "Request failed: {detail}": "Anfrage fehlgeschlagen: {detail}",
+    "Request verification failed. Refresh the page and try again.": "Die Anfrageprüfung ist fehlgeschlagen. Aktualisieren Sie die Seite und versuchen Sie es erneut.",
+    "Required fields are marked *": "Pflichtfelder sind mit * gekennzeichnet",
+    "Required for a confirmed site.": "Für einen bestätigten Standort erforderlich.",
+    "Required when coordinates are supplied.": "Bei Angabe von Koordinaten erforderlich.",
+    "Retired": "Ausgemustert",
+    "Review": "Prüfung",
+    "Reviewed source, installation, reference geometry and validity used by the analysis. Imported planning rows remain unverified.": "Geprüfte Datenquelle, Einbau, Bezugsgeometrie und Gültigkeit für die Analyse. Importierte Planungszeilen bleiben ungeprüft.",
+    "Save deployment": "Einsatz speichern",
+    "Save device": "Gerät speichern",
+    "Save measurement assignment": "Messzuordnung speichern",
+    "Save record": "Eintrag speichern",
+    "Save site": "Standort speichern",
+    "Save source stream": "Datenstrom speichern",
+    "Save station": "Station speichern",
+    "Search name, model or inventory ID…": "Name, Modell oder Inventarkennung suchen…",
+    "Search records": "Einträge durchsuchen",
+    "Select a deployment": "Einsatz auswählen",
+    "Select a device": "Gerät auswählen",
+    "Select a measurement assignment": "Messzuordnung auswählen",
+    "Select a site": "Standort auswählen",
+    "Select a source stream": "Datenstrom auswählen",
+    "Select a station": "Station auswählen",
+    "Selected record": "Ausgewählter Eintrag",
+    "Sensor": "Sensor",
+    "Sensor face above stage datum · m": "Sensorfläche über Pegelnullpunkt · m",
+    "Sensor families must be a list of non-empty names.": "Sensortypen müssen als Liste nichtleerer Namen angegeben werden.",
+    "Sensor family": "Sensortyp",
+    "Sensor offset · m": "Sondenversatz · m",
+    "Sensor type has no stage adapter": "Keine Pegelableitung für diesen Sensortyp",
+    "Sensors, loggers, radio nodes and gateways, regardless of manufacturer.": "Sensoren, Datenlogger, Funkknoten und Gateways aller Hersteller.",
+    "Serial number": "Seriennummer",
+    "Serial number not recorded": "Seriennummer fehlt",
+    "Serviceable": "Einsatzbereit",
+    "Show devices without a location": "Geräte ohne Standort anzeigen",
+    "Show records to complete": "Unvollständige Einträge anzeigen",
+    "Showing devices without a current recorded location. No placement is inferred from device numbering.": "Geräte ohne aktuell erfassten Standort werden angezeigt. Aus Gerätenummern wird kein Standort abgeleitet.",
+    "Sign out": "Abmelden",
+    "Site": "Standort",
+    "Site ID": "Standortkennung",
+    "Site added.": "Standort hinzugefügt.",
+    "Site id": "Standortkennung",
+    "Site identifier cannot be used for analysis output": "Standortkennung ist für Analyseausgaben ungeeignet",
+    "Site map. Drag to pan; use the mouse wheel or plus and minus keys to zoom.": "Standortkarte. Zum Verschieben ziehen; zum Zoomen Mausrad oder Plus- und Minustasten verwenden.",
+    "Site names": "Standortnamen",
+    "Site needs verification": "Standort muss geprüft werden",
+    "Site updated. Planning and verification status are preserved explicitly.": "Standort aktualisiert. Planungs- und Prüfstatus bleiben ausdrücklich erfasst.",
+    "Sites": "Standorte",
+    "Sites and equipment": "Standorte und Geräte",
+    "Source": "Herkunft",
+    "Source device identifier": "Gerätekennung der Quelle",
+    "Source device identifier must be a safe file identifier.": "Die Gerätekennung der Quelle darf nur dateitaugliche Zeichen enthalten.",
+    "Source reference": "Herkunftsnachweis",
+    "Source reference not recorded": "Herkunftsnachweis fehlt",
+    "Source sensor type does not match": "Sensortyp der Quelle stimmt nicht überein",
+    "Source stream": "Datenstrom",
+    "Source stream ID": "Datenstromkennung",
+    "Stable public ID": "Stabile öffentliche Kennung",
+    "Start": "Beginn",
+    "Start your hardware inventory": "Geräteverwaltung einrichten",
+    "Station": "Station",
+    "Station ID": "Stationskennung",
+    "Station added.": "Station hinzugefügt.",
+    "Station codes": "Stationskennungen",
+    "Station hardware": "Stationshardware",
+    "Station id": "Stationskennung",
+    "Stations": "Stationen",
+    "Storage": "Lager",
+    "Stream id": "Datenstromkennung",
+    "Streams": "Datenströme",
+    "Supply both longitude and latitude, or leave both unknown.": "Geben Sie Länge und Breite gemeinsam an oder lassen Sie beide leer.",
+    "Synthetic preview": "Beispielansicht",
+    "Temporary synthetic preview": "Temporäre Beispielansicht",
+    "The language could not be loaded. Please try again.": "Die Sprache konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "The request could not be completed.": "Die Anfrage konnte nicht abgeschlossen werden.",
+    "The request could not be saved in the selected data directory.": "Die Anfrage konnte nicht im gewählten Datenverzeichnis gespeichert werden.",
+    "The station registry could not be read.": "Die Stationsverwaltung konnte nicht gelesen werden.",
+    "The station registry is unavailable or busy.": "Die Stationsverwaltung ist nicht verfügbar oder wird gerade verwendet.",
+    "This ID already exists or a referenced station, site or device is missing.": "Diese Kennung existiert bereits oder eine referenzierte Station, ein Standort oder Gerät fehlt.",
+    "This gateway has its own location. No sensor assignments are maintained.": "Dieses Gateway hat einen eigenen Standort. Sensorzuordnungen werden nicht gepflegt.",
+    "This site has deployment history. Record a relocation as a new site; historical position corrections need a separate review.": "Für diesen Standort besteht ein Einsatzverlauf. Erfassen Sie einen Umzug als neuen Standort; historische Positionskorrekturen müssen gesondert geprüft werden.",
+    "Time precision": "Zeitgenauigkeit",
+    "Try a different name, model or inventory ID.": "Versuchen Sie einen anderen Namen, ein anderes Modell oder eine andere Inventarkennung.",
+    "Unknown": "Unbekannt",
+    "Unnumbered": "Ohne Nummer",
+    "Unverified": "Ungeprüft",
+    "Use YYYY-MM-DD or an ISO timestamp with UTC offset, and a valid date timezone.": "Verwenden Sie JJJJ-MM-TT oder einen ISO-Zeitstempel mit UTC-Offset und eine gültige Zeitzone.",
+    "Use the button above to add your first deployment.": "Legen Sie über die Schaltfläche oben den ersten Eintrag an.",
+    "Use the button above to add your first device.": "Legen Sie über die Schaltfläche oben den ersten Eintrag an.",
+    "Use the button above to add your first measurement assignment.": "Legen Sie über die Schaltfläche oben den ersten Eintrag an.",
+    "Use the button above to add your first site.": "Legen Sie über die Schaltfläche oben den ersten Eintrag an.",
+    "Use the button above to add your first source stream.": "Legen Sie über die Schaltfläche oben den ersten Eintrag an.",
+    "Use the button above to add your first station.": "Legen Sie über die Schaltfläche oben den ersten Eintrag an.",
+    "User accounts": "Benutzerkonten",
+    "Valid from · ISO timestamp with UTC offset": "Gültig ab · ISO-Zeitstempel mit UTC-Offset",
+    "Valid from · UTC": "Gültig ab · UTC",
+    "Valid until · UTC (exclusive)": "Gültig bis · UTC (ausschließlich)",
+    "Valid until · exclusive · optional": "Gültig bis · ausschließlich · optional",
+    "Validity end must follow its start.": "Das Gültigkeitsende muss nach dem Beginn liegen.",
+    "Validity extends beyond deployment": "Gültigkeit liegt außerhalb des Einsatzzeitraums",
+    "Validity start missing": "Gültigkeitsbeginn fehlt",
+    "Viewer": "Lesezugriff",
+    "Watercourse": "Gewässer",
+    "Who installed which device, where, and when. Earlier installations remain in the history.": "Wer welches Gerät wann und wo eingebaut hat. Frühere Einsätze bleiben im Verlauf erhalten.",
+    "Workspace": "Arbeitsbereich",
+    "Yes": "Ja",
+    "Yes · one site per station": "Ja · ein Standort je Station",
+    "Your account has read-only access.": "Ihr Konto hat nur Lesezugriff.",
+    "Your equipment identifier": "Ihre Gerätekennung",
+    "Zoom in": "Vergrößern",
+    "Zoom out": "Verkleinern",
+    "assignments": "Messzuordnungen",
+    "deployment record": "Einsatzeintrag",
+    "deployments": "Einsätze",
+    "device record": "Geräteeintrag",
+    "devices": "Geräte",
+    "is required": "ist erforderlich",
+    "measurement assignment record": "Messzuordnungseintrag",
+    "must be a finite number": "muss eine endliche Zahl sein",
+    "must be text": "muss Text enthalten",
+    "site record": "Standorteintrag",
+    "sites": "Standorte",
+    "source stream record": "Datenstromeintrag",
+    "station record": "Stationseintrag",
+    "stations": "Stationen",
+    "streams": "Datenströme",
+    "{count} located sites · {planned} planned · select a marker to open its record. Equipment without a confirmed assignment is not placed on the map.": "{count} Standorte mit Position · {planned} geplant · Markierung zum Öffnen auswählen. Geräte ohne bestätigte Zuordnung werden nicht auf der Karte platziert.",
+    "{date} · day known": "{date} · Tag bekannt",
+    "{devices} device records and {sites} sites to complete or verify.": "{devices} Geräteeinträge und {sites} Standorte müssen vervollständigt oder geprüft werden.",
+    "{field}: {reason}": "{field}: {reason}",
+    "{latitude}°, {longitude}° · latitude, longitude": "{latitude}°, {longitude}° · Breite, Länge",
+    "{shown} of {total} {table}": "{shown} von {total} · {table}",
+    "© OpenStreetMap contributors": "© OpenStreetMap contributors",
+    "{field} must be between {minimum} and {maximum}.": "{field} muss zwischen {minimum} und {maximum} liegen.",
+    "Longitude": "Längengrad",
+    "Latitude": "Breitengrad",
+    "Accuracy m": "Genauigkeit in m",
+    "Device groups": "Gerätegruppen",
+    "Distance / ultrasonic": "Abstand / Ultraschall",
+    "Pressure / water depth": "Druck / Wassertiefe",
+    "Logger / HOBO": "Datenlogger / HOBO",
+    "Other sensors": "Weitere Sensoren",
+    "Other equipment": "Weitere Geräte",
+    "Device group unknown": "Gerätegruppe unbekannt",
+    "Recorded deployment": "Erfasster aktueller Einsatz",
+    "Planned equipment": "Geplante Geräte",
+    "No device group recorded": "Keine Gerätegruppe erfasst",
+    "Site verification": "Standortprüfung",
+    "Filled: recorded deployment. Outlined: planning only. Multiple symbols mean multiple device groups at this site.": "Gefüllt: erfasster aktueller Einsatz. Umrandet: nur geplant. Mehrere Symbole stehen für mehrere Gerätegruppen an diesem Standort.",
+    "{count} located sites · {planned} planned · filled symbols: recorded deployments; outlined symbols: planned equipment.": "{count} Standorte mit Position · {planned} geplant · gefüllte Symbole: erfasste aktuelle Einsätze; umrandete Symbole: geplante Geräte.",
+    "{count} located sites · {planned} planned · color: device group; segments: multiple groups. Hover for planning and deployment details.": "{count} Standorte mit Position · {planned} geplant · Farbe: Gerätegruppe; Segmente: mehrere Gruppen. Planung und Einsätze beim Berühren anzeigen.",
+    "Color indicates the device group; segments indicate multiple groups. Hover for planning, deployment and site verification details.": "Die Farbe zeigt die Gerätegruppe, Segmente zeigen mehrere Gruppen. Planung, Einsätze und Standortprüfung werden beim Berühren angezeigt.",
+    "Burgwaldhydro · User accounts": "Burgwaldhydro · Benutzerkonten",
+    "Administration": "Administration",
+    "Administrator: accounts and publication · Operator: internal editing · Viewer: internal read-only access.": "Administration: Konten und Freigaben · Bearbeitung: interne Änderungen · Lesezugriff: interne Ansicht.",
+    "Accounts": "Benutzerkonten",
+    "Username": "Benutzername",
+    "Role": "Rolle",
+    "Active": "Aktiv",
+    "Last sign-in": "Letzte Anmeldung",
+    "Add account": "Konto hinzufügen",
+    "Viewer · internal read only": "Lesezugriff · interne Ansicht",
+    "Operator · internal editing": "Bearbeitung · interne Änderungen",
+    "Administrator": "Administrator",
+    "Temporary password": "Vorläufiges Passwort",
+    "Active account": "Aktives Konto",
+    "A new or reset password must be changed on the account's next sign-in. Disabling an account ends its sessions.": "Ein neues oder zurückgesetztes Passwort muss bei der nächsten Anmeldung geändert werden. Das Deaktivieren eines Kontos beendet seine Sitzungen.",
+    "Save account": "Konto speichern",
+    "New account": "Neues Konto",
+    "Sign-in monitor": "Benutzermonitor",
+    "User": "Benutzer",
+    "All accounts": "Alle Benutzerkonten",
+    "Successful sign-ins, newest first": "Erfolgreiche Anmeldungen, neueste zuerst",
+    "Time (Europe/Berlin)": "Zeit (Europe/Berlin)",
+    "Role at sign-in": "Rolle bei Anmeldung",
+    "Event": "Ereignis",
+    "No recorded sign-ins for this selection.": "Keine Anmeldungen für diese Auswahl aufgezeichnet.",
+    "Older entries": "Ältere Einträge",
+    "Edit": "Bearbeiten",
+    "Edit account: {username}": "Konto bearbeiten: {username}",
+    "Recording since {date}. Earlier sign-ins were not recorded. Times are shown for Europe/Berlin.": "Aufzeichnung seit {date}. Frühere Anmeldungen wurden nicht protokolliert. Zeitangaben gelten für Europe/Berlin.",
+    "Signed in": "Angemeldet",
+    "Session renewed after password change": "Sitzung nach Passwortänderung erneuert",
+    "Account saved.": "Konto gespeichert.",
+    "Sign-in history is unavailable.": "Der Anmeldeverlauf ist nicht verfügbar.",
+    "Delete": "Löschen",
+    "Delete account": "Konto löschen",
+    "Delete account {username}?": "Konto {username} löschen?",
+    "Access and existing sessions will be removed. Recorded sign-in history is retained.": "Der Zugang und bestehende Sitzungen werden entfernt. Der aufgezeichnete Anmeldeverlauf bleibt erhalten.",
+    "Account deleted.": "Konto gelöscht.",
+    "Keep at least one active administrator.": "Mindestens ein aktiver Administrator muss erhalten bleiben.",
+    "This username belongs to a deleted account. Use a new username to keep sign-in history unambiguous.": "Dieser Benutzername gehört zu einem gelöschten Konto. Verwenden Sie einen neuen Namen, damit der Anmeldeverlauf eindeutig bleibt.",
+    ". Model calculation cells are separate derived locations.": ". Modellrechenzellen sind davon getrennte, abgeleitete Positionen.",
+    "0 (control)": "0 (Kontrollversuch)",
+    "1 · Catchment": "1 · Einzugsgebiet",
+    "10 m mean of HVBG DGM1 for the selected catchment": "10-m-Mittelwert des HVBG-DGM1 für das gewählte Einzugsgebiet",
+    "2 · Rainfall events": "2 · Niederschlagsereignisse",
+    "2D surface flow on the 10 m grid.": "Zweidimensionaler Oberflächenabfluss auf dem 10-m-Raster.",
+    "3 · Set up a run": "3 · Modelllauf einrichten",
+    "4 · Runs and results": "4 · Modellläufe und Ergebnisse",
+    "5 · Compare runs": "5 · Modellläufe vergleichen",
+    "Actions": "Aktionen",
+    "Any past period up to three days. Times in UTC, aligned to five minutes.": "Vergangener Zeitraum von bis zu drei Tagen. Zeitangaben in UTC, im Fünf-Minuten-Raster.",
+    "Area (km²)": "Fläche (km²)",
+    "Assigned devices": "Zugeordnete Geräte",
+    "Burgwald workspace": "Burgwald-Arbeitsbereich",
+    "Burgwaldhydro · Public stations": "Burgwaldhydro · Öffentliche Stationen",
+    "Burgwaldhydro · Sign in": "Burgwaldhydro · Anmelden",
+    "Burgwaldhydro · Workspace": "Burgwaldhydro · Arbeitsbereich",
+    "Catchment": "Einzugsgebiet",
+    "Catchment map": "Einzugsgebietskarte",
+    "Catchment mean (same volume, uniform)": "Gebietsmittel (gleiches Volumen, gleichmäßig verteilt)",
+    "Catchment rainfall": "Gebietsniederschlag",
+    "Catchments": "Einzugsgebiete",
+    "Chained short-range forecast, hourly sums, ~2 km; from 24 Nov 2022.": "Verkettete Kurzfristvorhersagen, Stundensummen, etwa 2 km; ab 24. November 2022.",
+    "Changed — check again.": "Geändert – bitte erneut prüfen.",
+    "Check and start": "Prüfen und starten",
+    "Check recipe": "Laufkonfiguration prüfen",
+    "Checked recipe": "Geprüfte Laufkonfiguration",
+    "Click a catchment to select it. Green: prepared · amber dashed: review flag open · grey: not prepared.": "Einzugsgebiet zum Auswählen anklicken. Grün: vorbereitet · gelb gestrichelt: Prüfung offen · grau: nicht vorbereitet.",
+    "Click a cell in the map for water depth and discharge over time.": "Eine Rasterzelle anklicken, um Wassertiefe und Durchfluss im Zeitverlauf zu sehen.",
+    "Click a run to open its result. Tick runs for “Compare runs”.": "Modelllauf anklicken, um sein Ergebnis zu öffnen. Modellläufe für „Modellläufe vergleichen“ markieren.",
+    "Click a site on the map.": "Einen Standort auf der Karte anklicken.",
+    "Close": "Schließen",
+    "Compare": "Vergleichen",
+    "Compare run {v0}": "Modelllauf {v0} vergleichen",
+    "Compare {v0} {v1} for {v2} UTC": "{v0} {v1} für {v2} UTC vergleichen",
+    "Complete measurement assignments": "Messzuordnungen vervollständigen",
+    "Constant capacity, same everywhere: rain above it becomes surface water, below it disappears (no soil storage limit)": "Räumlich konstante Kapazität: Überschreitender Niederschlag wird Oberflächenwasser, der übrige Anteil versickert (keine Begrenzung des Bodenspeichers).",
+    "Coordinates": "Koordinaten",
+    "Current password": "Aktuelles Passwort",
+    "DWD stations, 5 min": "DWD-Stationen, 5 min",
+    "Data tasks": "Datenaufgaben",
+    "Depth maps every 5 min, budget, outlet flow": "Wassertiefenkarten alle 5 min, Wasserbilanz und Abfluss am Gebietsauslass",
+    "Derive water level": "Wasserstand ableiten",
+    "Detail": "Einzelheiten",
+    "Discharge at time": "Durchfluss zum Zeitpunkt",
+    "Dry follow-up (min)": "Trockenphase danach (min)",
+    "Dry surface": "Trockene Oberfläche",
+    "Event (UTC)": "Ereignis (UTC)",
+    "Fetch and prepare": "Abrufen und aufbereiten",
+    "Fetch and prepare an event": "Ereignis abrufen und aufbereiten",
+    "Fetch sensor data": "Sensordaten abrufen",
+    "Fetch the data for this period first": "Daten für diesen Zeitraum zuerst abrufen",
+    "Field per 10 m cell and 5-min interval, or catchment mean with the same volume": "Niederschlagsfeld je 10-m-Zelle und Fünf-Minuten-Intervall oder Gebietsmittel mit gleichem Volumen",
+    "Field per cell": "Niederschlagsfeld je Rasterzelle",
+    "First interval": "Erstes Intervall",
+    "Forecast +15 to +180 min of each run, 15-min sums, ~2 km triangles; from 1 Dec 2026.": "Vorhersage +15 bis +180 min jedes Laufs, 15-Minuten-Summen, etwa 2-km-Dreiecke; ab 1. Dezember 2026.",
+    "Full shallow water, max. step as set, CFL 0.4": "Vollständige Flachwassergleichungen, eingestellte maximale Schrittweite, CFL 0,4",
+    "HOBO / other": "HOBO / sonstige",
+    "Hydraulic case": "Hydraulisches Modellgebiet",
+    "ICON-D2 archive": "ICON-D2-Archiv",
+    "ICON-D2, Open-Meteo": "ICON-D2, Open-Meteo",
+    "ICON-D2, own archive": "ICON-D2, eigenes Archiv",
+    "Infiltr. (mm/h)": "Infiltr. (mm/h)",
+    "Infiltration": "Infiltration",
+    "Infiltration (mm/h)": "Infiltration (mm/h)",
+    "Infiltration capacity (mm/h)": "Infiltrationskapazität (mm/h)",
+    "Initial time step": "Anfängliche Zeitschrittweite",
+    "Intensity (mm/h)": "Intensität (mm/h)",
+    "Internal workspace": "Interner Arbeitsbereich",
+    "Intervals of 5 min": "Anzahl Fünf-Minuten-Intervalle",
+    "Intervals {v0}–{v1} ({v2} min), infiltration {v3} mm/h. {v4}": "Intervalle {v0}–{v1} ({v2} min), Infiltration {v3} mm/h. {v4}",
+    "Itzï 26.6; LISFLOOD-FP was removed on 1 Dec 2026, its earlier runs stay readable.": "Itzï 26.6; LISFLOOD-FP wurde am 1. Dezember 2026 entfernt. Frühere Ergebnisse bleiben lesbar.",
+    "Itzï receives the rain field per cell, LISFLOOD-FP the catchment mean of the same volume.": "Itzï erhält das Niederschlagsfeld je Rasterzelle, LISFLOOD-FP das Gebietsmittel mit gleichem Volumen.",
+    "Itzï receives the rainfall field per 10 m cell. The maximum surface-flow step caps the adaptive solver step (CFL 0.4).": "Itzï erhält das Niederschlagsfeld je 10-m-Zelle. Die maximale Abflusszeitschrittweite begrenzt den adaptiven Lösungsschritt (CFL 0,4).",
+    "Itzï settings": "Itzï-Einstellungen",
+    "LISFLOOD-FP (removed, archived run)": "LISFLOOD-FP (entfernt, archivierter Modelllauf)",
+    "LOO RMSE": "LOO-RMSE",
+    "LOO bias": "LOO-Verzerrung",
+    "LOO: each station left out in turn and predicted from the others, every rainy 5-min interval (mm / 5 min). Lower RMSE = better reproduction of unseen gauges. Not available for radar.": "LOO: Jede Station wird abwechselnd ausgelassen und für jedes nasse Fünf-Minuten-Intervall aus den anderen geschätzt (mm / 5 min). Kleinere RMSE bedeutet bessere Vorhersage nicht einbezogener Messstellen. Für Radar nicht verfügbar.",
+    "Layer": "Kartenebene",
+    "Layers ▴": "Kartenebenen ▴",
+    "Layers ▾": "Kartenebenen ▾",
+    "Less than 1 % of the rain reached the outlet in this window: most water is still travelling over the slopes or ponding. Extend the window or add a dry follow-up to see the recession.": "Weniger als 1 % des Niederschlags hat den Gebietsauslass in diesem Zeitraum erreicht. Der Großteil fließt noch über die Hänge oder sammelt sich in Senken. Zeitraum verlängern oder eine Trockenphase ergänzen, um den Rückgang zu sehen.",
+    "M0 domain · M1 acquisition · M2 observations · M3 forcing · M4 runs · M5 evaluation": "M0 Modellgebiet · M1 Datenbeschaffung · M2 Beobachtungen · M3 Antriebsdaten · M4 Modellläufe · M5 Auswertung",
+    "Manage stations, hardware and sites": "Stationen, Hardware und Standorte verwalten",
+    "Manning n per cell from CORINE classes (working values, not calibrated)": "Manning-n je Rasterzelle aus CORINE-Klassen (Arbeitswerte, nicht kalibriert)",
+    "Map": "Karte",
+    "Max. surface-flow step": "Max. Abflusszeitschrittweite",
+    "Max. surface-flow step (s)": "Max. Abflusszeitschrittweite (s)",
+    "Maximum water depth": "Maximale Wassertiefe",
+    "Mean over the active cells of the case, per 5 minutes.": "Mittelwert über die aktiven Rasterzellen des Modellgebiets, je 5 Minuten.",
+    "Method": "Methode",
+    "Minutes from each run's start. Dashed: LISFLOOD-FP; solid: Itzï.": "Minuten seit Beginn des jeweiligen Modelllaufs. Gestrichelt: LISFLOOD-FP; durchgezogen: Itzï.",
+    "Model geometry": "Modellgeometrie",
+    "Model setup": "Modellaufbau",
+    "Module": "Modul",
+    "Monitoring stations": "Messstationen",
+    "Move run {v0} to the trash folder (data/trash/jobs)?": "Modelllauf {v0} in den Papierkorb (data/trash/jobs) verschieben?",
+    "Neighbours": "Nachbarstationen",
+    "New password": "Neues Passwort",
+    "No completed runs selected": "Keine abgeschlossenen Modellläufe ausgewählt",
+    "No depth map for this run ({v0}).": "Keine Wassertiefenkarte für diesen Modelllauf ({v0}).",
+    "No edge flows stored for this run": "Keine Zellkantenflüsse für diesen Modelllauf gespeichert",
+    "No products for station {v0} yet. Prepare the standard day or fetch an event.": "Noch keine Produkte für Station {v0}. Referenzereignis vorbereiten oder ein Ereignis abrufen.",
+    "No runs selected": "Keine Modellläufe ausgewählt",
+    "No runs yet.": "Noch keine Modellläufe vorhanden.",
+    "No site selected.": "Kein Standort ausgewählt.",
+    "No tasks yet.": "Noch keine Aufgaben vorhanden.",
+    "Not checked yet.": "Noch nicht geprüft.",
+    "Not stored for this run (runs before 30 Nov 2026 keep the maximum only).": "Für diesen Modelllauf nicht gespeichert (Läufe vor dem 30. November 2026 enthalten nur das Maximum).",
+    "On hold since {v0}: {v1}": "Seit {v0} zurückgestellt: {v1}",
+    "One model per run. Choose the model first; only its own settings are shown.": "Ein Modell je Lauf. Zuerst das Modell wählen; angezeigt werden nur dessen Einstellungen.",
+    "Open a product with “Map”.": "Ein Produkt über „Karte“ öffnen.",
+    "Open site in station management": "Standort in der Stationsverwaltung öffnen",
+    "OpenStreetMap": "OpenStreetMap",
+    "OpenTopoMap": "OpenTopoMap",
+    "Operator sign-in": "Interne Anmeldung",
+    "Outflow": "Abfluss",
+    "Outflow (m³)": "Abfluss (m³)",
+    "Outflow record": "Abflussaufzeichnung",
+    "Outflow share": "Abflussanteil",
+    "Outlet": "Gebietsauslass",
+    "Outlet cell held at zero water depth; all other edges closed": "Wassertiefe der Auslasszelle auf null gehalten; alle anderen Ränder geschlossen",
+    "Outlet discharge of the selected runs": "Abfluss am Gebietsauslass für die gewählten Modellläufe",
+    "Peak (l/s)": "Scheitelabfluss (l/s)",
+    "Period": "Zeitraum",
+    "Period (UTC)": "Zeitraum (UTC)",
+    "Planned sensors": "Geplante Sensoren",
+    "Point measurements interpolated to the 10 m case grid.": "Punktmessungen, auf das 10-m-Modellraster interpoliert.",
+    "Position source": "Positionsquelle",
+    "Power": "Exponent",
+    "Prepare": "Vorbereiten",
+    "Prepare rainfall events from DWD data, run Itzï, read the results. The page queues work; the analysis worker executes it.": "Niederschlagsereignisse aus DWD-Daten aufbereiten, Itzï ausführen und Ergebnisse ansehen. Die Seite stellt Aufgaben in die Warteschlange; der Analyseprozess führt sie aus.",
+    "Prepare rainfall products": "Niederschlagsprodukte vorbereiten",
+    "Prepare the rainfall products first.": "Zuerst die Niederschlagsprodukte vorbereiten.",
+    "Prepared rainfall products": "Vorbereitete Niederschlagsprodukte",
+    "Product": "Produkt",
+    "Products per module": "Produkte je Modul",
+    "Public IDs": "Öffentliche Kennungen",
+    "Public station catalog": "Öffentlicher Stationskatalog",
+    "Public station map. Drag to pan and use plus or minus to zoom.": "Öffentliche Stationskarte. Zum Verschieben ziehen; mit Plus oder Minus zoomen.",
+    "Quasi gauge-adjusted 1 km radar composite, remapped to 10 m.": "Quasi-messstellenangeeichtes 1-km-Radarkomposit, auf 10 m umgerechnet.",
+    "Queued here, executed by the analysis worker.": "Hier eingereiht, vom Analyseprozess ausgeführt.",
+    "Queued {v0} preparation tasks.": "{v0} Aufbereitungsaufgaben eingereiht.",
+    "Queued {v0} standard day ({v1}). See “Runs and results”.": "Referenzereignis für {v0} eingereiht ({v1}). Siehe „Modellläufe und Ergebnisse“.",
+    "Queued {v0}.": "Eingereiht: {v0}.",
+    "Queued: {v0}. The list updates when the worker has finished.": "Eingereiht: {v0}. Die Liste wird nach Abschluss durch den Analyseprozess aktualisiert.",
+    "RADOLAN YW, 5 min": "RADOLAN YW, 5 min",
+    "Radius (km)": "Suchradius (km)",
+    "Rain": "Niederschlag",
+    "Rain (min)": "Niederschlagsdauer (min)",
+    "Rain (mm)": "Niederschlag (mm)",
+    "Rain (m³)": "Niederschlag (m³)",
+    "Rain field": "Niederschlagsfeld",
+    "Rain field · {v0} · {v1}": "Niederschlagsfeld · {v0} · {v1}",
+    "Rain input": "Niederschlagseintrag",
+    "Rain pattern": "Niederschlagsverteilung",
+    "Rain series unavailable for this source": "Niederschlagszeitreihe für diese Quelle nicht verfügbar",
+    "Rainfall": "Niederschlag",
+    "Rainfall interval": "Niederschlagsintervall",
+    "Rainfall product": "Niederschlagsprodukt",
+    "Rainfall products ready.": "Niederschlagsprodukte bereit.",
+    "Rainfall · Simulation · Analysis · Monitoring": "Niederschlag · Simulation · Analyse · Messnetz",
+    "Reason for release": "Begründung der Freigabe",
+    "Recipe valid.": "Laufkonfiguration gültig.",
+    "Release": "Freigeben",
+    "Release catchment": "Einzugsgebiet freigeben",
+    "Release station {v0}": "Station {v0} freigeben",
+    "Released station locations": "Öffentlich freigegebene Standorte",
+    "Released stations": "Öffentlich freigegebene Stationen",
+    "Released {v0}: {v1}": "Am {v0} freigegeben: {v1}",
+    "Release…": "Freigeben…",
+    "Repeat new password": "Neues Passwort wiederholen",
+    "Residual": "Bilanzrest",
+    "Result map": "Ergebniskarte",
+    "Result time": "Ergebniszeitpunkt",
+    "Results": "Ergebnisse",
+    "Results (NetCDF)": "Ergebnisse (NetCDF)",
+    "Review sensor assignments": "Sensorzuordnungen prüfen",
+    "Roughness": "Rauheit",
+    "Run": "Modelllauf",
+    "Run Itzï standard day": "Itzï-Referenzereignis ausführen",
+    "Run {v0} moved to trash/jobs/ in the data directory.": "Modelllauf {v0} nach trash/jobs/ im Datenverzeichnis verschoben.",
+    "Runs": "Modellläufe",
+    "Runs differ in {v0}: differences are not due to the model alone.": "Die Modellläufe unterscheiden sich in {v0}: Unterschiede sind nicht allein auf das Modell zurückzuführen.",
+    "Save new password": "Neues Passwort speichern",
+    "Scroll to zoom · drag to pan · click a cell for its time series": "Scrollen zum Zoomen · Ziehen zum Verschieben · Rasterzelle für ihre Zeitreihe anklicken",
+    "Scroll to zoom · drag to pan · click a site": "Scrollen zum Zoomen · Ziehen zum Verschieben · Standort anklicken",
+    "Scroll to zoom · drag to pan · click to select": "Scrollen zum Zoomen · Ziehen zum Verschieben · Anklicken zum Auswählen",
+    "Scroll to zoom · drag to pan · double-click to reset": "Scrollen zum Zoomen · Ziehen zum Verschieben · Doppelklick zum Zurücksetzen",
+    "Select": "Auswählen",
+    "Select a station to see its public metadata.": "Eine Station auswählen, um ihre öffentlichen Metadaten zu sehen.",
+    "Select products to compare their catchment rainfall and, for station methods, the leave-one-station-out error.": "Produkte zum Vergleich des Gebietsniederschlags auswählen. Bei stationsbasierten Verfahren wird zusätzlich der Fehler beim wechselweisen Auslassen einer Station verglichen.",
+    "Selected": "Ausgewählt",
+    "Sensor data": "Sensordaten",
+    "Set up a run": "Modelllauf einrichten",
+    "Sign in": "Anmelden",
+    "Sites and candidate catchments": "Standorte und vorläufige Einzugsgebiete",
+    "Sites and installed hardware come from the": "Standorte und installierte Geräte stammen aus der",
+    "Solver": "Lösungsverfahren",
+    "Source · method": "Quelle · Methode",
+    "Standard day": "Referenzereignis",
+    "Start (UTC)": "Beginn (UTC)",
+    "Start here: choose the catchment that all following steps use. One hydraulic case per delineated outlet. A catchment with review flags can be prepared once it has been released with a reason; preparing builds the domain, the model case and its layers (several minutes, run by the worker).": "Hier beginnen: das Einzugsgebiet für alle weiteren Schritte wählen. Je abgegrenztem Gebietsauslass gibt es ein hydraulisches Modellgebiet. Bei offenen Prüfpunkten ist zuerst eine begründete Freigabe nötig. Die Vorbereitung erstellt Modellgebiet, Modellkonfiguration und Kartenebenen (mehrere Minuten, vom Analyseprozess ausgeführt).",
+    "Start state": "Anfangszustand",
+    "State": "Zustand",
+    "Station management": "Stationsverwaltung",
+    "Station metadata selected for public access. Coordinates appear only where released.": "Für die Öffentlichkeit ausgewählte Stationsmetadaten. Koordinaten erscheinen nur bei ausdrücklicher Freigabe.",
+    "Station {v0} released.": "Station {v0} freigegeben.",
+    "Status": "Status",
+    "Stop": "Stoppen",
+    "Stop requested for {v0}; the worker ends the model within a few seconds.": "Stopp für {v0} angefordert; der Analyseprozess beendet das Modell innerhalb weniger Sekunden.",
+    "Stopping…": "Wird gestoppt…",
+    "Stored at end": "Am Ende gespeichert",
+    "Stored at end (m³)": "Am Ende gespeichert (m³)",
+    "Summary (JSON)": "Zusammenfassung (JSON)",
+    "Terrain": "Gelände",
+    "The selected runs belong to different catchments; compare discharge per unit area, not in l/s.": "Die gewählten Modellläufe gehören zu verschiedenen Einzugsgebieten. Abflussspende statt Abfluss in l/s vergleichen.",
+    "Tick completed runs in “Runs and results”.": "Abgeschlossene Modellläufe unter „Modellläufe und Ergebnisse“ markieren.",
+    "Tick products in the table": "Produkte in der Tabelle markieren",
+    "Tick runs in “Runs and results”.": "Modellläufe unter „Modellläufe und Ergebnisse“ markieren.",
+    "Uniform test pulse (numerical control)": "Gleichmäßiger Testimpuls (numerischer Kontrollversuch)",
+    "Updated": "Aktualisiert",
+    "Updated (UTC)": "Aktualisiert (UTC)",
+    "Uplinks from gisma/mikrotik-burgwald.": "Funkmeldungen aus gisma/mikrotik-burgwald.",
+    "Use 12 to 256 characters. Changing your password ends your other sessions.": "12 bis 256 Zeichen verwenden. Eine Passwortänderung beendet Ihre anderen Sitzungen.",
+    "Variable": "Messgröße",
+    "Variogram": "Variogramm",
+    "Volume (m³)": "Volumen (m³)",
+    "Water balance": "Wasserbilanz",
+    "Water balance (numerical)": "Numerische Wasserbilanz",
+    "Water depth at time": "Wassertiefe zum Zeitpunkt",
+    "Water level values": "Wasserstandswerte",
+    "What the worker will run.": "Was der Analyseprozess ausführen wird.",
+    "Whole catchment": "Ganzes Einzugsgebiet",
+    "Window": "Zeitfenster",
+    "Window extends past the product.": "Das Zeitfenster reicht über das Produkt hinaus.",
+    "Workflow overview": "Ablaufübersicht",
+    "Your account determines whether you can read, edit or administer station records.": "Ihr Benutzerkonto legt fest, ob Sie Stationsdaten lesen, bearbeiten oder verwalten können.",
+    "Zero infiltration: an upper bound for surface runoff, not a realistic forest response.": "Ohne Infiltration: eine Obergrenze des Oberflächenabflusses, keine realistische Reaktion eines Waldeinzugsgebiets.",
+    "balance closes": "Bilanz schließt",
+    "best": "bester Wert",
+    "bilinear": "bilinear",
+    "built": "erstellt",
+    "catchment mean (mm / 5 min)": "Gebietsmittel (mm / 5 min)",
+    "catchment mean per interval": "Gebietsmittel je Intervall",
+    "check balance": "Bilanz prüfen",
+    "closes": "schließt",
+    "cumulative (mm)": "kumuliert (mm)",
+    "discharge (l/s)": "Durchfluss (l/s)",
+    "field per cell": "Niederschlagsfeld je Rasterzelle",
+    "hydraulic case built": "hydraulisches Modellgebiet erstellt",
+    "inside another candidate catchment": "innerhalb eines anderen vorläufigen Einzugsgebiets",
+    "kriging with ext. drift (elevation)": "Kriging mit externer Drift (Höhe)",
+    "nearest": "nächster Nachbar",
+    "needs checking": "muss geprüft werden",
+    "none": "keine",
+    "not built": "nicht erstellt",
+    "not prepared": "nicht vorbereitet",
+    "on hold": "zurückgestellt",
+    "ordinary kriging": "gewöhnliches Kriging",
+    "outdated — rebuild from registry": "veraltet – aus der Stationsverwaltung neu erstellen",
+    "outlet discharge (l/s)": "Abfluss am Gebietsauslass (l/s)",
+    "outlet site": "Auslassstandort",
+    "prepared": "vorbereitet",
+    "pressure (PS-LB)": "Druck (PS-LB)",
+    "pulse {v0} mm/h": "Niederschlagsimpuls {v0} mm/h",
+    "rain, catchment mean (mm / 5 min)": "Niederschlag, Gebietsmittel (mm / 5 min)",
+    "ready": "bereit",
+    "registry position changed · rebuild model geometry": "Standort geändert · Modellgeometrie neu erstellen",
+    "review flag open": "Prüfung offen",
+    "selected": "ausgewählt",
+    "separate calculation cell": "getrennte Rechenzelle",
+    "stage (m)": "Wasserstand (m)",
+    "station registry": "Stationsverwaltung",
+    "station {v0} ({v1}) · {v2} km², {v3} cells": "Station {v0} ({v1}) · {v2} km², {v3} Rasterzellen",
+    "terrain coverage open": "Geländeabdeckung ungeklärt",
+    "triangle": "Dreieckszuordnung",
+    "ultrasonic (DDS75)": "Ultraschall (DDS75)",
+    "variogram {v0}, range {v1} km, nugget {v2} %": "Variogramm {v0}, Reichweite {v1} km, Nugget {v2} %",
+    "water depth (mm)": "Wassertiefe (mm)",
+    "{v0} (legacy)": "{v0} (Altbestand)",
+    "{v0} Event {v1}–{v2} UTC.": "{v0} Ereignis {v1}–{v2} UTC.",
+    "{v0} UTC · {v1} of {v2}": "{v0} UTC · {v1} von {v2}",
+    "{v0} km": "{v0} km",
+    "{v0} km² (candidate outlet)": "{v0} km² (vorläufiger Gebietsauslass)",
+    "{v0} min from #{v1}": "{v0} min ab Intervall #{v1}",
+    "{v0} min model time": "{v0} min Modellzeit",
+    "{v0} min, {v1} mm catchment mean": "{v0} min, {v1} mm Gebietsmittel",
+    "{v0} min, {v1}–{v2} UTC": "{v0} min, {v1}–{v2} UTC",
+    "{v0} mm/h constant": "{v0} mm/h konstant",
+    "{v0} m³ (tolerance {v1})": "{v0} m³ (Toleranz {v1})",
+    "{v0} m³ = {v1} mm catchment mean": "{v0} m³ = {v1} mm Gebietsmittel",
+    "{v0} m³ rain → {v1} m³ left the outlet ({v2} %), {v3} m³ still on the surface at the end. Peak outlet discharge {v4} l/s. Numerical water balance {v5} (residual {v6} m³, tolerance {v7} m³).": "{v0} m³ Niederschlag → {v1} m³ am Gebietsauslass abgeflossen ({v2} %), {v3} m³ am Ende noch an der Oberfläche gespeichert. Scheitelabfluss {v4} l/s. Numerische Wasserbilanz {v5} (Bilanzrest {v6} m³, Toleranz {v7} m³).",
+    "{v0} of {v1} catchments prepared. Rainfall products, runs and the standard day refer to the selected one.": "{v0} von {v1} Einzugsgebieten vorbereitet. Niederschlagsprodukte, Modellläufe und Referenzereignis beziehen sich auf das gewählte Gebiet.",
+    "{v0} settings": "{v0}-Einstellungen",
+    "{v0} sites, {v1} candidate catchments ({v2})": "{v0} Standorte, {v1} vorläufige Einzugsgebiete ({v2})",
+    "{v0} values; {v1} flagged (red, not joined).": "{v0} Werte; {v1} mit Prüfkennzeichen (rot, ohne Verbindungslinie).",
+    "{v0} · station {v1}": "{v0} · Station {v1}",
+    "{v0} · {v1} · infiltration {v2} mm/h": "{v0} · {v1} · Infiltration {v2} mm/h",
+    "{v0} · {v1} · station {v2}": "{v0} · {v1} · Station {v2}",
+    "{v0} · {v1} · {v2} km²{v3}": "{v0} · {v1} · {v2} km²{v3}",
+    "{v0} · {v1}–{v2} · {v3} mm": "{v0} · {v1}–{v2} · {v3} mm",
+    "{v0} – {v1} UTC · {v2} intervals.{v3}": "{v0} – {v1} UTC · {v2} Intervalle.{v3}",
+    "{v0}–{v1} · {v2} · {v3} · {v4} mm": "{v0}–{v1} · {v2} · {v3} · {v4} mm",
+    "The request could not be completed. Please refresh or contact an administrator.": "Die Anfrage konnte nicht abgeschlossen werden. Bitte aktualisieren oder die Administration kontaktieren.",
+    "Change password": "Passwort ändern",
+    "Choose your own password before using the workspace.": "Vor der Nutzung des Arbeitsbereichs bitte ein eigenes Passwort festlegen.",
+    "Change the password for {username}.": "Passwort für {username} ändern.",
+    "Sign-in failed.": "Anmeldung fehlgeschlagen.",
+    "The new passwords do not match.": "Die neuen Passwörter stimmen nicht überein.",
+    "The workspace could not be reached.": "Der Arbeitsbereich ist nicht erreichbar.",
+    "{name} · {status} · {coordinates}": "{name} · {status} · {coordinates}",
+    "Coordinates not released.": "Koordinaten nicht freigegeben.",
+    "{count} released locations · select a marker for details.": "{count} freigegebene Standorte · Markierung für Einzelheiten auswählen.",
+    "Not released": "Nicht freigegeben",
+    "No stations have been released for public access yet.": "Es wurden noch keine Stationen öffentlich freigegeben.",
+    "No public locations.": "Keine öffentlichen Standorte.",
+    "Field help": "Erläuterung",
+    "Help could not be loaded. Close this window and try again.": "Die Erläuterung konnte nicht geladen werden. Fenster schließen und erneut versuchen.",
+    "No data": "Keine Daten",
+    "Base map and opacity": "Hintergrundkarte und Deckkraft",
+    "Base map opacity": "Deckkraft der Hintergrundkarte",
+    "Overlay opacity": "Deckkraft der Überlagerung",
+    "OpenStreetMap (grey)": "OpenStreetMap (grau)",
+    "No background": "Kein Kartenhintergrund",
+    "Mean": "Mittelwert",
+    "Max. depth": "Max. Wassertiefe",
+    "water_depth": "Wassertiefe",
+    "distance": "Abstand",
+    "rainfall_as_reported": "Niederschlag laut Gerät",
+    "battery_voltage": "Batteriespannung",
+    "battery": "Batterie",
+    "external_power": "Externe Stromversorgung",
+    "exponential": "exponentiell",
+    "spherical": "sphärisch",
+    "queued": "eingereiht",
+    "running": "läuft",
+    "completed": "abgeschlossen",
+    "failed": "fehlgeschlagen",
+    "interrupted": "unterbrochen",
+    "cancelled": "abgebrochen",
+    "stopping": "wird gestoppt",
+    "review": "Prüfung erforderlich",
+    "present": "vorhanden",
+    "missing": "fehlt",
+    "outdated": "veraltet",
+    "incomplete": "unvollständig",
+    "recorded": "erfasst",
+    "current": "aktuell",
+    "field": "Niederschlagsfeld je Rasterzelle",
+    "catchment_mean": "Gebietsmittel",
+    "simulated outlet discharge": "simulierter Abfluss am Gebietsauslass",
+    "See technical log for details.": "Einzelheiten stehen im technischen Protokoll.",
+    " (is the worker running?)": " (läuft der Analyseprozess?)",
+    "none yet": "noch keine",
+    "check": "prüfen",
+    "Frame unavailable": "Kartenbild nicht verfügbar",
+    "basemap.de grey (BKG)": "basemap.de grau (BKG)",
+    "basemap.de colour (BKG)": "basemap.de farbig (BKG)",
+    "TopPlusOpen light grey (BKG)": "TopPlusOpen hellgrau (BKG)",
+    "TopPlusOpen grey (BKG)": "TopPlusOpen grau (BKG)",
+    "OpenTopoMap (topographic)": "OpenTopoMap (topografisch)",
+    "OpenStreetMap (standard)": "OpenStreetMap (Standard)",
+    "No base map": "Keine Hintergrundkarte",
+    "Fetch Mikrotik sensor data": "Mikrotik-Sensordaten abrufen",
+    "Derive water level per site": "Wasserstand je Standort ableiten",
+    "Export assignments from station registry": "Zuordnungen aus der Stationsverwaltung exportieren",
+    "Fetch and prepare a rainfall event": "Niederschlagsereignis abrufen und aufbereiten",
+    "Prepare a catchment for model runs": "Einzugsgebiet für Modellläufe vorbereiten",
+    "Sync ICON-D2 archive (last days)": "ICON-D2-Archiv abgleichen (letzte Tage)",
+    "Shared weather archive": "Gemeinsames Wetterarchiv",
+    "Validated coverage is checked when preparing an event": "Die geprüfte Datenabdeckung wird bei der Ereignisaufbereitung kontrolliert.",
+    "DWD 5-min station precipitation": "DWD-Stationsniederschlag, 5 min",
+    "RADOLAN archives": "RADOLAN-Archive",
+    "ICON-D2 own archive (mirror)": "Eigenes ICON-D2-Archiv (Spiegelkopie)",
+    "Station registry": "Stationsverwaltung",
+    "Initialise the station registry": "Stationsverwaltung initialisieren",
+    "Registry sensor assignments": "Sensorzuordnungen der Stationsverwaltung",
+    "Stage registry consistency": "Konsistenz von Wasserstand und Stationsverwaltung",
+    "Registry and observation inputs must match the stage derivation": "Stationsdaten und Beobachtungen müssen zur Wasserstandsableitung passen.",
+    "Mikrotik uplinks (raw copy)": "Mikrotik-Funkmeldungen (Rohdatenkopie)",
+    "ICON-D2 Open-Meteo archive": "ICON-D2-Archiv von Open-Meteo",
+    "Terrain, soils, land use": "Gelände, Böden, Landnutzung",
+    "Mikrotik observations": "Mikrotik-Beobachtungen",
+    "Stage per site": "Wasserstand je Standort",
+    "Discharge per site": "Abfluss je Standort",
+    "Outlet delineation": "Einzugsgebietsabgrenzung",
+    "Hydraulic cases": "Hydraulische Modellgebiete",
+    "Forcing per outlet": "Antriebsdaten je Gebietsauslass",
+    "Model runs": "Modellläufe",
+    "Evaluation against observations": "Auswertung anhand von Beobachtungen",
+    "contract only": "Bisher nur Schnittstelle festgelegt",
+    "{start} to {end}": "{start} bis {end}",
+    "{complete}/{expected} complete months ({span})": "{complete}/{expected} vollständige Monate ({span})",
+    "{hours} validated hours": "{hours} geprüfte Stunden",
+    "{month} through {to}": "{month} bis {to}",
+    "partial: {parts}": "teilweise: {parts}",
+    "{count} unverified month files": "{count} ungeprüfte Monatsdateien",
+    "last request {time} (HTTP {status})": "letzte Anfrage {time} (HTTP {status})",
+    "{parts}": "{parts}",
+    "{count} files": "{count} Dateien",
+    "{count} rows": "{count} Zeilen",
+    "{status}={count}": "{status}={count}",
+    "{model}:{status}={count}": "{model}:{status}={count}",
+    "{days} days mirrored; last sync {time} (status {status}, {changed} files changed)": "{days} Tage gespiegelt; letzter Abgleich {time} (Status {status}, {changed} Dateien geändert)",
+    "{stations} stations; {sites} sites; {devices} devices; {unverified_sites} sites and {unverified_devices} devices to verify": "{stations} Stationen; {sites} Standorte; {devices} Geräte; {unverified_sites} Standorte und {unverified_devices} Geräte zu prüfen",
+    "{ready} of {total} assignments ready for stage derivation": "{ready} von {total} Zuordnungen für die Wasserstandsableitung bereit",
+    "Standard day: 8 October 2026 (without infiltration, upper bound)": "Referenzereignis: 8. Oktober 2026 (ohne Infiltration, Obergrenze)",
+    "One fixed reference event per model and catchment, so that each model can be rerun and checked against its own earlier results after code or input changes. The rainfall products are prepared on the grid of the selected catchment; each model is configured and run separately.": "Ein festes Referenzereignis je Modell und Einzugsgebiet ermöglicht nach Änderungen am Code oder an Eingangsdaten einen erneuten Lauf und den Vergleich mit früheren eigenen Ergebnissen. Niederschlagsprodukte werden auf dem Raster des gewählten Einzugsgebiets vorbereitet; jedes Modell wird getrennt eingerichtet und ausgeführt.",
+    "Without infiltration: an upper bound for surface water, not a realistic forest response. Rain field per 10 m cell. 05:10-07:10 UTC holds the wettest two hours of the radar event over station 101 (about 104,900 of 196,300 m3; YW stamps read as interval start). Zero infiltration: upper bound for surface runoff. Maximum surface-flow step 0.25 s.": "Ohne Infiltration: eine Obergrenze des Oberflächenwassers, keine realistische Reaktion eines Waldeinzugsgebiets. Niederschlagsfeld je 10-m-Zelle. 05:10–07:10 UTC umfasst die nassesten zwei Stunden des Radarereignisses über Station 101 (etwa 104.900 von 196.300 m³; YW-Zeitstempel als Intervallbeginn gelesen). Ohne Infiltration wird eine Obergrenze des Oberflächenabflusses berechnet. Maximale Abflusszeitschrittweite 0,25 s.",
+    "No mapped watercourse near the site; the outlet follows the terrain flow path only.": "Kein kartiertes Gewässer in Standortnähe; der Gebietsauslass folgt nur dem Geländefließweg.",
+    "The site was matched to a nearby mapped watercourse with a different name.": "Der Standort wurde einem nahen kartierten Gewässer mit anderem Namen zugeordnet.",
+    "Another strong flow path within the search radius drains past the chosen cell.": "Ein weiterer ausgeprägter Fließweg im Suchradius entwässert an der gewählten Zelle vorbei.",
+    "A nearby flow has more than ten times the contributing area of the chosen cell.": "Ein naher Fließweg hat mehr als die zehnfache beitragende Fläche der gewählten Zelle.",
+    "The outlet cell lies more than three raster cells from the surveyed site.": "Die Auslasszelle liegt mehr als drei Rasterzellen vom erfassten Standort entfernt.",
+    "The site name refers to a confluence; check that the outlet cell lies on the intended side of it.": "Der Standortname bezeichnet einen Zusammenfluss. Die Lage der Auslasszelle auf der vorgesehenen Seite prüfen.",
+    "The site lies outside the terrain raster.": "Der Standort liegt außerhalb des Geländerasters.",
+    "No suitable flow cell was found near the site.": "In Standortnähe wurde keine geeignete Abflusszelle gefunden.",
+    "Uniform pulse on a dry domain: a numerical water-budget control, not an event.": "Gleichmäßiger Impuls auf trockenem Modellgebiet: ein numerischer Wasserbilanz-Kontrollversuch, kein reales Ereignis.",
+    "Itzi receives the rainfall field per 10 m cell.": "Itzi erhält das Niederschlagsfeld je 10-m-Zelle.",
+    "Itzi receives the catchment-mean rate per interval (same volume, no spatial pattern).": "Itzi erhält das Gebietsmittel je Intervall (gleiches Volumen, keine räumliche Verteilung).",
+    " Variogram {v0}: range {v1} km, nugget {v2} % of sill, from {v3} rainy intervals.": " Variogramm {v0}: Reichweite {v1} km, Nugget {v2} % des Schwellenwerts, aus {v3} nassen Intervallen.",
+    "{v0}–{v1} · mean {v2} mm": "{v0}–{v1} · Mittelwert {v2} mm",
+    " · {v0} stations": " · {v0} Stationen",
+    "Depth": "Wassertiefe",
+    "Discharge": "Durchfluss",
+    "Cell {v0}/{v1} · E {v2} N {v3} (EPSG:25832)": "Rasterzelle {v0}/{v1} · E {v2} N {v3} (EPSG:25832)",
+    " · peak discharge {v0} l/s (cell throughflow)": " · maximaler Durchfluss {v0} l/s (Zelldurchfluss)",
+    " · no edge flows stored for this run": " · keine Zellkantenflüsse für diesen Modelllauf gespeichert",
+    "Deepest {v0} mm; {v1} ha deeper than 1 cm.": "Maximale Wassertiefe {v0} mm; {v1} ha mit mehr als 1 cm Wassertiefe.",
+    " LISFLOOD-FP writes depths in whole millimetres.": " LISFLOOD-FP speichert Wassertiefen in ganzen Millimetern.",
+    "Site {v0} · {v1}": "Standort {v0} · {v1}",
+    "Retrieved {v0}": "Abgerufen am {v0}",
+    " · commit {v0}": " · Quellstand {v0}",
+    " · not prepared yet: “Prepare” in step 1": " · noch nicht vorbereitet: „Vorbereiten“ in Schritt 1",
+    " · review flag open: “Release…” in step 1, then “Prepare”": " · Prüfung offen: „Freigeben…“ in Schritt 1, anschließend „Vorbereiten“",
+    " · on hold by project decision": " · durch Projektentscheidung zurückgestellt",
+    " · terrain coverage open: cannot be prepared": " · Geländeabdeckung ungeklärt: Vorbereitung nicht möglich",
+    "Station {v0} · {v1}": "Station {v0} · {v1}",
+    " · released {v0}": " · am {v0} freigegeben",
+    "Please complete this field.": "Bitte dieses Feld ausfüllen.",
+    "Please check the value and format of this field.": "Bitte Wert und Format dieses Feldes prüfen.",
+    "{count} released location · select a marker for details.": "{count} freigegebener Standort · Markierung für Einzelheiten auswählen.",
+    "Technical log (English)": "Technisches Protokoll (Englisch)",
+    "pressure": "Druck",
+    "radar": "Radar",
+    "hobo": "HOBO",
+    "infiltration": "Infiltration",
+    "intensity": "Intensität",
+    "rain_minutes": "Niederschlagsdauer",
+    "dry_minutes": "Trockenphase",
+    "event_start": "Erstes Ereignisintervall",
+    "event_steps": "Anzahl Ereignisintervalle",
+    "event_product": "Ereignisprodukt",
+    "source": "Quelle",
+    "ok": "in Ordnung",
+    "unassigned": "ohne Zuordnung",
+    "missing_geometry": "Geometrie fehlt",
+    "unbound": "ohne Gerätebindung",
+    "Invalid username or password.": "Ungültiger Benutzername oder ungültiges Passwort.",
+    "Too many login attempts. Try again later.": "Zu viele Anmeldeversuche. Bitte später erneut versuchen.",
+    "Sign in to use the internal workspace.": "Bitte anmelden, um den internen Arbeitsbereich zu verwenden.",
+    "Session expired or account inactive. Sign in again.": "Sitzung abgelaufen oder Benutzerkonto inaktiv. Bitte erneut anmelden.",
+    "Current password is incorrect.": "Das aktuelle Passwort ist falsch.",
+    "Choose a different new password.": "Bitte ein anderes neues Passwort wählen.",
+    "Account storage is not configured.": "Die Benutzerverwaltung ist nicht eingerichtet.",
+    "Unsupported account storage.": "Die gespeicherte Benutzerverwaltung hat ein nicht unterstütztes Format.",
+    "This request origin is not allowed for the workspace.": "Diese Anfrage stammt nicht von einer zugelassenen Adresse des Arbeitsbereichs.",
+    "derived": "abgeleitet",
+    "no_reference_geometry": "Referenzgeometrie fehlt",
+    "no_observations": "Beobachtungen fehlen",
+    "no_device": "Gerät fehlt",
+    "no_accepted_observations": "Keine verwendbaren Beobachtungen",
+    "family_not_streamed": "Sensortyp ohne angebundenen Datenstrom",
+    "Constant infiltration capacity {rate} mm/h on every cell: rain above this rate becomes surface water, rain below it is removed without a soil-storage limit. Exploratory only; no saturation excess or subsurface flow.": "Konstante Infiltrationskapazität von {rate} mm/h in jeder Rasterzelle: Überschreitender Niederschlag wird Oberflächenwasser, der übrige Anteil wird ohne Begrenzung des Bodenspeichers entfernt. Nur zur Erkundung; kein Sättigungsüberschuss und kein unterirdischer Abfluss.",
+    "{task} · {source} · {start}–{end}": "{task} · {source} · {start}–{end}",
+    "{task} · station {station}": "{task} · Station {station}",
+    "instantaneous outflow at each mass interval": "Momentaner Abfluss je Massenbilanzintervall",
+    "mean outflow per output interval": "Mittlerer Abfluss je Ausgabeintervall",
+    "rain field per cell": "Niederschlagsfeld je Rasterzelle",
+    "power": "Exponent",
+    "neighbours": "Nachbarstationen",
+    "radius_km": "Suchradius (km)",
+    "model": "Modell",
+    "Burgwaldhydro · Model results": "Burgwaldhydro · Modellergebnisse",
+    "Public model results": "Öffentliche Modellergebnisse",
+    "Simulations and forecasts": "Simulationen und Vorhersagen",
+    "Prepared results using public weather inputs. These are model calculations, not station measurements.": "Aufbereitete Ergebnisse aus öffentlichen Wetterdaten. Es handelt sich um Modellrechnungen, nicht um Stationsmessungen.",
+    "Outlet flow (CSV)": "Abfluss am Gebietsauslass (CSV)",
+    "Modelled outlet flow is not an observed discharge measurement.": "Der berechnete Abfluss am Gebietsauslass ist keine gemessene Abflussbeobachtung.",
+    "Selected calculation cell": "Ausgewählte Rechenzelle",
+    "Model result map": "Karte der Modellergebnisse",
+    "This public result is unavailable.": "Dieses öffentliche Ergebnis ist nicht verfügbar.",
+    "Simulation": "Simulation",
+    "Forecast": "Vorhersage",
+    "Model catchment {case}": "Modellgebiet {case}",
+    "{count} public model runs. New completed eligible runs appear automatically.": "{count} öffentliche Modellläufe. Neue abgeschlossene und zulässige Läufe erscheinen automatisch.",
+    "No public model results are available yet.": "Noch keine öffentlichen Modellergebnisse verfügbar.",
+    "Valid: {start} – {end}": "Gültig: {start} – {end}",
+    "Forecast issued: {date}": "Modellstart der Wettervorhersage: {date}",
+    "Infiltration: {rate} mm/h. See the run settings for the calculation assumptions.": "Infiltration: {rate} mm/h. Die Modellannahmen stehen in den Einstellungen des Laufs.",
+    "Result requires review. A completed calculation does not establish agreement with field observations.": "Ergebnis muss geprüft werden. Eine abgeschlossene Rechnung belegt keine Übereinstimmung mit Feldbeobachtungen.",
+    "Eastward cell-edge flow": "Zellkantenfluss nach Osten",
+    "Southward cell-edge flow": "Zellkantenfluss nach Süden",
+    "Simulated outlet discharge (m³/s)": "Berechneter Abfluss am Gebietsauslass (m³/s)",
+    "No outlet record for this run": "Keine Abflussaufzeichnung für diesen Modelllauf",
+    "Calculation cell {row}/{column}": "Rechenzelle {row}/{column}",
+    "Water depth (m)": "Wassertiefe (m)",
+    "View": "Ansicht",
+    "Current forecast": "Aktuelle Prognose",
+    "Past calculations": "Vergangene Berechnungen",
+    "View prepared maps and time series. Forecasts are updated by the automatic model workflow.": "Fertige Karten und Zeitreihen ansehen. Prognosen werden durch den automatischen Modellablauf aktualisiert.",
+    "Forecast update in progress.": "Die Prognose wird aktualisiert.",
+    "Forecast processing completed.": "Die Prognoseberechnung ist abgeschlossen.",
+    "No new operational forecast is available yet.": "Noch keine neue operationelle Prognose verfügbar.",
+    "No operational forecast has completed yet. Past calculations are available separately.": "Noch keine operationelle Prognose abgeschlossen. Vergangene Berechnungen sind separat verfügbar.",
+    "Spatial Green-Ampt infiltration from soil and land cover; initial soil moisture estimated from field capacity.": "Räumliche Green-Ampt-Infiltration aus Boden- und Landbedeckungsdaten; anfängliche Bodenfeuchte anhand der Feldkapazität geschätzt.",
+    "Experimental forecast with provisional soil parameters and assumed initial moisture. Field validation is pending.": "Experimentelle Prognose mit vorläufigen Bodenparametern und angenommener Anfangsfeuchte. Die Feldprüfung steht noch aus.",
+    "Run the operational ICON-D2 forecast lane": "Operationellen ICON-D2-Prognoseablauf ausführen",
+    "ICON-D2 forecast": "ICON-D2-Prognose",
+    "Green-Ampt effective rainfall is supplied; no second hydraulic infiltration loss is applied.": "Wirksamer Niederschlag aus Green-Ampt wird vorgegeben; es erfolgt kein zweiter Infiltrationsabzug im hydraulischen Modell.",
+    "Operational ICON-D2 forecast": "Operationelle ICON-D2-Prognose",
+    "collecting": "Eingangsdaten werden abgerufen",
+    "preparing": "wird vorbereitet",
+    "modelling": "Modellrechnung läuft",
+    "blocked": "blockiert",
+    "configured": "eingerichtet",
+    "Play replay": "Wiedergabe starten",
+    "Pause replay": "Wiedergabe pausieren",
+    "Playback speed": "Abspielgeschwindigkeit",
+    "Itzï 26.6 surface-flow model.": "Itzï 26.6 für die Berechnung des Oberflächenabflusses.",
+    "Infiltration parameters": "Infiltrationsparameter",
+    "Provisional spatial parameters used to reduce rainfall before the Itzi simulation.": "Vorläufige räumliche Parameter zur Reduktion des Niederschlags vor der Itzï-Simulation.",
+    "Parameter map": "Parameterkarte",
+    "Infiltration parameter map": "Karte der Infiltrationsparameter",
+    "Saturated conductivity (mm/h)": "Gesättigte Leitfähigkeit (mm/h)",
+    "Suction and moisture deficit (mm)": "Saug- und Feuchtedefizit (mm)",
+    "Impervious fraction": "Versiegelungsanteil",
+    "Remove from queue": "Aus Warteschlange entfernen",
+    "ICON-D2 forecast · Green-Ampt": "ICON-D2-Prognose · Green-Ampt",
+    "Prepared rainfall event": "Vorbereitetes Niederschlagsereignis",
+    "How to read this forecast": "So liest du die Wetterprognose",
+    "The latest complete run remains available while a newer run is incomplete. Check the status for freshness. The preceding complete run has a separate ZIP download.": "Der jüngste vollständige Lauf bleibt verfügbar, während der DWD einen neueren Lauf bereitstellt. Der Status zeigt, ob die Prognose veraltet ist. Für den vorherigen vollständigen Lauf gibt es einen eigenen ZIP-Download.",
+    "The charts show gross precipitation in millimetres, averaged over each catchment by the area covered by each native DWD grid cell. The cumulative chart adds the intervals from the start of the selected run. Use the slider to read each 15-minute interval in UTC.": "Die Diagramme zeigen den Bruttoniederschlag in Millimetern als Gebietsmittel. Jede DWD-Rasterzelle geht mit ihrer Fläche innerhalb des Einzugsgebiets ein. Die kumulierte Kurve summiert die Intervalle ab Modellstart dieses Laufs. Mit dem Regler kannst du jedes Viertelstundenintervall in UTC ablesen.",
+    "How to read the model results": "So liest du die Modellergebnisse",
+    "The current forecast view shows the latest published result still within its forecast period for each catchment. Past calculations are listed separately.": "Die Prognoseansicht zeigt je Einzugsgebiet das jüngste veröffentlichte Ergebnis, dessen Vorhersagezeitraum noch läuft. Vergangene Berechnungen stehen in einer eigenen Ansicht.",
+    "This status follows processing in Burgwald. The weather view shows DWD run completeness, precipitation and ZIP downloads.": "Dieser Status zeigt die Verarbeitung in Burgwald. In der Wetteransicht findest du den Stand der DWD-Läufe, den Niederschlag und die ZIP-Downloads.",
+    "Model preparation or execution is blocked. Check the last available result.": "Die Modellaufbereitung oder Berechnung ist blockiert. Prüfe das zuletzt verfügbare Ergebnis.",
+    "Check the shared weather archive": "Gemeinsames Wetterarchiv prüfen",
+    "DWD ICON-D2 · Burgwaldhydro": "DWD ICON-D2 · Burgwaldhydro",
+    "Burgwaldhydro · Documentation and help": "Burgwaldhydro · Dokumentation und Hilfe",
+    "Documentation and help": "Dokumentation und Hilfe",
+    "Search chapters, methods and sources": "Kapitel, Methoden und Quellen durchsuchen",
+    "Search this manual": "In diesem Handbuch suchen",
+    "Download PDF in this language": "PDF in dieser Sprache herunterladen",
+    "Show all chapters": "Alle Kapitel anzeigen",
+    "Contents": "Inhaltsverzeichnis",
+    "Manual contents": "Inhaltsverzeichnis des Handbuchs",
+    "Showing {shown} of {total} chapters": "{shown} von {total} Kapiteln angezeigt",
+    "No matching chapters": "Keine passenden Kapitel",
+    "The manual is unavailable.": "Das Handbuch ist nicht verfügbar.",
+    "Snapshot {date} · {count} source records · Revision {revision}": "Stand {date} · {count} Quelleneinträge · Revision {revision}",
+    "Read the full chapter in the manual": "Das vollständige Kapitel im Handbuch lesen",
+    "No outlet discharge": "Kein Auslassabfluss",
+    "Open the result to inspect the checks.": "Ergebnis öffnen und Prüfbefunde ansehen.",
+    "Inspect result": "Ergebnis prüfen",
+    "{model} · catchment {catchment}": "{model} · Gebiet {catchment}",
+    "Why this run needs review": "Warum dieser Lauf geprüft werden muss",
+    "The model recorded no discharge at its outlet. A closed water balance does not establish that the outlet is connected correctly; zero discharge can also occur under low effective rainfall.": "Das Modell hat keinen Abfluss am Gebietsauslass aufgezeichnet. Eine geschlossene Wasserbilanz bestätigt keine korrekte Auslassanbindung; bei wenig wirksamem Regen kann auch fachlich kein Abfluss entstehen.",
+    "Outlet volume: {outflow} m³. Surface storage at the end: {stored} m³.": "Auslassvolumen: {outflow} m³. Oberflächenspeicherung am Ende: {stored} m³.",
+    "Gross rain: {gross} m³; infiltration loss: {loss} m³; effective rain: {effective} m³.": "Bruttoregen: {gross} m³; Infiltrationsverlust: {loss} m³; wirksamer Regen: {effective} m³.",
+    "Read the outlet-discharge curve below: check whether it stays at zero throughout the run.": "Die Auslass-Abflusskurve darunter ansehen: Bleibt sie über den gesamten Lauf bei null?",
+    "In the result map, select Water depth at time and move to the last frame. Inspect where water remains; use the parameter maps to assess the assumed rainfall losses.": "In der Ergebniskarte Wassertiefe zum Zeitpunkt wählen und zum letzten Bild gehen. Prüfen, wo Wasser verbleibt; die Parameterkarten zeigen die Annahmen der Niederschlagsverluste.",
+    "Have the prepared outlet cell, boundary condition and terrain connection checked before interpreting zero discharge as a catchment forecast. The automatic flag alone does not prove an outlet defect.": "Die vorbereitete Auslasszelle, Randbedingung und Geländeanbindung fachlich prüfen lassen, bevor null Abfluss als Gebietsprognose interpretiert wird. Das automatische Kennzeichen allein beweist keinen Auslassfehler.",
+    "Inspect the numerical water balance and rainfall checks before using this result.": "Vor Nutzung dieses Ergebnisses die numerische Wasserbilanz und Niederschlagsprüfungen ansehen.",
+    "Effective rainfall supplied to Itzï after Green-Ampt losses, in mm per five-minute interval. This is not gross precipitation.": "Wirksamer Regen nach Green-Ampt-Verlusten, der Itzï vorgegeben wurde, in mm je Fünf-Minuten-Intervall. Dies ist kein Bruttoniederschlag.",
+    "Rainfall supplied to Itzï, in mm per five-minute interval, before any constant infiltration loss inside the hydraulic model.": "An Itzï übergebener Niederschlag in mm je Fünf-Minuten-Intervall, vor einem etwaigen konstanten Infiltrationsabzug im hydraulischen Modell.",
+    "Effective rainfall": "Wirksamer Regen",
+    "Rainfall input": "Niederschlagseingabe",
+    "Effective rainfall (mm / 5 min)": "Wirksamer Regen (mm / 5 min)",
+    "Rainfall input (mm / 5 min)": "Niederschlagseingabe (mm / 5 min)",
+    "No water left the outlet during the run; check the outlet before using it.": "Während des Laufs floss kein Wasser aus dem Gebietsauslass. Die Auslassanbindung vor Nutzung des Ergebnisses prüfen.",
+    "Rainfall partition over this run": "Niederschlagsaufteilung über diesen Lauf",
+    "No saved rainfall partition is available for this selected run window.": "Für dieses gewählte Laufzeitfenster ist keine Niederschlagsaufteilung gespeichert.",
+    "Gross rain": "Bruttoregen",
+    "Infiltration loss": "Infiltrationsverlust",
+    "{volume} m³ ({share}%)": "{volume} m³ ({share} %)",
+    "These are modelled rainfall losses before hydraulic routing, not measured soil infiltration. Parameter maps show assumptions; they do not show these infiltrated amounts.": "Dies sind modellierte Niederschlagsverluste vor der hydraulischen Weiterleitung, keine gemessene Bodeninfiltration. Die Parameterkarten zeigen Annahmen, nicht diese infiltrierten Mengen.",
+    "Display interval": "Ausgabeschritt",
+    "Gross rainfall · whole run (mm)": "Bruttoniederschlag · Gesamtlauf (mm)",
+    "Effective rainfall · whole run (mm)": "Abflusswirksamer Niederschlag · Gesamtlauf (mm)",
+    "Rainfall input · whole run (mm)": "Niederschlagseingang · Gesamtlauf (mm)",
+    "Infiltrated amount · whole run (mm)": "Infiltrierte Menge · Gesamtlauf (mm)",
+    "Gross precipitation · interval sum (mm)": "Bruttoniederschlag · Intervallsumme (mm)",
+    "Effective rainfall · interval sum (mm)": "Abflusswirksamer Niederschlag · Intervallsumme (mm)",
+    "Rainfall input · interval sum (mm)": "Niederschlagseingang · Intervallsumme (mm)",
+    "Gross precipitation": "Bruttoniederschlag",
+    "Time-dependent results · selected display interval": "Zeitabhängige Ergebnisse · gewählter Ausgabeschritt",
+    "Static results · whole run": "Statische Ergebnisse · gesamter Lauf",
+    "Soil and land-cover parameters · not water amounts": "Boden- und Landbedeckungsparameter · keine Wassermengen",
+    "Soil and land-cover parameter. This is not an infiltrated water amount.": "Boden- und Landbedeckungsparameter. Dies ist keine infiltrierte Wassermenge.",
+    "Modelled infiltration loss per cell, summed over the entire selected run. Static map in mm; not conductivity or observed soil moisture.": "Modellierte Infiltrationsmenge je Zelle, über den gesamten gewählten Lauf aufsummiert. Statische Karte in mm; weder Leitfähigkeit noch gemessene Bodenfeuchte.",
+    "Rainfall depth per cell, summed over the entire selected run. Static map in mm.": "Niederschlagshöhe je Zelle, über den gesamten gewählten Lauf aufsummiert. Statische Karte in mm.",
+    "Gross precipitation before infiltration losses. Values are sums over the displayed UTC interval, in mm. Partial first and last intervals are included.": "Bruttoniederschlag vor dem Infiltrationsabzug. Die Werte sind Summen über das angezeigte UTC-Intervall in mm. Angebrochene erste und letzte Intervalle sind enthalten.",
+    "Effective rainfall after Green-Ampt losses, supplied to Itzï. Values are sums over the displayed UTC interval, in mm. This is not gross precipitation.": "Abflusswirksamer Niederschlag nach dem Green-Ampt-Abzug, der Itzï zugeführt wird. Die Werte sind Summen über das angezeigte UTC-Intervall in mm. Dies ist kein Bruttoniederschlag.",
+    "Rainfall supplied to Itzï before any constant infiltration loss. Values are sums over the displayed UTC interval, in mm.": "Niederschlagseingang für Itzï vor einem möglichen konstanten Infiltrationsabzug. Die Werte sind Summen über das angezeigte UTC-Intervall in mm.",
+    "Maximum water depth over the whole run, including peaks between displayed times.": "Maximale Wassertiefe über den gesamten Lauf, einschließlich Spitzen zwischen den angezeigten Zeitpunkten.",
+    "Instantaneous model result at the displayed time; not an interval sum or mean. Display steps do not change the solver or stored five-minute results. Short peaks can lie between displayed times.": "Momentaner Modellwert zum angezeigten Zeitpunkt; keine Intervallsumme und kein Mittelwert. Ausgabeschritte ändern weder den Löser noch die gespeicherten Fünf-Minuten-Ergebnisse. Kurze Spitzen können zwischen den angezeigten Zeitpunkten liegen.",
+    "Whole run: {start} – {end} UTC": "Gesamtlauf: {start} – {end} UTC",
+    "{start} – {end} UTC · interval sum (mm)": "{start} – {end} UTC · Intervallsumme (mm)",
+    "This output interval has not been prepared for this run.": "Dieser Ausgabeschritt wurde für diesen Lauf noch nicht aufbereitet.",
+    "Static results cover the whole selected run and do not change with the display interval.": "Statische Ergebnisse umfassen den gesamten gewählten Lauf und ändern sich nicht mit dem Ausgabeschritt.",
+    "Soil background · parameter map": "Bodenhintergrund · Parameterkarte",
+    "Soil background opacity": "Deckkraft des Bodenhintergrunds",
+    "No soil background": "Kein Bodenhintergrund",
+    "Automatic forecast": "Automatische Prognose",
+    "Forecast settings": "Prognose-Einstellungen",
+    "Burgwaldhydro · Forecast settings": "Burgwaldhydro · Prognose-Einstellungen",
+    "Automatic model runs and retention for Rotes Wasser 101 and Bentreff 108.": "Automatische Modellläufe und Aufbewahrung für Rotes Wasser 101 und Bentreff 108.",
+    "Provisional operating rule": "Vorläufige Betriebsregel",
+    "These defaults are provisional. The project group must decide the final thresholds, frequency and retention. A rainfall trigger starts a model calculation; it is not an official weather warning.": "Diese Standardwerte sind vorläufig. Die Projektgruppe muss die endgültigen Schwellen, Häufigkeit und Aufbewahrung entscheiden. Ein Niederschlagsauslöser startet eine Modellrechnung; er ist keine amtliche Wetterwarnung.",
+    "DWD rainfall warning criteria": "DWD-Warnkriterien für Niederschlag",
+    "Enable automatic forecasts and rotation": "Automatische Prognosen und Rotation einschalten",
+    "Switching this off prevents new automatic checks and rotation. Running and already queued jobs continue. The independent weather adapter keeps its own schedule.": "Ausschalten verhindert neue automatische Prüfungen und die Rotation. Laufende und bereits eingereihte Aufträge werden fortgeführt. Der unabhängige Wetteradapter behält seinen eigenen Zeitplan.",
+    "Daily calculation": "Tägliche Berechnung",
+    "Daily start hour · Europe/Berlin": "Tägliche Startstunde · Europe/Berlin",
+    "Additional heavy-rain calculations": "Zusätzliche Berechnungen bei Starkregen",
+    "Check interval during heavy rain (hours)": "Prüfintervall bei Starkregen (Stunden)",
+    "One-hour rainfall threshold (mm)": "Niederschlagsschwelle für eine Stunde (mm)",
+    "Six-hour rainfall threshold (mm)": "Niederschlagsschwelle für sechs Stunden (mm)",
+    "Either threshold triggers the affected catchment. Complete rolling one-hour and six-hour sums are checked within the next 24 hours, using gross precipitation in native ICON cells containing model-cell centres. New cycles wait for active work and use the latest complete adapter export when they start.": "Eine der beiden Schwellen löst die Berechnung des betroffenen Gebiets aus. Vollständige gleitende Ein- und Sechs-Stunden-Summen werden innerhalb der kommenden 24 Stunden anhand des Bruttoniederschlags in den nativen ICON-Zellen mit Modellzellmittelpunkten geprüft. Neue Prognosezyklen warten auf aktive Aufträge und verwenden beim Start den neuesten vollständigen Adapterexport.",
+    "Automatic-run retention": "Aufbewahrung automatischer Läufe",
+    "Keep finished automatic runs (days)": "Abgeschlossene automatische Läufe aufbewahren (Tage)",
+    "Only finished automatic forecast jobs are rotated. Manual runs, running jobs and shared weather inputs remain. Expired jobs spend 24 hours in the retention trash, then are permanently deleted. Rotation runs while automation is enabled.": "Nur abgeschlossene automatische Prognoseläufe werden rotiert. Manuelle Läufe, laufende Aufträge und gemeinsame Wettereingaben bleiben erhalten. Abgelaufene Läufe liegen 24 Stunden im Rotationspapierkorb und werden danach endgültig gelöscht. Die Rotation läuft bei eingeschalteter Automatik.",
+    "Save forecast settings": "Prognose-Einstellungen speichern",
+    "Current automation status": "Aktueller Automatikstatus",
+    "The forecast consumer is not configured. Configure the existing weather adapter first.": "Die Prognoseübernahme ist nicht konfiguriert. Zuerst den bestehenden Wetteradapter einrichten.",
+    "Automatic forecasts": "Automatische Prognosen",
+    "Enabled": "Eingeschaltet",
+    "Disabled": "Ausgeschaltet",
+    "Operating rule": "Betriebsregel",
+    "Daily and rainfall-triggered · provisional": "Täglich und niederschlagsabhängig · vorläufig",
+    "Legacy polling · save to adopt the provisional rule": "Bisherige Abfragen · Speichern übernimmt die vorläufige Regel",
+    "Last automatic check": "Letzte automatische Prüfung",
+    "Last rotation": "Letzte Rotation",
+    "Forecast settings saved. Existing jobs continue; the next scheduler check uses these settings.": "Prognose-Einstellungen gespeichert. Bestehende Aufträge laufen weiter; die nächste automatische Prüfung verwendet diese Einstellungen.",
+    "Use Layers in the map to add a soil background and adjust its opacity. Sources and assumptions are below the hydrographs.": "Im Kartenmenü „Kartenebenen“ lässt sich ein Bodenhintergrund zuschalten und seine Deckkraft einstellen. Quellen und Annahmen stehen unter den Ganglinien.",
+    "Water balance and model assumptions": "Wasserbilanz und Modellannahmen",
+    "Soil data sources and assumptions": "Bodendaten: Quellen und Annahmen",
+    "Select the soil parameter and its opacity in Layers on the result map. These parameters are not infiltrated water amounts.": "Bodenparameter und Deckkraft im Menü „Kartenebenen“ der Ergebniskarte wählen. Diese Parameter sind keine infiltrierten Wassermengen.",
+    "Effective rainfall (m³)": "Abflusswirksamer Niederschlag (m³)",
+    "Itzï computing resources": "Itzï-Rechenressourcen",
+    "Itzï threads per calculation": "Itzï-Rechenthreads je Berechnung",
+    "Available logical CPUs for this process: {count}. Threads are not memory channels.": "Für diesen Prozess verfügbare logische CPUs: {count}. Threads sind keine Speicherkanäle.",
+    "This sets OpenMP threads for each newly started Itzï calculation, including manual runs. Existing calculations keep their thread count. More threads are not necessarily faster; compare the same input before choosing eight or more.": "Legt die OpenMP-Threads für jede neu gestartete Itzï-Berechnung fest, auch für manuelle Läufe. Laufende Berechnungen behalten ihre Threadzahl. Mehr Threads sind nicht zwingend schneller; vor der Wahl von acht oder mehr dieselbe Eingabe vergleichen.",
+    "Choose catchments, computing resources, forecast timing and retention.": "Einzugsgebiete, Rechenressourcen, Prognosezeitplan und Aufbewahrung wählen.",
+    "Catchment selection": "Gebietsauswahl",
+    "The existing selection is preserved. Select all is optional and is applied only when you save or explicitly queue a batch. Review and hold decisions are not changed.": "Die bestehende Auswahl bleibt erhalten. Alle auswählen ist optional und wird erst beim Speichern oder ausdrücklichen Einreihen eines Sammelauftrags wirksam. Fachliche Prüfungen und Zurückstellungen werden nicht geändert.",
+    "Select all prepared catchments": "Alle vorbereiteten Gebiete auswählen",
+    "Select all eligible catchments": "Alle vorbereitbaren Gebiete auswählen",
+    "Prepare selected missing catchments before automatic forecasts": "Gewählte fehlende Gebiete vor automatischen Prognosen vorbereiten",
+    "This register currently describes measurement-site catchments. Complete tributary domains to their mouths are separate model areas and need their own adapter; they are not silently included by Select all.": "Dieses Register beschreibt derzeit Einzugsgebiete oberhalb der Messstellen. Vollständige Zuflussgebiete bis zur Mündung sind eigene Modellgebiete und benötigen einen eigenen Adapter; Alle auswählen schließt sie nicht stillschweigend ein.",
+    "Explicit batch action": "Ausdrücklicher Sammelauftrag",
+    "Use the checked catchments above for a one-off batch. This does not save a new default selection. Explicitly requested model runs are manual and excluded from automatic retention.": "Die oben angekreuzten Gebiete für einen einmaligen Sammelauftrag verwenden. Dadurch wird keine neue Standardauswahl gespeichert. Ausdrücklich angeforderte Modellläufe sind manuell und von der automatischen Rotation ausgenommen.",
+    "Choose an action": "Aktion wählen",
+    "Prepare selected catchments": "Gewählte Gebiete vorbereiten",
+    "Calculate prepared catchments": "Vorbereitete Gebiete berechnen",
+    "Prepare and calculate selected catchments": "Gewählte Gebiete vorbereiten und berechnen",
+    "Queue selected catchments": "Gewählte Gebiete einreihen",
+    "Select catchment {case}": "Gebiet {case} auswählen",
+    "Catchment batch queued. Follow preparation under Data status and model jobs under Runs.": "Sammelauftrag eingereiht. Vorbereitung unter Datenstatus und Modellaufträge unter Modellläufe verfolgen.",
+    "Prepare or calculate selected catchments": "Gewählte Gebiete vorbereiten oder berechnen",
+    "Prepare the selected catchments first or enable preparation.": "Gewählte Gebiete zuerst vorbereiten oder die Vorbereitung einschalten.",
+    "Select one or more distinct catchment cases.": "Mindestens ein Gebiet ohne Dopplungen auswählen.",
+    "Action": "Aktion",
+    "This selection uses catchments upstream of measurement sites. Full tributary-mouth domains are outside the current workflow.": "Diese Auswahl verwendet Einzugsgebiete oberhalb der Messstellen. Vollständige Mündungsgebiete gehören derzeit nicht zum Ablauf.",
+    "Weather data provide the rain. Itzï calculates where water remains on the surface and how it flows to the catchment outlet. The maps show model results, not measured water depths.": "Wetterdaten liefern den Regen. Itzï berechnet daraus, wo Wasser auf der Oberfläche bleibt und wie es zum Gebietsauslass fließt. Die Karten zeigen Modellergebnisse, keine gemessenen Wassertiefen.",
+    "From rainfall to the result map": "Vom Regen zur Ergebniskarte",
+    "Model workflow": "Modellablauf",
+    "1 · Rainfall input": "1 · Niederschlag",
+    "How much rain reaches the area?": "Wie viel Regen fällt im Gebiet?",
+    "Show rain before losses": "Regen vor Abzug zeigen",
+    "2 · Soil losses": "2 · Bodenverluste",
+    "Part of the rain infiltrates in the model.": "Ein Teil des Regens infiltriert im Modell.",
+    "Show infiltrated total": "Infiltrierte Gesamtsumme zeigen",
+    "3 · Itzï surface flow": "3 · Itzï-Oberflächenabfluss",
+    "Remaining rain supplies surface water.": "Verbleibender Regen speist das Oberflächenwasser.",
+    "Show effective rainfall": "Abflusswirksamen Regen zeigen",
+    "4 · Model results": "4 · Modellergebnisse",
+    "Water depth in the map; outlet flow below.": "Wassertiefe in der Karte; Auslassabfluss darunter.",
+    "Show water depth": "Wassertiefe zeigen",
+    "Schematic workflow. The buttons switch the map; they do not start a calculation. Open an i button for a plain-language explanation and optional scientific detail.": "Schematischer Ablauf. Die Schaltflächen wechseln die Karte; sie starten keine Berechnung. Die i-Buttons öffnen verständliche Erklärungen und wählbare wissenschaftliche Vertiefungen.",
+    "Scientific detail, assumptions and sources": "Wissenschaftliche Vertiefung, Annahmen und Quellen",
+    "Information: {topic}": "Information: {topic}",
+    "Saved Itzï version for this run: {version}": "Gespeicherte Itzï-Version dieses Laufs: {version}",
+    "This run: {loss}% infiltration loss; {effective}% effective rainfall. This is a model partition, not a soil measurement.": "Dieser Lauf: {loss} % Infiltrationsverlust; {effective} % abflusswirksamer Regen. Dies ist eine Modellaufteilung, keine Bodenmessung.",
+    "Click a cell to inspect its simulated water depth over time.": "Eine Zelle anklicken, um ihre simulierte Wassertiefe im Zeitverlauf zu sehen.",
+    "Loading selected layer…": "Gewählte Ebene wird geladen…",
+    "DWD ICON-D2 forecast": "DWD-ICON-D2-Prognose",
+    "DWD station precipitation": "DWD-Stationsniederschlag",
+    "DWD ICON-D2 archive": "DWD-ICON-D2-Archiv",
+    "DWD ICON-D2 via Open-Meteo": "DWD ICON-D2 über Open-Meteo"
+  },
+  "issues": {
+    "unverified_assignment": "Assignment not verified",
+    "no_device": "No source assigned",
+    "unverified_inventory": "Hardware or site not verified",
+    "family_mismatch": "Source sensor type does not match",
+    "no_source": "Evidence missing",
+    "no_validity_start": "Validity start missing",
+    "no_deployment": "Deployment missing",
+    "deployment_mismatch": "Deployment does not match source and site",
+    "imprecise_deployment_time": "Exact installation times missing",
+    "outside_deployment": "Validity extends beyond deployment",
+    "family_not_streamed": "Sensor type has no stage adapter",
+    "no_reference_geometry": "Reference geometry missing",
+    "collector_not_supported": "Collector has no stage adapter",
+    "unsupported_site_identifier": "Site identifier cannot be used for analysis output"
+  },
+  "help": {
+    "language": "de",
+    "ui": {
+      "info": "Hilfe zu",
+      "close": "Schließen",
+      "overview": "Ablaufübersicht"
+    },
+    "topics": {
+      "language": {
+        "title": "Sprache der Oberfläche",
+        "text": "Diese Auswahl gilt für öffentliche Seiten, den Arbeitsbereich und die Hilfe. Der Browser merkt sich die Auswahl. Englisch ist die Vorgabe.",
+        "caption": "Dasselbe Beispiel ist in beiden Sprachen verfügbar.",
+        "labels": [
+          "English",
+          "Deutsch"
+        ]
+      },
+      "catchment": {
+        "title": "Einzugsgebiet",
+        "text": "Wähle die Fläche, die zum angegebenen Auslass entwässert. Damit legst du das Raster für Niederschlagsprodukte und Itzï-Läufe fest. Ein vorbereiteter Fall ist lauffähig. Prüfe bei anderen Fällen die Prüfhinweise und die Geländeabdeckung.",
+        "caption": "Die schattierten Zellen entwässern zum orange markierten Auslass. Die Darstellung ist schematisch.",
+        "labels": [
+          "Beitragende Fläche",
+          "Orangefarbener Punkt · Auslass"
+        ]
+      },
+      "release-reason": {
+        "title": "Freigabebegründung",
+        "text": "Halte in 10 bis 500 Zeichen fest, wie du die Prüfhinweise geklärt hast. Nenne den geprüften Gewässerabschnitt oder die Quelle und was daraus für die Rechenzelle folgt. Eine offene Geländeabdeckung muss zuerst behoben werden.",
+        "caption": "Die dokumentierte Begründung verbindet die Prüfung des Auslasses mit der Fallaufbereitung.",
+        "labels": [
+          "Auslass prüfen",
+          "Beleg festhalten",
+          "Fall aufbereiten"
+        ]
+      },
+      "event-start": {
+        "title": "Ereignisbeginn",
+        "text": "Gib den Beginn des ersten Fünf-Minuten-Intervalls in UTC ein. Wähle den Start etwas vor dem Regen, wenn du den Beginn des Ereignisses untersuchen möchtest. Das gesamte Fenster darf höchstens drei Tage umfassen.",
+        "caption": "Der markierte Abschnitt beginnt am gewählten Start. Jedes Kästchen steht für fünf Minuten.",
+        "labels": [
+          "UTC-Zeitachse",
+          "Ab gewähltem Beginn",
+          "5 min je Kästchen"
+        ]
+      },
+      "event-end": {
+        "title": "Ereignisende",
+        "text": "Gib das Ende des letzten Fünf-Minuten-Intervalls in UTC ein. Bei einem Ende um 07:10 ist zum Beispiel 07:05–07:10 enthalten. Wähle einen Zeitpunkt nach dem Start, der in der Vergangenheit liegt.",
+        "caption": "Das gewählte Fenster endet an einer Intervallgrenze. Das letzte markierte Kästchen gehört dazu.",
+        "labels": [
+          "UTC-Zeitachse",
+          "Bis zum gewählten Ende",
+          "5 min je Kästchen"
+        ]
+      },
+      "source-stations": {
+        "title": "DWD-Stationsniederschlag",
+        "text": "DWD-Stationen messen Fünf-Minuten-Summen an einzelnen Punkten. Das gewählte Verfahren schätzt daraus ein Feld für das Einzugsgebiet. Im gemeinsamen Wetterarchiv werden fehlende Zeitfenster bei der Ereignisaufbereitung angefragt. Beim Methodenvergleich helfen die Fehler für jeweils ausgelassene Stationen.",
+        "caption": "Die blauen Punkte stehen für Messstationen. Die Interpolation schätzt den Niederschlag dazwischen auf dem Fallraster.",
+        "labels": [
+          "Stationsmessungen",
+          "Geschätztes Niederschlagsfeld"
+        ]
+      },
+      "source-radar": {
+        "title": "RADOLAN-YW-Radarniederschlag",
+        "text": "Jedes RADOLAN-YW-Radarpixel umfasst rund 1 km² und liefert eine Fünf-Minuten-Summe. Burgwald überträgt die Pixel auf das 10-m-Raster. Im gemeinsamen Wetterarchiv werden bei der Ereignisaufbereitung fehlende Radarbilder angefragt.",
+        "caption": "Die kleinen Modellzellen übernehmen oder interpolieren Werte der deutlich größeren Radarpixel.",
+        "labels": [
+          "Originalpixel des Radars",
+          "10-m-Modellzellen"
+        ]
+      },
+      "source-icon-archive": {
+        "title": "Eigenes ICON-D2-Archiv",
+        "text": "Diese Quelle für vergangene Ereignisse verwendet die Vorhersagezeiten +15 bis +180 Minuten der verfügbaren DWD-Läufe. Die Differenz der Akkumulationen innerhalb eines Laufs ergibt die Viertelstundensumme. Die Aufbereitung teilt sie gleichmäßig auf drei Fünf-Minuten-Schritte auf. Die operationelle 48-Stunden-Prognose hat ein eigenes Datenpaket.",
+        "caption": "Das umrandete Dreieck umfasst viele Modellzellen. Jede übernimmt zuerst die Viertelstundensumme ihres Dreiecks.",
+        "labels": [
+          "Dreieck des Vorhersagerasters",
+          "15-Minuten-Summe",
+          "3 gleiche Teile",
+          "5 min je Teil"
+        ]
+      },
+      "source-icon-openmeteo": {
+        "title": "ICON-D2 über Open-Meteo",
+        "text": "Diese Ereignisquelle deckt verfügbare und geprüfte Archivstunden ab dem 24. November 2022 ab. Jeder Wert gilt für die vorausgehende Stunde. Burgwald teilt ihn gleichmäßig in zwölf Fünf-Minuten-Schritte auf.",
+        "caption": "Eine Modellzelle übernimmt die Stundensumme des Dreiecks, in dem ihr Zellmittelpunkt liegt.",
+        "labels": [
+          "Dreieck des Vorhersagerasters",
+          "Summe der vorigen Stunde",
+          "12 gleiche Teile",
+          "5 min je Teil"
+        ]
+      },
+      "method": {
+        "title": "Verfahren für das Regenfeld",
+        "text": "Wähle, wie die gewählte Quelle auf das Fallraster übertragen wird. Die verfügbaren Verfahren hängen davon ab, ob Stationsmessungen, Radarpixel oder ICON-D2-Dreiecke vorliegen.",
+        "caption": "Das gewählte Verfahren erzeugt aus der Quelle ein Raster mit Niederschlagshöhen.",
+        "labels": [
+          "Niederschlagsquelle",
+          "Verfahren",
+          "Fallraster"
+        ]
+      },
+      "method-nearest-station": {
+        "title": "Nächste Station",
+        "text": "Jede Modellzelle übernimmt für das Intervall den Wert der nächstgelegenen gültigen Station. Das eignet sich als einfache Referenz. An der Grenze zwischen zwei Stationsbereichen kann der Wert sprunghaft wechseln.",
+        "caption": "Jede Farbfläche übernimmt den Wert der nächstgelegenen Station.",
+        "labels": [
+          "Bereiche der nächsten Station",
+          "Blaue Punkte · Messstationen"
+        ],
+        "sections": [
+          {
+            "title": "Wann verwenden?",
+            "text": "Nutze das Verfahren als nachvollziehbare Referenz oder um zu prüfen, welche Station einen Ort bestimmt."
+          },
+          {
+            "title": "Beispiel und Kontrolle",
+            "text": "Melden Stationen in 3 und 7 km Entfernung im selben Intervall 12 mm und 3 mm, übernimmt die Zielzelle 12 mm. Fehlt der nähere Wert, kann die Zuordnung wechseln. Prüfe das Messnetz und vergleiche die Fehler an ausgelassenen Stationen mit IDW oder Kriging."
+          }
+        ]
+      },
+      "method-nearest-radar": {
+        "title": "Nächstes Radarpixel",
+        "text": "Jede Modellzelle übernimmt den Wert des Radarpixels, in dem ihr Mittelpunkt liegt. Die Pixelgrenzen bleiben erkennbar, und die feineren Zellen eines Blocks erhalten denselben Originalwert.",
+        "caption": "Innerhalb eines Blocks von Modellzellen stammen alle Werte aus demselben Radarpixel.",
+        "labels": [
+          "Radarwerte auf dem Modellraster"
+        ],
+        "sections": [
+          {
+            "title": "Wann verwenden?",
+            "text": "Wähle die Methode als Referenz, wenn du die Originalwerte der Radarpixel beibehalten möchtest. Auf der 10-m-Karte sind die Originalgrenzen gut erkennbar."
+          },
+          {
+            "title": "Kontrolle am Gebietsrand",
+            "text": "Die Flächensumme ergibt sich aus den Modellzellen innerhalb der Gebietsmaske. Am Rand eines groben Radarpixels kann sie von einer exakten Überlagerung der Flächen abweichen."
+          }
+        ]
+      },
+      "method-idw": {
+        "title": "Inverse Distanzgewichtung",
+        "text": "IDW mittelt nahe Stationen mit Gewichten proportional zu 1 / Distanz hoch Exponent. Exponent 2 eignet sich als Ausgangspunkt. Nahe Stationen erhalten mehr Gewicht, wodurch kreisförmige Muster um einzelne Messorte entstehen können.",
+        "caption": "Das schematische Regenfeld zeigt ein lokales Maximum mit niedrigeren Werten in größerer Entfernung.",
+        "labels": [
+          "IDW-Niederschlagsfeld",
+          "Dunklere Zellen · größere geschätzte Summe"
+        ],
+        "sections": [
+          {
+            "title": "Drei Stellschrauben",
+            "text": "Der Exponent bestimmt, wie schnell der Einfluss mit der Entfernung abnimmt. Die Nachbarzahl begrenzt die Zahl gültiger Stationen. Der Radius begrenzt die Suchweite. Ändere zum Vergleich jeweils nur eine Einstellung."
+          },
+          {
+            "title": "Rechenbeispiel",
+            "text": "Bei 12 mm in 5 km und 3 mm in 10 km Entfernung hat die nähere Station mit Exponent 2 das vierfache Gewicht. Die Schätzung beträgt 10,2 mm. Mit Exponent 1 sinkt sie auf 9 mm."
+          },
+          {
+            "title": "Worauf achten?",
+            "text": "Vergleiche RMSE und Bias für dieselben Regenintervalle und suche auf der Karte nach lokalen Spitzen um einzelne Stationen. Bei dünnem Messnetz kann eine Station eine große Fläche bestimmen."
+          }
+        ]
+      },
+      "method-ordinary-kriging": {
+        "title": "Gewöhnliches Kriging",
+        "text": "Das Variogramm wird aus den zusammengefassten, varianznormierten Regenintervallen geschätzt. Entfernungen und die räumliche Anordnung der Stationen bestimmen die Feldschätzung. Prüfe Anpassung und Fehler an ausgelassenen Stationen, bevor du das Feld für einen Lauf verwendest.",
+        "caption": "Messwerte und die räumliche Anordnung der Stationen gehen in die Schätzung dazwischen ein.",
+        "labels": [
+          "Stationsmessungen",
+          "Kriging-Schätzung"
+        ],
+        "sections": [
+          {
+            "title": "Wie die Gewichte entstehen",
+            "text": "Das angepasste Variogramm beschreibt, wie Unterschiede zwischen Stationswerten mit der Entfernung wachsen. Kriging nutzt diese Beziehung und die räumliche Anordnung. Eine Gruppe eng benachbarter Stationen wirkt damit anders als mehrere unabhängige Messungen."
+          },
+          {
+            "title": "Wann vergleichen?",
+            "text": "Probiere gewöhnliches Kriging für ein Ereignis mit genügend gültigen Stationen, um ein räumliches Muster zu schätzen. Vergleiche es im selben Zeitraum mit nächster Station und IDW und prüfe Reichweite, Bias und Karte."
+          },
+          {
+            "title": "Einordnung",
+            "text": "Das Regenprodukt setzt negative Kriging-Werte auf null und weist das dadurch zusätzlich eingetragene Volumen aus. Prüfe diese Menge neben dem Fehler an ausgelassenen Stationen."
+          }
+        ]
+      },
+      "method-ked": {
+        "title": "Kriging mit Höhendrift",
+        "text": "KED berücksichtigt zusätzlich einen linearen Zusammenhang mit der Stationshöhe. Probiere es aus, wenn dieser Zusammenhang plausibel ist und genügend gültige Stationen vorliegen. Vergleiche den Fehler beim Auslassen von Stationen mit gewöhnlichem Kriging für dasselbe Ereignis.",
+        "caption": "Der schematische Trend zeigt, wie die Höhe zur Niederschlagsschätzung beitragen kann. Die Werte sind Beispiele.",
+        "labels": [
+          "Regen (mm je 5 min)",
+          "Geländehöhe",
+          "Trend",
+          "Stationswerte"
+        ],
+        "sections": [
+          {
+            "title": "Unterschied zu gewöhnlichem Kriging",
+            "text": "Die Gewichte müssen zusätzlich die Höhe der Zielzelle reproduzieren. Ein Höhenzug kann deshalb bei ähnlicher Entfernung von den Stationen einen anderen Schätzwert erhalten als ein Tal."
+          },
+          {
+            "title": "Wann verwenden?",
+            "text": "Probiere KED bei einem plausiblen Höheneffekt im Ereignis und einem Messnetz, das die Höhenlage des Gebiets abdeckt. Prüfe Schätzungen auf Kuppen und in Tälern, besonders außerhalb der von nahen Stationen abgedeckten Höhen."
+          },
+          {
+            "title": "Entscheidung",
+            "text": "Vergleiche gewöhnliches Kriging und KED mit denselben Stationsdaten und Intervallen. Prüfe RMSE, Bias und auf null gesetzte negative Schätzwerte, bevor du das Feld für Itzï verwendest."
+          }
+        ]
+      },
+      "method-bilinear": {
+        "title": "Bilineare Radarinterpolation",
+        "text": "Jede Modellzelle interpoliert zwischen den Mittelpunkten der umliegenden Radarpixel. Das glättet die Übergänge. Vergleiche die Volumensummen, weil das Gebietsvolumen vom Verfahren mit dem nächsten Radarpixel abweichen kann.",
+        "caption": "Die Interpolation glättet die Übergänge zwischen den Originalpixeln.",
+        "labels": [
+          "Originalpixel des Radars",
+          "Bilineares Regenfeld"
+        ],
+        "sections": [
+          {
+            "title": "Rechenbeispiel",
+            "text": "Genau zwischen vier Radarpixel-Mittelpunkten mit 0, 2, 4 und 6 mm sind alle Gewichte gleich. Die Schätzung beträgt 3 mm. Näher an einem Mittelpunkt steigt dessen Beitrag."
+          },
+          {
+            "title": "Wann verwenden?",
+            "text": "Probiere es aus, wenn du den Einfluss der Glättung auf das hydraulische Ergebnis untersuchen willst. Vergleiche für dasselbe Ereignis sowohl Karte als auch Gebietsvolumen mit dem Produkt des nächsten Radarpixels."
+          }
+        ]
+      },
+      "method-triangle": {
+        "title": "Native ICON-D2-Dreiecke",
+        "text": "Jede Modellzelle bekommt den Wert des Vorhersagedreiecks, in dem ihr Mittelpunkt liegt. Innerhalb des Dreiecks gilt weiterhin die Auflösung der Vorhersage. Das Produkt dokumentiert die angenommene Aufteilung der ursprünglichen Summen auf fünf Minuten.",
+        "caption": "Zellmittelpunkte auf verschiedenen Seiten der Dreiecksgrenze erhalten die jeweiligen Originalwerte.",
+        "labels": [
+          "Native ICON-D2-Zellen",
+          "Ein Wert je Dreieck",
+          "10-m-Zellmittelpunkte",
+          "5-min-Modelleingabe"
+        ],
+        "sections": [
+          {
+            "title": "Räumliche Zuordnung",
+            "text": "Zellen mit Mittelpunkt im selben Dreieck erhalten denselben Originalwert. Ein kleinräumiger Regenkern innerhalb eines Dreiecks lässt sich auf dem 10-m-Raster daraus nicht rekonstruieren."
+          },
+          {
+            "title": "Zeitbeispiel",
+            "text": "Aus 3 mm in 15 Minuten werden drei Werte zu je 1 mm. Aus 6 mm in einer Stunde werden zwölf Werte zu je 0,5 mm. Die Summe bleibt erhalten. Tatsächliche Fünf-Minuten-Spitzen sind unbekannt."
+          },
+          {
+            "title": "Mit Beobachtungen vergleichen",
+            "text": "Nutze ein zeitgleiches Radar- oder Stationsprodukt, um Unterschiede zu untersuchen. Archivierte Vorhersagen und Niederschlagsmessungen sind unterschiedliche Datenquellen."
+          }
+        ]
+      },
+      "power": {
+        "title": "IDW-Distanzexponent",
+        "text": "Ein größerer Exponent verringert den Einfluss weiter entfernter Stationen schneller. Exponent 2 ist der Ausgangswert. Vergleiche die Fehler an ausgelassenen Stationen, bevor du die Distanz stärker oder schwächer gewichtest.",
+        "caption": "Die Kurven zeigen unnormierte Gewichte an Beispielentfernungen. Mit höherem Exponenten fällt die Kurve steiler.",
+        "labels": [
+          "Relatives Gewicht",
+          "Distanz (km)",
+          "p = 1",
+          "p = 2",
+          "p = 4"
+        ]
+      },
+      "neighbours": {
+        "title": "Anzahl der Nachbarstationen",
+        "text": "Diese Einstellung begrenzt, wie viele nahe gültige Stationen in die Schätzung einer Zelle eingehen. Der Suchradius kann die Anzahl weiter verkleinern. Bei wenigen Nachbarn wirken sich einzelne Stationen stärker aus. Prüfe Abdeckung und Kreuzvalidierung bei Änderungen.",
+        "caption": "Drei berücksichtigte Stationen sind blau. Der orange Punkt ist die Zielzelle.",
+        "labels": [
+          "Lokale Stationsauswahl",
+          "Blau · ausgewählt   Grau · andere Stationen"
+        ],
+        "sections": [
+          {
+            "title": "Vorgaben der Verfahren",
+            "text": "Die Voreinstellung beträgt vier Nachbarn für IDW und 16 für Kriging. Das zulässige Minimum ist eins bei IDW, drei bei gewöhnlichem Kriging und vier bei Kriging mit Höhendrift."
+          }
+        ]
+      },
+      "radius": {
+        "title": "Suchradius für Stationen",
+        "text": "Die Entfernungsgrenze gilt um jede Zielzelle. Vergrößere sie bei geringer lokaler Abdeckung, wenn weiter entfernte Stationen für das Ereignis sinnvoll sind. Die eingestellte Nachbarzahl begrenzt weiterhin die Zahl der verwendeten Stationen.",
+        "caption": "Die schattierte Fläche stellt den Suchbereich um die orange Zielzelle dar.",
+        "labels": [
+          "Suchbereich",
+          "Blau · innerhalb   Grau · außerhalb"
+        ],
+        "sections": [
+          {
+            "title": "Voreinstellung und Bereich",
+            "text": "Standard sind 50 km. Einstellbar sind 5 bis 150 km. Beginne mit der Voreinstellung und prüfe, ob die berücksichtigten Stationen einen vergleichbaren Teil des Ereignisses erfassen."
+          }
+        ]
+      },
+      "variogram": {
+        "title": "Variogrammmodell",
+        "text": "Das Variogramm beschreibt, wie die Ähnlichkeit der Niederschlagswerte mit der Entfernung abnimmt. Das sphärische Modell erreicht sein Varianzplateau (Sill) bei einer endlichen Entfernung. Das exponentielle Modell nähert sich diesem Plateau allmählich. Vergleiche die Anpassung und den Fehler an ausgelassenen Stationen.",
+        "caption": "Die Kurven vergleichen ein sphärisches und ein exponentielles Modell mit Beispielparametern.",
+        "labels": [
+          "Normierte Semivarianz",
+          "Entfernung",
+          "Exponentiell",
+          "Sphärisch"
+        ],
+        "sections": [
+          {
+            "title": "Reichweite und Sill",
+            "text": "Die Reichweite bestimmt, bis zu welcher Entfernung Niederschlagswerte noch zusammenhängen. Der Sill beschreibt die Variabilität bei großen Abständen. Der Nugget steht für Variabilität auf nicht aufgelöster kurzer Distanz."
+          },
+          {
+            "title": "Was im Arbeitsbereich zu prüfen ist",
+            "text": "Lies die geschätzte Reichweite und den Nugget unter dem vorbereiteten Produkt. Prüfe, ob das andere Variogramm die Fehler an ausgelassenen Stationen im selben Zeitraum senkt und ob das Regenfeld plausibel bleibt."
+          }
+        ]
+      },
+      "fetch": {
+        "title": "Quelldaten zuerst abrufen",
+        "text": "Aktiviere im lokalen Wettermodus diese Option, um vor der Aufbereitung fehlende Quelldateien abzurufen oder den ICON-D2-Kurzfristspiegel abzugleichen. Ohne diese Option verwendet der Auftrag vorhandene Dateien. Im gemeinsamen Wetterarchiv werden fehlende Messdaten automatisch angefragt.",
+        "caption": "Bei aktiviertem Abruf gehen Datenerfassung und lokale Ablage der Ereignisaufbereitung voraus.",
+        "labels": [
+          "Quellarchiv",
+          "Lokale Dateien",
+          "Regenprodukt"
+        ]
+      },
+      "rainfall-compare": {
+        "title": "Niederschlagsprodukte vergleichen",
+        "text": "Markiere die Produkte, deren mittleren und kumulierten Niederschlag du sehen möchtest. Wähle für den Methodenvergleich dasselbe Ereignisfenster. Die Kreuzvalidierungsfehler der Stationsmethoden zeigen, wie gut ausgelassene Messstationen rekonstruiert werden.",
+        "caption": "Das Beispiel vergleicht den mittleren Niederschlag zweier Produkte über dieselben Fünf-Minuten-Intervalle.",
+        "labels": [
+          "Regen (mm je 5 min)",
+          "Zeit",
+          "Produkt A",
+          "Produkt B"
+        ]
+      },
+      "event-frame": {
+        "title": "Regenintervall auf der Karte",
+        "text": "Verschiebe den Regler, um ein Fünf-Minuten-Feld des gewählten Produkts anzusehen. Die Beschriftung zeigt das Intervallende in UTC. Betrachte mehrere Bilder nacheinander, um den Zug des Regens zu verfolgen.",
+        "caption": "Jedes Kästchen ist ein Niederschlagsintervall. Die Markierung zeigt das gerade dargestellte Feld.",
+        "labels": [
+          "Niederschlagsfelder",
+          "Angezeigtes Intervall",
+          "5 min je Kästchen"
+        ]
+      },
+      "model": {
+        "title": "Hydraulisches Modell",
+        "text": "Itzï berechnet die Bewegung von Oberflächenwasser auf dem vorbereiteten Gelände mit Raster, Rauheit und Auslass des Falls. Der Arbeitsbereich zeigt simulierte Wassertiefen, Abflüsse und die numerische Wasserbilanz. Welche hydrologischen Prozesse berücksichtigt werden, hängt von den Eingabeannahmen ab.",
+        "caption": "Niederschlag und vorbereitetes Gelände gehen in Itzï ein. Die Ausgabe zeigt das simulierte Oberflächenwasser.",
+        "labels": [
+          "Regen und Gelände",
+          "Itzï",
+          "Wassertiefe und Abfluss"
+        ]
+      },
+      "rainfall-product": {
+        "title": "Niederschlagsprodukt für den Lauf",
+        "text": "Beim Öffnen von Schritt 3 werden die vorbereiteten Fünf-Minuten-Produkte des gewählten Gebiets direkt geladen. Wähle für einen Ereignislauf einen Eintrag mit Datum. Der gleichförmige Testimpuls ist ein numerischer Wasserbilanz-Kontrollversuch ohne Infiltration. Ein bereits mit Green-Ampt aufbereitetes Produkt enthält wirksamen Regen; sein Infiltrationsverfahren ist gesperrt, damit kein weiterer Abzug erfolgt.",
+        "caption": "Das gewählte Ereignis oder der Testpuls liefert die Beregnung für den Lauf.",
+        "labels": [
+          "Ereignis oder Testpuls",
+          "Beregnung",
+          "Itzï-Lauf"
+        ]
+      },
+      "first-interval": {
+        "title": "Erstes Intervall des Laufs",
+        "text": "Dies ist der erste Fünf-Minuten-Block des gewählten Produkts, den Itzï verwendet. Jede Option zeigt Beginn, Ende und Gebietsmittel. Wähle ein früheres Intervall, wenn der Beginn des Ereignisses wichtig ist.",
+        "caption": "Das markierte Fenster beginnt am gewählten Intervall. Frühere Regenfelder liegen außerhalb des Laufs.",
+        "labels": [
+          "Verfügbare Regenintervalle",
+          "Hier beginnt der Lauf",
+          "5 min je Kästchen"
+        ],
+        "sections": [
+          {
+            "title": "Einfluss auf den Green-Ampt-Anfangszustand",
+            "text": "Bei einem neuen gewöhnlichen Bruttoregenlauf beginnt die aufsummierte Infiltration in diesem ersten Intervall bei null. Regen davor initialisiert den Boden nicht. Ein Ausschnitt eines bereits aufbereiteten wirksamen Regenprodukts behält stattdessen seine ursprünglichen vorangehenden Verluste."
+          }
+        ]
+      },
+      "interval-count": {
+        "title": "Anzahl der Fünf-Minuten-Intervalle",
+        "text": "Multipliziere die Anzahl mit fünf, um die Laufdauer in Minuten zu erhalten. Das gewählte Zeitfenster muss in das Produkt passen. 24 Intervalle ergeben zum Beispiel zwei Stunden.",
+        "caption": "Dieses kurze Beispiel umfasst vier aufeinanderfolgende Intervalle und dauert 20 Minuten.",
+        "labels": [
+          "Verfügbare Regenintervalle",
+          "4 × 5 min = 20 min",
+          "5 min je Kästchen"
+        ]
+      },
+      "intensity": {
+        "title": "Intensität des Testpulses",
+        "text": "Lege die konstante Regenrate über allen aktiven Zellen während der Beregnung fest. Die Niederschlagshöhe ergibt sich aus der Rate mal der Dauer in Stunden. 20 mm/h ergeben in 30 Minuten zum Beispiel 10 mm.",
+        "caption": "Die Balkenhöhe zeigt die Regenintensität. Die ersten 30 Minuten ergeben in diesem Beispiel 10 mm.",
+        "labels": [
+          "Regenrate (mm/h)",
+          "Laufzeit (min)"
+        ]
+      },
+      "rain-duration": {
+        "title": "Beregnungsdauer des Testpulses",
+        "text": "Lege fest, wie viele Minuten der Test mit seiner konstanten Rate beregnet wird. Die Beregnungsdauer wird in Fünf-Minuten-Schritten gewählt. Bei gleicher Intensität verdoppelt die doppelte Dauer den Niederschlagseintrag.",
+        "caption": "In diesem Beispiel regnet es in den ersten 30 Minuten. Ihre Breite zeigt die Beregnungsdauer.",
+        "labels": [
+          "Regenrate (mm/h)",
+          "Laufzeit (min)"
+        ]
+      },
+      "dry-duration": {
+        "title": "Trockener Nachlauf des Testpulses",
+        "text": "Lege die Zeit nach dem Ende des synthetischen Regens fest. So kannst du Entwässerung oder Einstau ohne weiteren Regen untersuchen. Für ein reales Ereignis wählst du das Zeitfenster direkt aus dem Produkt.",
+        "caption": "In der zweiten Hälfte dieses 60-Minuten-Tests fällt kein weiterer Regen.",
+        "labels": [
+          "Regenrate (mm/h)",
+          "Laufzeit (min)"
+        ]
+      },
+      "infiltration": {
+        "title": "Konstante Infiltration zum Vergleich",
+        "text": "Diese Eingabe gilt nur bei gewählter Konstanter Infiltration. Gib eine angenommene Kapazität in mm/h für alle aktiven Zellen ein. Regen oberhalb dieser Rate bleibt für die Weiterleitung; der übrige Anteil wird ohne Bodenspeicherbegrenzung entfernt. Null lässt den gesamten Regen übrig. Dies ist eine eigene Vergleichsoption, nicht die räumliche Green-Ampt-Berechnung.",
+        "caption": "Vereinfachtes Beispiel mit 12 mm/h Regen und 5 mm/h Infiltrationskapazität. Vor der Weiterleitung bleiben 7 mm/h an der Oberfläche.",
+        "labels": [
+          "Rate (mm/h)",
+          "",
+          "Regen",
+          "Infiltration",
+          "Oberfläche"
+        ]
+      },
+      "dtmax": {
+        "title": "Maximaler Rechenschritt für Oberflächenfluss",
+        "text": "Dieser Wert begrenzt den internen Itzï-Rechenschritt in Sekunden. Verwende für die festgeschriebene Referenz 101 den Wert 0,25 s. Eine kleinere Obergrenze kann die numerische Stabilität verbessern und die Berechnung verlängern. Die Ausgaben erfolgen weiterhin alle fünf Minuten.",
+        "caption": "Der tatsächliche Rechenschritt kann während des Laufs unter der eingestellten Obergrenze liegen.",
+        "labels": [
+          "Schrittlänge (s)",
+          "Modellzeit",
+          "Obergrenze",
+          "Interner Schritt"
+        ]
+      },
+      "rain-pattern": {
+        "title": "Räumliches Niederschlagsmuster",
+        "text": "Beim Regenfeld erhält jede Zelle ihren geschätzten Wert. Beim Gebietsmittel gilt innerhalb eines Intervalls dieselbe Rate für alle aktiven Zellen. Das Gesamtvolumen bleibt gleich. So kannst du den Einfluss der räumlichen Verteilung untersuchen.",
+        "caption": "Das Beispiel verteilt dieselbe Regensumme unterschiedlich auf die Zellen.",
+        "labels": [
+          "Regenfeld je Zelle",
+          "Einheitliches Gebietsmittel"
+        ],
+        "sections": [
+          {
+            "title": "Mit räumlichem Green-Ampt",
+            "text": "Der Arbeitsbereich legt die Verteilung auf Niederschlagsfeld je Rasterzelle fest. Der Analyseprozess wendet die Boden- und Landbedeckungsparameter vor der hydraulischen Simulation zellenweise an. Ein Gebietsmittel würde die in diesem Ablauf benötigte räumliche Zuordnung aufheben."
+          }
+        ]
+      },
+      "run-compare": {
+        "title": "Simulationsläufe vergleichen",
+        "text": "Markiere abgeschlossene Läufe oder Läufe zur Prüfung, um die Kurven am Auslass zu vergleichen. Wenn du eine Änderung einzeln untersuchen möchtest, verwende dasselbe Gebiet, Zeitfenster und dieselben übrigen Eingaben. Die Grafik richtet die Zeit am jeweiligen Laufbeginn aus.",
+        "caption": "Zwei simulierte Abflusskurven sind über der Laufzeit dargestellt. Höhe und Zeitpunkt der Spitzen können abweichen.",
+        "labels": [
+          "Auslassabfluss (l/s)",
+          "Laufzeit",
+          "Lauf A",
+          "Lauf B"
+        ]
+      },
+      "result-layer": {
+        "title": "Ebene der Ergebniskarte",
+        "text": "Das Menü trennt zeitabhängige Ergebnisse, statische Gesamtlaufergebnisse und Bodenparameter. Bruttoniederschlag liegt vor der Infiltration; abflusswirksamer Niederschlag wird Itzï nach Green-Ampt-Abzug zugeführt. Regenkarten zeigen Intervallsummen in mm. Wassertiefe steht in m, Zellendurchfluss in m³/s. Bodenparameter sind keine infiltrierten Mengen.",
+        "caption": "Die Skizzen zeigen maximale Tiefe, ein Tiefenbild und ein Durchflussmuster. Die Farben sind schematisch.",
+        "labels": [
+          "Maximale Wassertiefe",
+          "Tiefe zum Zeitpunkt",
+          "Zelldurchfluss"
+        ],
+        "sections": [
+          {
+            "title": "Statische Wassermengen und Bodenhintergründe",
+            "text": "Die infiltrierte Menge ist Brutto minus abflusswirksamer Niederschlag über den gewählten Lauf in mm je Zelle. Sie verlangt gespeicherte, rekonstruierbare Bruttoeingaben. Im Menü Kartenebenen Bodenhintergrund und Deckkraft wählen; dessen eigene Legende nennt Leitfähigkeit, Saughöhe × Anfangsdefizit oder Versiegelung. Quellen und Annahmen stehen unter den Ganglinien."
+          },
+          {
+            "title": "Brutto und abflusswirksamer Niederschlag",
+            "text": "Nur kleine Restregenflächen bedeuten nicht, dass Regen nur dort gefallen ist. Übersteigt die angenommene Infiltrationskapazität die Intensität, entfernt dieses Modell den Regen auf dem durchlässigen Anteil vollständig. Vor Interpretation die vorläufigen Bodenparameter, Anfangsfeuchte und fehlenden unterirdischen Prozesse bewerten."
+          }
+        ]
+      },
+      "result-frame": {
+        "title": "Zeitpunkt in der Ergebniskarte",
+        "text": "15 min, 30 min, 1 h (Standard) oder 24 h als Ausgabeschritt der Karte wählen. Regen wird über UTC-Uhrzeitintervalle summiert; angebrochene erste/letzte Intervalle behalten ihre tatsächlichen Grenzen. Tiefe und Durchfluss zeigen Momentanwerte, keine Intervallmittel. Maximale Tiefe und Gesamtsummen bleiben statisch. Adaptiver Rechenschritt und ursprüngliche Fünf-Minuten-Ergebnisse ändern sich nicht.",
+        "caption": "Das markierte Kästchen wählt einen Ausgabezeitpunkt der Simulation.",
+        "labels": [
+          "Gespeicherte Simulationsbilder",
+          "Gewählte Ausgabezeit",
+          "Ausgabeschritt; Löser unverändert"
+        ]
+      },
+      "device": {
+        "title": "Messgerät",
+        "text": "Wähle eine Geräte-ID, um empfangene Messwerte anzusehen. Über eine zeitlich gültige Zuordnung kann ein Gerät mit einem Standort verbunden werden. Die Auswahl zeigt die Gerätereihen und ändert die Standortzuordnung nicht.",
+        "caption": "Aus empfangenen und dekodierten Funknachrichten entsteht die Zeitreihe des Geräts.",
+        "labels": [
+          "Geräte-ID",
+          "Empfangener Uplink",
+          "Gerätezeitreihe"
+        ]
+      },
+      "variable": {
+        "title": "Messgröße",
+        "text": "Wähle eine für das Gerät verfügbare Größe. Ihre Einheit steht an der senkrechten Achse. Sensorabstand oder aus Druck ermittelte Wassertiefe sind Gerätewerte. Der Pegelstand am Standort wird separat angezeigt, sobald Zuordnung und Bezugsgeometrie vorhanden sind.",
+        "caption": "In dieser Gerätezeitreihe fehlt ein Messzeitpunkt. Die Lücke entspricht keinem Nullwert.",
+        "labels": [
+          "Beispielmesswert",
+          "UTC-Zeit"
+        ]
+      },
+      "basemap": {
+        "title": "Hintergrundkarte",
+        "text": "Wähle eine Karte zur räumlichen Orientierung. Eine helle Karte hilft hinter farbigen Niederschlags- oder Ergebnisebenen. Blende sie aus, wenn du nur das Modellraster sehen möchtest.",
+        "caption": "Die gleiche Modellebene liegt über einer schwachen und einer stärker sichtbaren Hintergrundkarte.",
+        "labels": [
+          "Heller Hintergrund",
+          "Kräftiger Hintergrund"
+        ]
+      },
+      "basemap-opacity": {
+        "title": "Deckkraft der Hintergrundkarte",
+        "text": "Verringere den Wert, um die Hintergrundkarte unter der Modellebene abzuschwächen. Bei null ist der Hintergrund transparent. Das hilft, wenn die Hintergrundkarte die Farbskala der Ergebnisse schwer lesbar macht.",
+        "caption": "Die Modellebene bleibt gleich, während die Hintergrundkarte deutlicher wird.",
+        "labels": [
+          "Geringe Hintergrunddeckkraft",
+          "Hohe Hintergrunddeckkraft"
+        ]
+      },
+      "overlay-opacity": {
+        "title": "Deckkraft der Überlagerung",
+        "text": "Verringere die Deckkraft, um Wege, Gewässer und Gelände unter den Daten besser zu sehen. Erhöhe sie, um die Modellebene deutlicher zu erkennen. Die Werte liest du über die Legende ab.",
+        "caption": "Die gleiche Hintergrundkarte bleibt unter einer schwächeren und einer kräftigeren Modellebene sichtbar.",
+        "labels": [
+          "Geringe Deckkraft der Ebene",
+          "Hohe Deckkraft der Ebene"
+        ]
+      },
+      "standard-prepare": {
+        "title": "Regenprodukte für das Referenzereignis vorbereiten",
+        "text": "Reihe für das gewählte Einzugsgebiet zwei Produkte für den 8. Oktober 2026 von 04:25 bis 10:25 UTC ein. Der Auftrag verwendet RADOLAN mit dem nächsten Pixel und DWD-Stationen mit gewöhnlichem Kriging. Im lokalen Modus nutzt er vorhandene Eingaben. Im gemeinsamen Modus fragt er die zugehörigen Datenpakete aus dem Archiv an.",
+        "caption": "Dasselbe feste UTC-Fenster wird auf zwei Arten auf das Fallraster übertragen.",
+        "labels": [
+          "Festes Ereignis",
+          "Radar und Stationen",
+          "Zwei Produkte"
+        ]
+      },
+      "standard-run": {
+        "title": "Itzï-Referenzereignis starten",
+        "text": "Reihe das feste Itzï-Rezept für den gewählten Fall ein, sobald das erforderliche Radarprodukt vorliegt. Es nutzt zwei Stunden am 8. Oktober 2026 von 05:10 bis 07:10 UTC, einen maximalen internen Schritt von 0,25 s und null Infiltration.",
+        "caption": "Das vorbereitete Radarfeld liefert den Regen für den festen Lauf. Der Vergleich prüft die Technik unter festgelegten Annahmen.",
+        "labels": [
+          "Radarprodukt",
+          "Festes Itzï-Rezept",
+          "Ergebnisse prüfen"
+        ]
+      },
+      "event-prepare": {
+        "title": "Niederschlagsereignis aufbereiten",
+        "text": "Bereite für ein vergangenes Zeitfenster von bis zu drei Tagen ein Fünf-Minuten-Regenprodukt auf dem gewählten Einzugsgebietsraster vor. Im gemeinsamen Wetterarchiv werden fehlende DWD-Stations- und RADOLAN-YW-Daten bei Bedarf abgerufen. Die ICON-D2-Quellen verwenden geprüfte Archivbestände. Die separate 48-Stunden-Prognose beginnt mit dem DWD-Modelllauf.",
+        "caption": "Der Datenauftrag liefert ein Regenprodukt, das anschließend einen Modelllauf antreiben kann.",
+        "labels": [
+          "Zeitraum und Quelle",
+          "Analyseprozess",
+          "Fertiges Ereignis"
+        ]
+      },
+      "cross-validation": {
+        "title": "Fehler beim Auslassen von Stationen",
+        "text": "Die Analyse lässt jede Station einmal aus, schätzt dort den Niederschlag aus den übrigen Stationen und vergleicht ihn mit dem gemessenen Fünf-Minuten-Wert in Regenintervallen. Vergleiche Stationsmethoden für dasselbe Ereignisfenster.",
+        "caption": "Die Balken zeigen beispielhafte Messwerte und Schätzungen für drei ausgelassene Stationswerte.",
+        "labels": [
+          "Regenhöhe (mm je 5 min)",
+          "Ausgelassene Werte",
+          "Gemessen",
+          "Geschätzt"
+        ],
+        "sections": [
+          {
+            "title": "Beide Zahlen lesen",
+            "text": "Der RMSE in mm je fünf Minuten gewichtet große Fehler stärker. Der Bias ist die mittlere Abweichung Schätzung minus Messung. Ein positiver Bias bedeutet Überschätzung."
+          },
+          {
+            "title": "Was der Test abdeckt",
+            "text": "Er bewertet die Schätzung an ausgelassenen Messorten. Für Radar und Vorhersage gibt es in dieser Tabelle keine Kennzahl. Wie gut das Niederschlagsvolumen des gesamten Gebiets getroffen wird, bleibt offen. Beim Kriging wird das Variogramm ohne die ausgelassene Zielstation neu angepasst."
+          }
+        ]
+      },
+      "recipe-check": {
+        "title": "Laufrezept prüfen",
+        "text": "Prüfe, ob der gewählte Fall lauffähig ist und ob Eingabezeitraum und Einstellungen zulässig sind. Die Vorschau zeigt den ausgewerteten Zeitraum, Regenvolumen und Gebietsmittel, Infiltration und Rechenschritt. Die Prüfung erzeugt keinen Simulationsauftrag.",
+        "caption": "Prüfe Zeitraum, Regenvolumen und Infiltrationshinweise. Beim Start wird vor dem Einreihen erneut geprüft.",
+        "labels": [
+          "Gewählte Einstellungen",
+          "Prüfen und ansehen",
+          "Erneut geprüft übergeben"
+        ],
+        "sections": [
+          {
+            "title": "Regen vor oder nach den Verlusten",
+            "text": "Bei gewöhnlichem Regen und gewähltem Green-Ampt zeigt die Vorschau Bruttoregen und den Hinweis, dass der Analyseprozess den wirksamen Regen berechnet. Enthält das Produkt bereits Green-Ampt, sind seine Intervallvolumina wirksamer Regen. Die Rezeptprüfung berechnet keine Bodenparameter, prüft keine Feldgüte und startet keinen Auftrag."
+          }
+        ]
+      },
+      "run-start": {
+        "title": "Geprüften Lauf starten",
+        "text": "Nach der Prüfung des Rezepts validiert Beginn die übergebenen Einstellungen erneut und reiht einen Auftrag für den unabhängigen Analyseprozess ein. Bei gewöhnlichem Regen mit Green-Ampt bereitet dieser zunächst Parameter und wirksamen Regen auf; danach leitet Itzï das Oberflächenwasser weiter. Unter Modellläufe und Ergebnisse steht, ob der Auftrag wartet, rechnet, abgeschlossen ist oder geprüft werden muss. Ein eingereihter Auftrag belegt noch keine erfolgreiche Prognose.",
+        "caption": "Der Arbeitsbereich reiht den Lauf ein. Der Analyseprozess führt Itzï aus und veröffentlicht die Ausgaben.",
+        "labels": [
+          "Geprüftes Rezept",
+          "Warteschlange und Analyseprozess",
+          "Laufergebnisse"
+        ]
+      },
+      "run-actions": {
+        "title": "Aktionen für Läufe",
+        "text": "Mit Stoppen brichst du einen wartenden oder laufenden Auftrag ab. Der Analyseprozess verarbeitet die Anfrage. Mit Löschen verschiebst du einen fertigen oder gestoppten Lauf in den Papierkorb des Datenverzeichnisses. Bewahre einen Referenzlauf auf, wenn du ihn noch zum Vergleich benötigst.",
+        "caption": "Stoppen wirkt auf Warteschlange oder Analyseprozess. Löschen ist nach Verlassen dieser aktiven Zustände möglich.",
+        "labels": [
+          "Wartet oder läuft",
+          "Stopp angefordert",
+          "Inaktiver Lauf"
+        ]
+      },
+      "data-tasks": {
+        "title": "Datenaufgaben und Status",
+        "text": "Diese Aktionen reihen Aufträge für den Burgwald-Analyseprozess ein. Die Auftragsliste zeigt Status und Fehler. Ein eigener systemd-Timer des gemeinsamen Archivs ruft neue DWD-Prognosen ab. Wenn die operationelle Modellierung aktiviert ist, bereitet Burgwald nach seinem eigenen Zeitplan Modellläufe aus den geprüften Paketen vor.",
+        "caption": "Ein Datenauftrag läuft im Analyseprozess und veröffentlicht sein Produkt oder seinen Status.",
+        "labels": [
+          "Datenauftrag",
+          "Analyseprozess",
+          "Produkt oder Status"
+        ]
+      },
+      "task-sensor-fetch": {
+        "title": "Sensordaten abrufen",
+        "text": "Importiere die CSV-Dateien je Gerät aus dem Relais und vereinheitliche die Messwerte. Die Aktion liest bereits veröffentlichte Dateien des TTN-Relais. Auch ein erfolgreicher Import kann alte Werte enthalten. Prüfe deshalb den jüngsten Messzeitpunkt des Geräts.",
+        "caption": "Das Relais veröffentlicht Gerätedateien. Der Analyseprozess übernimmt und vereinheitlicht sie für das Messnetz.",
+        "labels": [
+          "TTN-Relaisdateien",
+          "Import und Normierung",
+          "Gerätebeobachtungen"
+        ]
+      },
+      "task-derive-stage": {
+        "title": "Wasserstand je Standort ableiten",
+        "text": "Berechne die Wasserstände aus importierten Gerätewerten und ihren Zuordnungen neu. Erforderlich sind Geräte-ID, Gültigkeitszeitraum sowie Bezugshöhe oder Sondenversatz. Bei fehlenden Werten hilft der Pegelbericht bei der Ursachenprüfung.",
+        "caption": "Die Berechnung verbindet Gerätebeobachtungen mit dem Standortbezug und erzeugt den Pegelstand.",
+        "labels": [
+          "Gerätebeobachtungen",
+          "Zuordnung und Bezug",
+          "Pegelstand am Ort"
+        ]
+      },
+      "task-init-assignment": {
+        "title": "Export registry assignments",
+        "text": "Export a read-only analysis interface from the station registry. Complete sources, exact deployment times, reference geometry and validity in Station management. The legacy CSV is retained only as migration evidence.",
+        "caption": "The registry is the sole authority for site and source assignments.",
+        "labels": [
+          "Stationsinventar",
+          "Registry projection",
+          "Feldmetadaten"
+        ]
+      },
+      "task-sync-icon": {
+        "title": "Wetterarchiv prüfen oder abgleichen",
+        "text": "Im gemeinsamen Wettermodus prüft diese Aktion, ob Stationsdaten, Radar und ICON-D2-Kurzfristdaten im Katalog stehen. Die zeitliche Abdeckung wird bei der Ereignisaufbereitung geprüft. Im lokalen Wettermodus aktualisiert die Aktion den ICON-D2-Kurzfristspiegel für den heutigen Tag und die drei Tage davor in der Zeitzone des Analyseprozesses.",
+        "caption": "Der eingestellte Wettermodus bestimmt, welche Aktion ausgeführt wird.",
+        "labels": [
+          "Wetterkonfiguration",
+          "Katalogprüfung oder Abgleich",
+          "Auftragsstatus"
+        ]
+      },
+      "catchment-prepare": {
+        "title": "Hydraulischen Fall vorbereiten",
+        "text": "Erzeuge für einen freigegebenen Auslass das Gebietspaket, die Itzï-Eingaben und die Darstellungsebenen. Der Analyseprozess nutzt das Projektgelände und die Auslassregel des Falls. Nach erfolgreicher Aufbereitung ist das Gebiet für Regenprodukte und Läufe bereit.",
+        "caption": "Aus einem geprüften Einzugsgebiet entstehen Modellfall und veröffentlichtes Raster.",
+        "labels": [
+          "Auslass zugelassen",
+          "Falleingaben aufbauen",
+          "Fall bereit"
+        ]
+      },
+      "catchment-release": {
+        "title": "Einzugsgebiet nach Prüfung freigeben",
+        "text": "Öffne die Prüfhinweise und dokumentiere den Beleg für die Auslasszuordnung. Bei vollständiger Geländeabdeckung erlaubt die Freigabe die Fallaufbereitung. Entscheidung und Datum werden gespeichert.",
+        "caption": "Prüfe den Hinweis, dokumentiere den Grund und bereite anschließend den Fall auf.",
+        "labels": [
+          "Prüfhinweise",
+          "Begründung erfassen",
+          "Aufbereitung möglich"
+        ]
+      },
+      "overview": {
+        "title": "Arbeitsablauf in Burgwaldhydro",
+        "text": "Verfolge den Weg von der Eingabe zum Ergebnis. Ein Klick auf einen Schritt öffnet den zugehörigen Bereich.",
+        "caption": "Der aktuelle Laufvergleich zeigt simulierte Ergebnisse. Ein gemeinsamer Vergleich mit beobachtetem Abfluss braucht Abflusskurven am Pegel und die geplante Auswertung.",
+        "workflow": [
+          {
+            "title": "Ereignissimulation",
+            "steps": [
+              {
+                "title": "Einzugsgebiet",
+                "text": "Auslass, Geländeabdeckung und Status des Modellfalls prüfen.",
+                "tab": "catchment"
+              },
+              {
+                "title": "Regenereignisse",
+                "text": "UTC-Fenster wählen und aus Stationen, Radar oder Vorhersage Fünf-Minuten-Felder erzeugen.",
+                "tab": "events"
+              },
+              {
+                "title": "Prüfen und starten",
+                "text": "Eingaben auswählen, das Rezept prüfen und den Itzï-Lauf einreihen.",
+                "tab": "simulate"
+              },
+              {
+                "title": "Ergebnisse",
+                "text": "Wassertiefe, Auslassabfluss und numerische Bilanz ansehen.",
+                "tab": "runs"
+              },
+              {
+                "title": "Läufe vergleichen",
+                "text": "Simulierte Auslasskurven bei vergleichbaren Einstellungen gegenüberstellen.",
+                "tab": "compare"
+              }
+            ]
+          },
+          {
+            "title": "Feldmonitoring",
+            "steps": [
+              {
+                "title": "Datenstatus",
+                "text": "Relaisdaten importieren und die aktuelle Zeitabdeckung prüfen.",
+                "tab": "pipeline"
+              },
+              {
+                "title": "Messnetz",
+                "text": "Gerätewerte ansehen und aus Zuordnungen Pegelstände ableiten.",
+                "tab": "network"
+              },
+              {
+                "title": "Abflussauswertung",
+                "text": "Geplant. Pegel-Abfluss-Beziehungen anwenden und nach Pegel und UTC-Intervall abgleichen."
+              }
+            ]
+          }
+        ]
+      },
+      "task-operational-forecast": {
+        "title": "Operationelle ICON-D2-Prognose aufbereiten",
+        "text": "Burgwald prüft, ob ein aktueller und vollständiger 48-Stunden-Lauf des DWD vorliegt. Es speichert das geprüfte Datenpaket und berechnet aus Bodendaten und Landbedeckung den effektiven Niederschlag. Danach reiht es experimentelle Itzï-Läufe für Rotes Wasser (101) und Bentreff (108) ein. Die öffentliche Wetteransicht zeigt Niederschlag und Vollständigkeit des DWD-Laufs.",
+        "caption": "Eine vollständige Wetterprognose liefert den Niederschlag für die experimentelle Itzï-Modellierung.",
+        "labels": [
+          "Vollständiger DWD-Lauf",
+          "Effektiven Niederschlag berechnen",
+          "Itzï-Läufe einreihen"
+        ]
+      },
+      "infiltration-method": {
+        "title": "Infiltrationsverfahren: räumliches Green-Ampt",
+        "text": "Wähle ein aufbereitetes Niederschlagsprodukt mit Datum und dann Räumliches Green-Ampt. Der Analyseprozess reduziert den Regen je 10-m-Zelle und Fünf-Minuten-Intervall, bevor Itzï das verbleibende Wasser weiterleitet. Die drei Karten zeigen Leitfähigkeit, Saughöhe × anfängliches Feuchtedefizit und den angenommenen Versiegelungsanteil. Das sind abgeleitete Modellparameter, keine gemessene Infiltration.",
+        "caption": "BFD50-Bodengruppen, angenommene Anfangsfeuchte und CORINE-Landbedeckung liefern K_s, ψ Δθ und p. Der Analyseprozess berechnet den wirksamen Regen vor Itzï. Die Abbildung ist schematisch.",
+        "labels": [
+          "BFD50-Boden",
+          "Feuchteannahme",
+          "CORINE-Bedeckung",
+          "K_s (mm/h)",
+          "ψ × Δθ (mm)",
+          "Versiegelung p",
+          "Regen",
+          "Green-Ampt",
+          "Wirksamer Regen → Itzï"
+        ],
+        "sections": [
+          {
+            "title": "Wo die Karten stehen",
+            "text": "Klicke unter dem Verfahrenshinweis auf Infiltrationskarten ansehen. Die drei Karten stehen unter dem Einrichtungsformular. Die Informationsknöpfe an den Überschriften erklären die Größen; Datenquellen und Modellannahmen enthält die gespeicherten Quellen und Abdeckungszahlen."
+          },
+          {
+            "title": "Zwei Verfahren und der Testimpuls",
+            "text": "Räumliches Green-Ampt verwendet einen veränderlichen Aufnahmeterm und die aufsummierte Infiltration. Konstante Infiltration nutzt zum Vergleich eine einheitliche Rate. Der numerische Testimpuls bleibt ohne Infiltration; das Verfahren ist sichtbar, aber gesperrt. Fehlt ein Niederschlagsprodukt mit Datum, bereite es unter Schritt 2 für das gewählte Gebiet auf."
+          },
+          {
+            "title": "Anfangszustand und gewähltes Zeitfenster",
+            "text": "Bei gewöhnlichem Bruttoniederschlag beginnt die aufsummierte Infiltration im ersten gewählten Intervall bei null. Die Anfangsfeuchte ist aus Feldkapazitätsklassen angenommen. Regen vor diesem Fenster geht nicht ein. Ein bereits mit Green-Ampt aufbereitetes Produkt behält dagegen seine vorangehende Infiltrationsgeschichte; ein weiterer Abzug ist unzulässig."
+          },
+          {
+            "title": "Welche Prozesse fehlen",
+            "text": "Keine erneute Infiltration von zufließendem Oberflächenwasser, keine Erholung der Bodenfeuchte in Trockenintervallen, keine Evapotranspiration, kein Grundwasser oder Basisabfluss. Torf und kartierte Feuchtgebiets-/Wasserklassen erhalten null Infiltration. Die Parameter sind vorläufig und nicht anhand von Feldmessungen kalibriert."
+          },
+          {
+            "title": "Tatsächlich verwendete Eingaben",
+            "text": "Die aktuelle Berechnung liest BFD50-Bodengruppen und Feldkapazitätsklassen sowie CORINE. BFD5L-Texturen auf Agrarflächen und ALKIS gehen bisher nicht in diese Parameterkarten ein.",
+            "links": [
+              {
+                "label": "HLNUG BFD50 · Produktdokumentation",
+                "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
+              },
+              {
+                "label": "HLNUG · Feldkapazität bis 1 m, Methode und Klassen",
+                "url": "https://www.hlnug.de/fileadmin/dokumente/boden/BFD50/methoden/bfd50_fk.pdf"
+              },
+              {
+                "label": "Copernicus · CORINE Land Cover 2018",
+                "url": "https://land.copernicus.eu/en/products/corine-land-cover/clc2018?tab=download"
+              },
+              {
+                "label": "HEC-RAS · Green-Ampt-Referenz, Tabelle 4",
+                "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+              }
+            ]
+          }
+        ]
+      },
+      "infiltration-maps": {
+        "title": "Parameterkarten vor dem Start eines Laufs",
+        "text": "Der Knopf springt zu drei gespeicherten Parameterkarten unter dem Einrichtungsformular. Er startet kein Modell und bereitet keine Bodendaten auf. Wähle Räumliches Green-Ampt mit einem aufbereiteten Niederschlagsprodukt, um die Vorschau zu sehen.",
+        "caption": "BFD50-Bodengruppen, angenommene Anfangsfeuchte und CORINE-Landbedeckung liefern K_s, ψ Δθ und p. Der Analyseprozess berechnet den wirksamen Regen vor Itzï. Die Abbildung ist schematisch.",
+        "labels": [
+          "BFD50-Boden",
+          "Feuchteannahme",
+          "CORINE-Bedeckung",
+          "K_s (mm/h)",
+          "ψ × Δθ (mm)",
+          "Versiegelung p",
+          "Regen",
+          "Green-Ampt",
+          "Wirksamer Regen → Itzï"
+        ],
+        "sections": [
+          {
+            "title": "Welcher gespeicherte Datensatz gezeigt wird",
+            "text": "Zuerst wird das gewählte Niederschlagsprodukt geprüft, danach die zuletzt gespeicherte Parametermetadatei desselben Einzugsgebiets. Gebiet und tatsächliche Produktkennung stehen über den Karten. Bei Oktober-Radarregen können deshalb Parameter aus einer Dezember-Prognose erscheinen. Das ist eine Parametervorschau, keine Prognose für das Oktoberereignis."
+          },
+          {
+            "title": "Was geprüft wird",
+            "text": "Rasterabmessungen, West-/Nordrand, Zellgröße und Parametereinheiten müssen zum aktuellen hydraulischen Raster passen. Die Kartenabfragen bleiben an den angezeigten Datensatz gebunden. Ein veraltetes, unpassendes Raster führt zu einer Fehlermeldung statt zu einer verschobenen Karte."
+          },
+          {
+            "title": "Vorschau und nächster Lauf",
+            "text": "Ein neuer gewöhnlicher Ereignislauf leitet seine Parameter aus den verfügbaren Quellen ab und speichert sie selbst. Die Vorschau garantiert nicht, dass diese Eingaben vollständig sind. Fehlt ein gespeichertes Produkt, erklärt ein Hinweis, dass der Analyseprozess die Dateien beim Start eines Green-Ampt-Laufs aufbereitet. Parameterdateien eigenständiger Laufergebnisse werden unter Modellläufe und Ergebnisse angesehen; diese Vorschau durchsucht sie nicht."
+          },
+          {
+            "title": "Die Karten lesen",
+            "text": "Leitfähigkeit steht in mm/h, Saughöhe × Feuchtedefizit in mm und Versiegelung in Prozent, obwohl sie als Anteil 0–1 gespeichert ist. Mit dem Mauszeiger liest du Zellwerte ab; Kartenebenen steuert Hintergrund und Deckkraft. Helle bis dunkle Farben stehen für zunehmende Parameterwerte, nicht für gemessene infiltrierte Wassermengen."
+          },
+          {
+            "title": "Datenquellen und Annahmen",
+            "text": "Die Tabelle unter den Karten nennt gespeicherte Zuordnungen, die Zahl ergänzter Bodenzellen und die Torf-/Wasserbehandlung. CORINE ist eine grobe Landbedeckungsquelle auf dem Modellraster; die Karte ist keine parzellenscharfe Versiegelungserhebung.",
+            "links": [
+              {
+                "label": "HLNUG BFD50 · Produktdokumentation",
+                "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
+              },
+              {
+                "label": "HLNUG · Feldkapazität bis 1 m, Methode und Klassen",
+                "url": "https://www.hlnug.de/fileadmin/dokumente/boden/BFD50/methoden/bfd50_fk.pdf"
+              },
+              {
+                "label": "Copernicus · CORINE Land Cover 2018",
+                "url": "https://land.copernicus.eu/en/products/corine-land-cover/clc2018?tab=download"
+              },
+              {
+                "label": "HEC-RAS · Green-Ampt-Referenz, Tabelle 4",
+                "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+              }
+            ]
+          }
+        ]
+      },
+      "infiltration-saturated-conductivity": {
+        "title": "Gesättigte Leitfähigkeit K_s (mm/h)",
+        "text": "Dies ist der aus einer Texturzuordnung abgeleitete Leitfähigkeitsparameter jeder Zelle. Er bestimmt den langfristigen Kapazitätsterm dieser Niederschlagsverlustrechnung. Die Karte zeigt nicht die tatsächlich eingetretene Infiltration; die Aufnahme hängt auch vom Regenangebot, der Saugwirkung und dem unversiegelten Anteil ab.",
+        "caption": "Schematische Parameterkarte: Dunklere Zellen besitzen ein höheres K_s. Die eigentliche Vorschau liest die gespeicherten Rasterwerte.",
+        "labels": [
+          "K_s: zunehmende Leitfähigkeit",
+          "Schema, keine gemessene Bodenkarte"
+        ],
+        "sections": [
+          {
+            "title": "Wie die Werte zugeordnet werden",
+            "text": "Beschreibungen in BFD50 UNTERGRUPPE werden vereinfachten Texturen zugeordnet: lösslehmarm → sandiger Lehm; Löss/Schluff → schluffiger Lehm; basisches Ausgangsmaterial → toniger Lehm; Sand ohne Lehm → lehmiger Sand; übrige Beschreibungen → Lehm. Die Projekttabelle enthält zum Beispiel 3,4 mm/h für Lehm, 6,5 für schluffigen Lehm und 10,9 für sandigen Lehm. Das sind keine vom Datenanbieter gemessenen hydraulischen Werte.",
+            "links": [
+              {
+                "label": "HLNUG BFD50 · Produktdokumentation",
+                "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
+              },
+              {
+                "label": "HEC-RAS · Green-Ampt-Referenz, Tabelle 4",
+                "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+              }
+            ]
+          },
+          {
+            "title": "Fehlende Gruppen und Nullwerte",
+            "text": "Fehlende Bodengruppen übernehmen die nächste kartierte Gruppe; bei über 1 km Lücke in einer aktiven Zelle bricht die Aufbereitung ab. Die Tabelle zählt die ergänzten Zellen. Torf und CORINE 411, 412, 511 und 512 erhalten K_s = 0 und null Saughöhe; ihr Regen bleibt bei der aktuellen Annäherung Oberflächenwasser."
+          }
+        ]
+      },
+      "infiltration-suction-deficit": {
+        "title": "Saughöhe × anfängliches Feuchtedefizit (mm)",
+        "text": "Gespeichert ist A = ψ Δθ: die aus einer Texturzuordnung abgeleitete Saughöhe multipliziert mit dem angenommenen anfänglichen Feuchtedefizit. Bei gleicher Leitfähigkeit und aufsummierter Infiltration verstärkt ein größeres A die anfängliche Aufnahme. Es ist keine Feuchtemessung, Bodenspeichertiefe oder infiltrierte Regenmenge.",
+        "caption": "Schematische Parameterkarte von A. Sowohl die Bodenzuordnung als auch die angenommene Anfangsfeuchte gehen ein.",
+        "labels": [
+          "A = ψ Δθ: zunehmender Kapillarterm",
+          "Anfangsfeuchte angenommen, nicht beobachtet"
+        ],
+        "sections": [
+          {
+            "title": "Zuordnung der Anfangsfeuchte",
+            "text": "Die Feldkapazitäts-STUFE aus BFD50 wird so zugeordnet: 11: 0,07; 12: 0,18; 20: 0,26; 30: 0,34; 40: 0,42; 50: 0,46 m³/m³. Klasse 50 ist nach oben offen: 0,46 ist ein angenommener unterer Grenzwert, kein Klassenmittelpunkt. Ältere gespeicherte Metadaten verwenden die Kurzbezeichnung Klassenmittelpunkt.",
+            "links": [
+              {
+                "label": "HLNUG · Feldkapazität bis 1 m, Methode und Klassen",
+                "url": "https://www.hlnug.de/fileadmin/dokumente/boden/BFD50/methoden/bfd50_fk.pdf"
+              }
+            ]
+          },
+          {
+            "title": "Defizit und fehlende Klassen",
+            "text": "Die Berechnung begrenzt die Feuchteannahme auf 98 % der Texturporosität und setzt mindestens 0,01 Feuchtedefizit an. Fehlende oder unbekannte Feldkapazitätsklassen übernehmen die nächste bekannte Klasse. Anders als bei Bodengruppen gibt es dafür bisher weder eine 1-km-Grenze noch eine gespeicherte Zahl betroffener Zellen."
+          },
+          {
+            "title": "Entwicklung während des Regens",
+            "text": "A bleibt ein gespeicherter Parameter; die aufsummierte infiltrierte Tiefe F verändert sich. Der Kapillarbeitrag ist A/F und nimmt mit wachsendem F ab. Trockenintervalle stellen den Anfangszustand nicht wieder her. Ein neues gewöhnliches Ereignisfenster startet F neu; ein Ausschnitt eines bereits aufbereiteten wirksamen Regenprodukts tut das nicht.",
+            "links": [
+              {
+                "label": "HEC-RAS · Green-Ampt-Referenz, Tabelle 4",
+                "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+              }
+            ]
+          }
+        ]
+      },
+      "infiltration-impervious-fraction": {
+        "title": "Versiegelungsanteil aus CORINE (%)",
+        "text": "Dies ist ein angenommener versiegelter Anteil p jeder Zelle, keine gemessene parzellenscharfe Versiegelungskarte. Der Anteil p des Regens umgeht die Infiltration; nur der übrige Anteil geht in die Bodenverlustrechnung ein. Null Versiegelung bedeutet nicht, dass der gesamte Regen infiltriert.",
+        "caption": "Schematische Karte des Versiegelungsanteils. Gespeicherte Anteile von 0–1 werden zur Anzeige mit 100 multipliziert.",
+        "labels": [
+          "p: zunehmender angenommener Versiegelungsanteil",
+          "0 % unversiegelt angenommen · 100 % versiegelt"
+        ],
+        "sections": [
+          {
+            "title": "Die aktuelle Klassenzuordnung",
+            "text": "CORINE 111 → 90 %; 112 → 50 %; 121–124 → 80 %; 131–133 → 50 %; 141–142 → 10 %; alle übrigen Klassen → 0 %. Das sind Arbeitswerte des Projekts, keine offiziellen CORINE-Infiltrationskoeffizienten.",
+            "links": [
+              {
+                "label": "Copernicus · CORINE Land Cover 2018",
+                "url": "https://land.copernicus.eu/en/products/corine-land-cover/clc2018?tab=download"
+              }
+            ]
+          },
+          {
+            "title": "Warum eine 10-m-Karte keine 10-m-Quelldetails liefert",
+            "text": "Die Quelle ist der Kursprojekt-Ausschnitt des CORINE-Land-Cover-2018-Rasters mit 100 m. Die Gebietsaufbereitung übernimmt die nächste Quellklasse auf das 10-m-Fallraster. Die CORINE-Bestandskartierung hat eine Mindestkartiereinheit von 25 ha; schmale Wege und einzelne Gebäude sind keine detaillierte Versiegelungsinventur. ALKIS hat diese Zuordnung bisher nicht ersetzt."
+          },
+          {
+            "title": "Wie der Anteil den Regen verändert",
+            "text": "Wenn I die Infiltration auf dem unversiegelten Anteil und P die Regenhöhe einer Zelle ist, erhält Itzï p P + (1 − p)(P − I). Der infiltrierte Gebietsanteil ist (1 − p) I. In diesem Modus wird innerhalb von Itzï kein zweiter Infiltrationsverlust abgezogen."
+          }
+        ]
+      }
+    },
+    "public_model": {
+      "topics": {
+        "itzi": {
+          "title": "Was ist Itzï?",
+          "basic": [
+            "Itzï ist das hier verwendete Oberflächenwassermodell. Es zerlegt das Einzugsgebiet in Rasterzellen und berechnet, wie flaches Wasser zwischen ihnen über das Gelände fließt. Höhenunterschiede, Mulden und die Rauheit der Oberfläche beeinflussen den Weg.",
+            "Die Wetterdaten liefern den Niederschlag. Beim Green-Ampt-Ablauf zieht eine Bodenverlustrechnung zuerst den als infiltriert angenommenen Anteil ab. Itzï verteilt anschließend das verbleibende Wasser. Karten und Kurven sind Berechnungen, keine Pegelmessungen."
+          ],
+          "science": [
+            "Der aktive Fall verwendet ein 10-m-Geländeraster, vorläufige Manning-Rauheiten aus CORINE und die vollständigen Flachwassergleichungen. Der maximale interne Schritt beträgt normalerweise 0,25 s bei CFL 0,4; der adaptive Schritt kann kleiner sein. Dies ist weder die Fünf-Minuten-Speicherung noch der wählbare Ausgabeschritt der Karte.",
+            "Die Auslasszelle wird normalerweise auf Wassertiefe null gehalten, die übrigen Ränder sind geschlossen. Ein kalibriertes Grundwasser-/Basisabflussmodell und aktive Durchlassgeometrien fehlen in diesem Ereignisablauf. Der Artikel von 2017 beschreibt eine frühere Itzï-Version; maßgeblich für dieses Ergebnis ist die gespeicherte Laufzeitversion."
+          ],
+          "sources": [
+            {
+              "label": "Itzï-Dokumentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            },
+            {
+              "label": "Itzï-Methodenartikel (2017)",
+              "url": "https://doi.org/10.5194/gmd-10-1835-2017"
+            }
+          ]
+        },
+        "rain": {
+          "title": "Niederschlag vor und nach der Infiltration",
+          "basic": [
+            "Bruttoniederschlag ist der Regen vor dem Bodenabzug. Abflusswirksamer Niederschlag ist der danach verbleibende Anteil, der in die Oberflächenberechnung eingeht. Die Karte des abflusswirksamen Regens kann deshalb fast leer sein, obwohl es im ganzen Gebiet regnet.",
+            "Bei Regenkarten bedeutet die Farbe Millimeter, aufsummiert über das unter der Karte angegebene Intervall. Ein Millimeter entspricht einem Liter je Quadratmeter. Für einen Vergleich vor und nach Abzug denselben Ausgabeschritt wählen."
+          ],
+          "science": [
+            "Für die aktuelle Prognose liefert der bestehende Adapter DWD-ICON-D2-Niederschlagshöhen in nativen Viertelstundenintervallen. Modellzellmittelpunkte übernehmen den Wert des enthaltenden nativen Dreiecks; die Höhe wird gleichmäßig auf drei Fünf-Minuten-Intervalle verteilt. Das hydraulische 10-m-Raster erzeugt keine feineren Wetterinformationen.",
+            "Vorbereitete Anzeigeprodukte summieren die genau ausgewählten Intervalle je Zelle. Die Farbskala basiert auf dem gespeicherten Wertebereich des Ausgabeschritts; Brutto- und abflusswirksamer Regen verwenden, soweit vorhanden, dieselbe Skala. Historische Läufe oder solche mit konstanter Kapazität können stattdessen den Niederschlagseingang zeigen. Vor Interpretation eines Bodenabzugs die Bezeichnung lesen."
+          ],
+          "sources": [
+            {
+              "label": "DWD-ICON-D2-Niederschlag",
+              "url": "https://opendata.dwd.de/weather/nwp/v1/m/icon-d2/p/"
+            },
+            {
+              "label": "Green-Ampt-Verfahren und Parameterreferenz",
+              "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+            }
+          ]
+        },
+        "infiltration": {
+          "title": "Was bedeutet die infiltrierte Menge?",
+          "basic": [
+            "Die statische Karte der infiltrierten Menge summiert den modellierten Bodenverlust über den gesamten gewählten Lauf in Millimetern je Zelle. Sie ist die Differenz zwischen Brutto- und abflusswirksamem Niederschlag. Sie zeigt weder Bodenleitfähigkeit noch gemessene aktuelle Bodenfeuchte.",
+            "Das Ergebnis hängt stark von den Bodenannahmen ab. Im geprüften Lauf vom 11. Dezember blieb schwacher Regen auf durchlässigen Flächen unter der angesetzten Aufnahmekapazität. Das Modell zog deshalb den größten Teil vor der Oberflächenrechnung ab. Das erklärt das Muster, validiert die Annahmen aber nicht."
+          ],
+          "science": [
+            "Die Green-Ampt-Kapazität auf durchlässiger Fläche lautet K_s(1 + A/F), mit gesättigter Leitfähigkeit K_s in mm/h, A = Saughöhe × anfänglichem Feuchtedefizit in mm und aufsummierter Infiltration F in mm. Die Implementierung behandelt Einstauzeit und begrenzte implizite Integration. Für versiegelten Anteil p und auf durchlässiger Fläche infiltrierte Höhe I gilt P_eff = pP + (1−p)(P−I). Itzï erhält P_eff ohne zweiten Green-Ampt-Abzug.",
+            "K_s und Saughöhe stammen aus vorläufigen Texturannahmen zu HLNUG-BFD50-Beschreibungen. Anfangsfeuchte wird aus Feldkapazitätsklassen angenommen, Versiegelung aus CORINE geschätzt. Moor-/Wasserzellen gelten als gesättigt. Eine endliche Bodenspeicherbilanz, Verdunstung, Umverteilung und erneute Infiltration zufließenden Hangwassers fehlen hier. Neue fachliche Annahmen verlangen neue wirksame Niederschläge und einen neuen Hydrauliklauf."
+          ],
+          "sources": [
+            {
+              "label": "Green-Ampt-Verfahren und Parameterreferenz",
+              "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+            },
+            {
+              "label": "HLNUG-BFD50-Bodenkarten",
+              "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
+            },
+            {
+              "label": "HLNUG-Feldkapazitätsklassen",
+              "url": "https://www.hlnug.de/fileadmin/dokumente/boden/BFD50/methoden/bfd50_fk.pdf"
+            }
+          ]
+        },
+        "maps": {
+          "title": "So liest du die Ergebniskarte",
+          "basic": [
+            "Immer die gewählte Ebene und Einheit lesen: Regenfarben zeigen Mengen in mm, Wassertiefenfarben Tiefen in m und Flussebenen m³/s. Das sind unterschiedliche Größen, auch bei ähnlichen Farben. Eine Wassertiefe von 0,01 m entspricht einem Zentimeter.",
+            "Wassertiefe zum Zeitpunkt zeigt einen Moment. Maximale Wassertiefe fasst den Lauf zusammen. Niederschlags- und Infiltrationssummen über den Gesamtlauf bleiben beim Bewegen der Zeitsteuerung unverändert. Eine Rechenzelle anklicken, um darunter ihre simulierte Wassertiefenganglinie zu sehen."
+          ],
+          "science": [
+            "Die Karte zeigt vorbereitete Zellwerte im hydraulischen Raster in EPSG:25832. Die Grundkarte dient zur Orientierung und ist nicht das Geländemodell des Lösers. Keine Daten außerhalb des Modellgebiets sind etwas anderes als ein Nullwert darin. Kurze Spitzen können zwischen dargestellten Einzelbildern liegen; maximale Wassertiefe und ursprüngliche Zeitreihe beantworten unterschiedliche Zeitfragen.",
+            "Ein Bodenhintergrund ist eine zusätzliche Parameterkarte mit eigener Farbskala und Deckkraft. Seine Farben nicht mit der Ergebnislegende lesen. Vollständige gespeicherte Quellen, Texturzuordnungen, Ergänzungszahlen und Annahmen bleiben im aufklappbaren Bodenabschnitt unter den Ganglinien zugänglich."
+          ],
+          "sources": [
+            {
+              "label": "Itzï-Dokumentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            },
+            {
+              "label": "HLNUG-BFD50-Bodenkarten",
+              "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
+            }
+          ]
+        },
+        "time": {
+          "title": "Was verändert der Ausgabeschritt?",
+          "basic": [
+            "15 min, 30 min, 1 h und 24 h steuern die Darstellung. Die Wahl startet das Modell nicht neu und ändert seinen internen Rechenschritt nicht.",
+            "Niederschlag wird über das angegebene Intervall aufsummiert. Wassertiefe und Durchfluss zeigen einen gespeicherten Moment an der Intervallgrenze, keine Summe und keinen Mittelwert. Gesamtlaufsummen und Parameterkarten haben keinen Zeitschieber."
+          ],
+          "science": [
+            "Regen wird über UTC-Uhrzeitintervalle aggregiert. Eine 24-h-Karte meint einen UTC-Kalendertag, nicht die zurückliegenden gleitenden 24 Stunden. Ein 48-h-Lauf ab 12:00 UTC besitzt drei Tageskarten: einen angebrochenen ersten Tag, einen vollständigen mittleren und einen angebrochenen letzten Tag. Tatsächliche Grenzen bleiben sichtbar.",
+            "Die ursprünglichen Eingaben und hydraulischen Einzelbilder behalten ihre Fünf-Minuten-Zeitpunkte. Die Anzeige verwendet verfügbare Anfangs-/Endbilder und passende Uhrzeitgrenzen. Ein gröberer Ausgabeschritt kann eine Spitze überspringen und ersetzt die Prüfung der ursprünglichen Ganglinie oder maximalen Wassertiefe nicht."
+          ],
+          "sources": [
+            {
+              "label": "Itzï-Dokumentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            }
+          ]
+        },
+        "flow": {
+          "title": "Was zeigen die Ganglinien?",
+          "basic": [
+            "Die Auslasskurve zeigt simuliertes Wasser, das mit der Zeit aus dem gesamten Modellgebiet austritt. Eine höhere Kurve bedeutet ein größeres Volumen pro Sekunde. Sie ist keine gemessene Gewässerabflussreihe.",
+            "Die Rechenzellkurve zeigt die Wassertiefe an der angeklickten Zelle. Lokale Wassertiefe und Abfluss am Gebietsauslass sind verschiedene Größen. Null Auslassabfluss kann bei wenig wirksamem Regen, verbleibender Speicherung oder einem zu prüfenden Auslassanschluss entstehen."
+          ],
+          "science": [
+            "Die öffentlichen Richtungsebenen zeigen Flüsse über östliche oder südliche Zellkanten in m³/s; das Vorzeichen folgt der genannten Richtung. Dies sind nicht automatisch Abflüsse durch einen vermessenen Pegelquerschnitt. Die Auslassreihe stammt aus den konfigurierten Randzellen.",
+            "Ein Vergleich mit einer Station benötigt bestätigte Lage, Querschnitt oder Wasserstands-Abfluss-Beziehung, passende Einheiten und denselben Beobachtungszeitraum. Die öffentliche Seite zeigt derzeit Modellergebnisse und führt diese Feldvalidierung nicht durch."
+          ],
+          "sources": [
+            {
+              "label": "Itzï-Dokumentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            },
+            {
+              "label": "Itzï-Methodenartikel (2017)",
+              "url": "https://doi.org/10.5194/gmd-10-1835-2017"
+            }
+          ]
+        },
+        "budget": {
+          "title": "Wo ist das Regenwasser geblieben?",
+          "basic": [
+            "Zuerst Bodenverlust und Oberflächenabfluss trennen: Bruttoregen wird in modellierte Infiltration und abflusswirksamen Niederschlag aufgeteilt. Die Oberflächenrechnung teilt den wirksamen Eintrag anschließend in austretendes und noch auf der Oberfläche gespeichertes Wasser.",
+            "Ein kleiner numerischer Rest bedeutet, dass diese Mengenrechnung innerhalb der Toleranz schließt. Er belegt keine richtigen Bodenannahmen oder Auslassgeometrie. Infiltriertes Wasser liegt außerhalb dieses Oberflächenmodells; sein Weg durch Grundwasser zum Bach wird nicht verfolgt."
+          ],
+          "science": [
+            "Die hydraulische Bilanz verwendet bei Green-Ampt abflusswirksamen Regen, nicht Bruttoregen. Ein direkter Vergleich des Auslassvolumens mit Bruttoregen ohne Bodenverlust vermischt zwei Bilanzen. Eine Zellkarte der Gesamtlaufinfiltration wird nur veröffentlicht, wenn der genaue Bruttoeingang rekonstruierbar und sein integriertes Volumen prüfbar ist.",
+            "Ein automatischer Prüfhinweis kann bei schließender Massenbilanz bestehen. Dokumentiertes Beispiel ist Lauf fa447d4d (Gebiet 101, Prognose vom 11. Dezember 2026 um 12 UTC): praktisch kein Randabfluss und rund 4.542 m³ verbleibendes Oberflächenwasser bei etwa 156.377 m³ Bruttoregen. Sein hoher Verlustanteil ist mit gespeicherten Parametern reproduzierbar, verlangt aber weiter fachliche Bewertung."
+          ],
+          "sources": [
+            {
+              "label": "Itzï-Dokumentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            },
+            {
+              "label": "Green-Ampt-Verfahren und Parameterreferenz",
+              "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+            }
+          ]
+        },
+        "soil": {
+          "title": "Was zeigen die Bodenhintergründe?",
+          "basic": [
+            "Die Bodenhintergründe erklären die Annahmen des Verlustmodells: Leitfähigkeit beschreibt die Wasseraufnahme gesättigten Bodens, Saughöhe × Feuchtedefizit die zusätzliche anfängliche Aufnahme, Versiegelungsanteil den geschätzten abgedichteten Anteil einer Zelle.",
+            "Diese Karten zeigen Parameter, keine infiltrierten Mengen. Unter Kartenebenen auswählen und ihre Deckkraft ändern, um das Muster mit dem Ergebnis zu vergleichen. Die vollständige Quellen- und Annahmentabelle unter den Grafiken bleibt zugänglich."
+          ],
+          "science": [
+            "Leitfähigkeit steht in mm/h, Saughöhe × Defizit in mm und Versiegelung als Prozentwert. BFD50-Substratbeschreibungen werden vorläufigen Texturklassen und Literaturwerten zugewiesen. Feldkapazitätsklassen sind Annahmen und keine Ereignisfeuchte; die nach oben offene Klasse nutzt eine Untergrenzenannahme.",
+            "Fehlende kartierte Bodengruppen können von der nächsten Einheit innerhalb 1 km übernommen werden; diese Zellen werden gezählt. Die aktuelle Ergänzung von Feldkapazitätslücken hat nicht dieselbe Abstandsgrenze. CORINE ist gegenüber dem 10-m-Anzeigeraster grob, die Versiegelung eine klassenbezogene Arbeitsannahme. Die Karten belegen keine örtliche Parameterkalibrierung."
+          ],
+          "sources": [
+            {
+              "label": "HLNUG-BFD50-Bodenkarten",
+              "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
+            },
+            {
+              "label": "HLNUG-Feldkapazitätsklassen",
+              "url": "https://www.hlnug.de/fileadmin/dokumente/boden/BFD50/methoden/bfd50_fk.pdf"
+            },
+            {
+              "label": "Green-Ampt-Verfahren und Parameterreferenz",
+              "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

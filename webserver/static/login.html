@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="Burgwaldhydro · Sign in">Burgwaldhydro · Sign in</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/stations.css"><script src="/station-i18n.js" defer></script><script src="/login.js" defer></script></head>
+<body><header class="bar"><div class="bar-inner"><a class="brand" href="/public">Burgwaldhydro</a><nav><a href="/models" data-i18n="Public model results">Public model results</a><a href="/public"><span data-i18n="Public station catalog">Public station catalog</span></a></nav><label class="help-language"><span data-i18n="Language">Language</span><select id="station-language" data-language-chooser><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select></label></div></header>
+<main class="login-main"><section class="card setup"><p class="eyebrow"><span data-i18n="Internal workspace">Internal workspace</span></p><h1 id="login-title"><span data-i18n="Sign in">Sign in</span></h1>
+<p id="login-description"><span data-i18n="Your account determines whether you can read, edit or administer station records.">Your account determines whether you can read, edit or administer station records.</span></p>
+<p id="login-error" class="message error" role="alert" hidden></p>
+<form id="login-form" class="login-form" method="post" action="/api/auth/login"><label><span data-i18n="Username">Username</span><input id="login-username" name="username" autocomplete="username" required></label>
+<label><span data-i18n="Password">Password</span><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+<button class="button primary" type="submit"><span data-i18n="Sign in">Sign in</span></button></form>
+<form id="password-form" class="login-form" method="post" action="/api/auth/change-password" hidden><label><span data-i18n="Current password">Current password</span><input name="current_password" type="password" autocomplete="current-password" required maxlength="256"></label>
+<label><span data-i18n="New password">New password</span><input name="new_password" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></label>
+<label><span data-i18n="Repeat new password">Repeat new password</span><input name="repeat_password" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></label>
+<p class="detail-hint"><span data-i18n="Use 12 to 256 characters. Changing your password ends your other sessions.">Use 12 to 256 characters. Changing your password ends your other sessions.</span></p>
+<button class="button primary" type="submit"><span data-i18n="Save new password">Save new password</span></button></form>
+<noscript><p class="message error">Enable JavaScript to sign in.</p></noscript></section></main></body></html>
