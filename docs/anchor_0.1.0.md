@@ -1,7 +1,7 @@
 # HyMoSim 0.1.0 local anchor
 
-This version stabilizes the reusable software boundary without changing the
-scientific algorithms or a running installation. Local operational handover is a separate verified step. No push, public release
+This version stabilizes the reusable software boundary while preserving the
+scientific algorithms, configured operating policy and old result provenance. Local operational handover is a separate verified step. No push, public release
 or DOI is implied. Chris Reudenbach is the sole current core software author.
 
 ## Corrected behavior
