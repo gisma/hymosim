@@ -56,7 +56,9 @@ from spec.cases import DEFAULT_CASE
 INTERVAL = timedelta(minutes=5)
 NODATA = -9999.0
 REPO = Path(__file__).resolve().parents[3]
-DATA = REPO.parent / "burgwaldhydro-data"
+from hymosim.application import data_root
+
+DATA = data_root()
 
 STATION_METHODS = {
     "nearest": {},

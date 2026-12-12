@@ -54,6 +54,14 @@ An inventory culvert is not automatically an active hydraulic structure. A close
 water budget with zero outlet discharge requires interpretation of rainfall,
 losses and outlet configuration; budget closure alone is not validation.
 
+## Recurring operation and hydrological state
+
+Recurring operational forecast scheduling and 48-hour Itzi runs are implemented.
+A repeating forecast schedule is distinct from a long-term water-balance model
+that advances soil, groundwater and evapotranspiration states across forecast
+cycles. The current implemented routing/Green-Ampt scope remains as stated above;
+the schedule is not evidence that GR5H, CMF or HBV-light adapters exist.
+
 ## Time scales and result interpretation
 
 Solver maximum step, saved hydraulic frames and presentation intervals are separate.
@@ -68,3 +76,18 @@ source coverage, explicit regional parameters, consistent interfaces and appropr
 scientific evaluation. An independent real-catchment transfer remains to be demonstrated.
 See the regional source/literature catalog (private regional application)
 and [the model matrix (implemented and planned)](analysis/modelling/MODEL_MATRIX.md).
+
+## Anchor validation boundary
+
+Software checks distinguish malformed forcing from scientific model uncertainty.
+Supported forecast accumulation units are mm and their liquid-water-equivalent
+kg m-2 spellings; interval payloads remain mm. Signed drops beyond documented GRIB
+packing tolerance are invalid. Small permitted packing drops are clipped to zero
+using the existing upstream convention. A nonzero initial accumulation is retained
+and excluded by interval differencing. These checks do not validate forecast skill.
+
+Reference-event selection is now explicit at preparation. Existing application
+recipes preserve their documented UTC convention. Existing texture, Manning and
+quality-filter presets are unchanged working assumptions, not universally validated
+parameters. New source acquisition and long-term soil/ET/groundwater state models
+are outside this anchor change. See [the anchor report](docs/anchor_0.1.0.md).

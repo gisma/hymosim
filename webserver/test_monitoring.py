@@ -42,7 +42,7 @@ class MonitoringTest(unittest.TestCase):
         viewer = self.data / "published/viewer/station_101"
         viewer.mkdir(parents=True)
         (viewer / "grid.json").write_text("{}")
-        r = resolve({"model": "itzi"}, self.data)
+        r = resolve({"model": "itzi"}, self.data, case="station_101")
         self.assertAlmostEqual(r["rain_volume_m3"], 20 * 0.5 / 1000 * 10000)
         with self.assertRaises(ValueError):
             resolve({"model": "lisflood_fp"}, self.data)

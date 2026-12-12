@@ -16,7 +16,9 @@ from analysis.modelling.dynamic.itzi.job_input import define_input
 from spec.cases import DEFAULT_CASE
 from spec.pilot_recipe import settings
 
-DATA = Path(__file__).resolve().parents[5] / "burgwaldhydro-data"
+from hymosim.application import data_root
+
+DATA = data_root()
 
 
 def balance(path, expected, start=datetime(2000, 1, 1), end=datetime(2000, 1, 1, 1), require_outflow=True):

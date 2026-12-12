@@ -16,8 +16,8 @@ For the detailed source-data handoff, public meteorological versus project
 hydrological stations, and regional policies still in core code, use the
 [three-component responsibility map](component_boundaries.md). Adapter source
 status is maintained in its own [roadmap](https://github.com/gisma/meteodock/blob/main/SOURCE_ROADMAP.md).
-Its agreed name is **MeteoDock**; publication work remains paused pending the
-extension/coverage boundary review.
+MeteoDock 0.1.0 is released independently. Its additional on-demand station
+products do not automatically become hydrological forcing products in HyMoSim.
 
 Development repositories are separate and the dependency is application → core.
 The core can run without the regional package. The application declares a versioned core dependency and supports regular wheel
@@ -32,5 +32,6 @@ are not release permissions. Application overrides must not create collectors,
 provider profiles, grid-repair code or archive-internal acquisition fallbacks.
 Scientific extensions remain in analysis, not web handlers.
 
-Current package versions are 0.1.0.dev0. An independent real-catchment test and a
-reviewed public 0.1.0 export remain open. Private instance-migration records are outside this candidate.
+The core anchor candidate is 0.1.0; the regional application retains its own
+version. An independent second real-catchment test remains open. Local migration details are maintained
+separately in development_migration.md (private operational guide).

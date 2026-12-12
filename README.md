@@ -12,7 +12,8 @@ with BurgwaldHydro (private regional application) as its first reference applica
 | Monitoring | Station/site/device/deployment registry, reviewed source assignments, available CSV ingest, status and stage derivation |
 | Simulation | Prepared cases and forcing, Itzi event/experimental forecast execution, queues, numerical checks and prepared-result presentation |
 
-Continuous GR5H, CMF and HBV-light execution, calibrated observed-discharge
+Recurring scheduled 48-hour experimental forecasts are implemented. Long-term
+stateful GR5H, CMF and HBV-light execution, calibrated observed-discharge
 validation and additional instrument readers remain planned. Reuse does not
 establish parameter validity or validation in another catchment.
 
@@ -45,7 +46,7 @@ names and some legacy storage/configuration keys remain for compatibility.
 - [Architecture and application interface](ARCHITECTURE.md)
 - [Scientific scope and assumptions](SCIENCE.md)
 - [Current implementation status](STATE.md) and [active decisions](DECISIONS.md)
-- [Documentation index](docs/README.md) and [candidate scope](PUBLICATION.md)
+- [Documentation index](docs/README.md), instance migration (private operational guide) and [public-release assessment](docs/public_release_0.1_assessment.md)
 - Regional manual and EN/DE PDFs (private regional application)
 
 ## Licences and citation
@@ -56,5 +57,7 @@ and project station records retain separate rights; no station-data grant is mad
 
 [Licence scope](LICENSING.md) · [Data rights register](DATA_LICENSES.md) ·
 [Third-party notices](THIRD_PARTY_NOTICES.md) · [Software credit](CREDITS.md) ·
-[Citation](CITATION.cff). The current version is `0.1.0.dev0`, not a published
-`0.1.0` release. The source is publicly hosted; no tagged software release or DOI has been issued.
+[Citation](CITATION.cff). The local anchor candidate is `0.1.0`; its checks and limitations are recorded in
+[the anchor report](docs/anchor_0.1.0.md). The source repository is
+[github.com/gisma/hymosim](https://github.com/gisma/hymosim). This candidate has not
+been pushed or published as a tagged release and has no DOI.

@@ -70,7 +70,7 @@ are explicit MeteoDock operator actions, described in its installation guide.
 
 ```sh
 bash /path/to/regional-application/scripts/install.sh --venv /path/to/regional-env \
-  --core-source /path/to/artifacts/hymosim-0.1.0.dev0-py3-none-any.whl
+  --core-source /path/to/artifacts/hymosim-0.1.0-py3-none-any.whl
 /path/to/regional-env/bin/burgwaldhydro info
 /path/to/regional-env/bin/burgwaldhydro install --config /path/to/config/region.json setup \
   --profile workspace --data /path/to/regional-data --state-home /path/to/private-state \
@@ -79,7 +79,7 @@ bash /path/to/regional-application/scripts/install.sh --venv /path/to/regional-e
 
 `--core-source` accepts an explicit source directory or wheel. Without it pip must
 resolve the declared dependency from an installed package, supplied wheelhouse or
-package index. The development version has not been published to an index; use
+package index. The reviewed local anchor has not been published to an index; use
 an explicit reviewed local artifact now. `requirements-dev.txt` remains a
 convenience for the documented sibling development layout, not the deployment
 contract. Prepared EN/DE help/PDFs are package resources. Their authoring sources
@@ -113,4 +113,4 @@ migrated instance. Legacy private storage names remain for database/lock identit
 
 Use [the instance installer](../install/README.md) for dependency provisioning,
 service management and encrypted transfer. Current audit evidence and tested
-limits are recorded in [validation evidence](validation.md).
+limits are recorded in [publication review](publication_review.md).

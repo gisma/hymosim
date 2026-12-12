@@ -65,7 +65,7 @@ eligible prepared artifacts, not internal records or arbitrary files.
 
 Instance origin, credentials, data roots and thread limits are deployment settings.
 The existing Burgwald migration preserves private database and lock identity;
-compatibility aliases are operator-managed details described by the [installation contract](docs/installation.md).
+compatibility aliases are operational details documented in MIGRATION.md (private operational guide).
 Scientific data and private state remain outside both source repositories.
 
 ## Documentation and ownership
@@ -74,4 +74,29 @@ The core owns general interfaces, methods and its software citation. The applica
 owns its regional manual, team citation and interpretation. The renderer reads the
 explicit application source directory; the server serves its selected prepared
 manual only. English is the source language; the existing DE manual/UI editions
-are explicit localization. Detailed private development and instance-migration records are outside this source candidate.
+are explicit localization. Historical combined-project notes are preserved in
+the documentation archive (private historical notes).
+
+## Anchor contract clarifications (0.1.0)
+
+New hydraulic cases require explicit `prepare_case --start/--end` bounds or the
+selected application's reference event. Both bounds are required, timezone-aware,
+increasing and aligned to five minutes. The old application `standard_day.event`
+format remains supported, with its previously documented naive times treated as
+UTC. Reusing an already prepared case does not silently rebuild it for a new event.
+
+Optional `reference_event: {start, end}` and `manual_pdf_basename` are version-1
+application fields. Recipe/manual paths must remain inside the selected application,
+including after symlink resolution. The PDF basename defaults to the old regional
+name for compatibility; new applications should choose their own. Manual resource
+resolution does not depend on importing a regional Python package.
+
+The forecast boundary verifies declared payload sizes/hashes, safe regular-file
+names, 193 cumulative values/192 intervals, nonempty unique grid identifiers,
+UTC issue/validity times and supported precipitation units. Negative rain and
+cumulative drops are rejected, except drops within adjacent samples' declared
+GRIB packing errors. Missing tolerances mean zero. A nonzero cumulative offset
+is valid; interval amounts remain nonnegative differences, not the offset itself.
+An absent adapter connection fails explicitly without a new acquisition fallback.
+Operational daily scheduling accepts valid IANA timezones; existing defaults stay
+unchanged until an operator configures the instance.

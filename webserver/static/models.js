@@ -27,10 +27,19 @@ async function loadModels() {
     preparing: 'Forecast update in progress.',
     queued: 'Forecast update in progress.',
     modelling: 'Forecast update in progress.',
-    ready: 'Forecast processing completed.',
+    ready: 'Weather forecast check completed.',
     blocked: 'Model preparation or execution is blocked. Check the last available result.',
   };
-  uiText($('forecast-status'), () => T(statusMessages[operation.state] || 'No new operational forecast is available yet.'));
+  uiText($('forecast-status'), () => {
+    const parts = [T(statusMessages[operation.state] || 'No new operational forecast is available yet.')];
+    if(operation.forecast_reference_time_utc)parts.push(T('Last checked weather run: {date}',{date:utc(operation.forecast_reference_time_utc)+' UTC'}));
+    if(operation.below_rain_threshold)parts.push(T('Rain thresholds were not reached; this check started no new model run.'));
+    for(const run of operation.latest_public_model_runs || [])parts.push(T('Latest public model result · {case}: weather run {issued}, valid {start} – {end}, status: {status}',{
+      case:run.case.replace(/^station_/,''),issued:utc(run.forecast_reference_time_utc)+' UTC',
+      start:utc(run.start_utc)+' UTC',end:utc(run.end_utc)+' UTC',status:T(run.status==='review'?'Review required':'Completed')}));
+    if(!(operation.latest_public_model_runs || []).length)parts.push(T('No completed public forecast model result is available yet.'));
+    return parts.join(' · ');
+  });
   renderModelView();
 }
 function renderModelView() {

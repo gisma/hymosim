@@ -16,29 +16,29 @@ Needs GDAL, NetCDF4 and NumPy (the system Python of the analysis machine).
 """
 
 import argparse
-from datetime import datetime
 from pathlib import Path
 
 from spec import cases
 
-STANDARD_EVENT = ("2026-10-08T04:25:00+00:00", "2026-10-08T10:25:00+00:00")
+def prepare_case(data, station, start=None, end=None):
+    cases.may_prepare(data, station)
+    case = cases.case_name(station)
+    where = cases.paths(data, case)
+    if not (where.case / "case.json").is_file():
+        from hymosim.application import reference_event
+        start, end = reference_event(start, end)
 
-
-def prepare_case(data, station, start=STANDARD_EVENT[0], end=STANDARD_EVENT[1]):
     from analysis.model_core.build_domain import domain
     from analysis.modelling.dynamic.itzi.prepare import prepare
     from analysis.run_control import publish_web, rainfall_checks, time_layers
     from spec.job_protocol import store
 
-    cases.may_prepare(data, station)
-    case = cases.case_name(station)
-    where = cases.paths(data, case)
     done = []
     if not (where.domain / "domain.json").is_file():
         domain(data, str(station), where.domain)
         done.append("domain")
     if not (where.case / "case.json").is_file():
-        prepare(data, str(station), datetime.fromisoformat(start), datetime.fromisoformat(end), where.case)
+        prepare(data, str(station), start, end, where.case)
         done.append("case")
     if not (where.viewer / "grid.json").is_file():
         time_layers.publish_inputs(data, case)
@@ -59,8 +59,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, default=cases.DATA)
     parser.add_argument("--station", required=True, help="station_id of the catchment, e.g. 108")
+    parser.add_argument("--start", help="Explicit UTC event start; otherwise use the application reference")
+    parser.add_argument("--end", help="Explicit UTC event end")
     args = parser.parse_args()
-    case, done = prepare_case(args.data.resolve(), args.station)
+    case, done = prepare_case(args.data.resolve(), args.station, args.start, args.end)
     print(f"{case}: {', '.join(done)}")
 
 

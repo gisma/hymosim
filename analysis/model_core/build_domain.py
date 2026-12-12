@@ -19,7 +19,9 @@ from osgeo import gdal, ogr, osr
 gdal.UseExceptions()
 ogr.UseExceptions()
 
-DATA = Path(__file__).resolve().parents[3] / "burgwaldhydro-data"
+from hymosim.application import data_root
+
+DATA = data_root()
 NODATA = -9999
 
 

@@ -1,12 +1,12 @@
-# HyMoSim framework release draft; see CREDITS.md.
+# HyMoSim framework software citation; see CREDITS.md.
 cff-version: 1.2.0
 message: >-
-  Citation for the publicly available HyMoSim development source, version 0.1.0.dev0.
-  No tagged software release or DOI is claimed.
+  Citation for HyMoSim version 0.1.0.
+  This local release candidate has not been published as a tagged release or assigned a DOI.
   Cite the BurgwaldHydro application separately when used; see CREDITS.md.
 type: software
 title: "HyMoSim: A modular framework for hydrological monitoring, data integration and simulation"
-version: 0.1.0.dev0
+version: 0.1.0
 license: AGPL-3.0-or-later
 authors:
   - family-names: Reudenbach
@@ -17,7 +17,7 @@ abstract: >-
   weather adapter, station management, hydrological model orchestration and
   result presentation. BurgwaldHydro is its first reference application.
   Initial regional configuration is separated through an application definition;
-  independent real-catchment transfer and further portability work remain open. This source-release draft includes no project station records or
+  independent real-catchment transfer and further portability work remain open. This source release includes no project station records or
   private operational state.
 keywords:
   - hydrology
@@ -25,4 +25,3 @@ keywords:
   - station management
   - modular modelling
   - reproducible workflows
-repository-code: "https://github.com/gisma/hymosim"

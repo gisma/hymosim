@@ -63,6 +63,26 @@ class PublicModelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bounds"):
             public_models.detail(self.data, self.run)
 
+    def test_weather_check_does_not_claim_a_new_model_result(self):
+        self.product.write_text(json.dumps({"source":"icon_forecast",
+            "forecast_reference_time_utc":"2026-01-01T00:00:00Z",
+            "provenance":{"provider":public_models.PROVIDERS["icon_forecast"]}}))
+        status = self.data/"operations/forecast-status.json"
+        status.parent.mkdir()
+        status.write_text(json.dumps({"state":"ready", "updated_utc":"2026-01-01T09:05:00Z",
+            "forecast_reference_time_utc":"2026-01-01T09:00:00Z",
+            "trigger_metrics":{"station_101":{"triggered":False}},
+            "runs":{"private-case":"CANARY"}, "last_error":"CANARY"}))
+        listing = public_models.listing(self.data)
+        operation = listing["operational"]
+        self.assertNotIn("CANARY",json.dumps(listing))
+        self.assertTrue(operation["below_rain_threshold"])
+        self.assertEqual(operation["forecast_reference_time_utc"],"2026-01-01T09:00:00Z")
+        self.assertEqual(operation["latest_public_model_runs"][0]["forecast_reference_time_utc"],"2026-01-01T00:00:00Z")
+        self.job["private_inputs"] = True
+        (self.result.parent/"status.json").write_text(json.dumps(self.job))
+        self.assertEqual(public_models.listing(self.data)["operational"]["latest_public_model_runs"],[])
+
     def test_archived_lisflood_results_are_not_available(self):
         self.settings["model"]="lisflood_fp"
         self.job["settings"]=self.settings

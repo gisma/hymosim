@@ -22,6 +22,17 @@ class WorkspaceTest(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.data = Path(self.folder.name)
+        # These routing tests supply an explicit synthetic application context.
+        default_case = patch("spec.cases.DEFAULT_CASE", "station_101")
+        default_case.start()
+        self.addCleanup(default_case.stop)
+        reference = {"event": {"start": "2026-10-08T04:25", "end": "2026-10-08T10:25"},
+                     "products": [], "models": {"itzi": {"run": {
+                         "event_product": "20261008T0425_20261008T1025/radar-nearest",
+                         "event_start": 9, "event_steps": 24, "infiltration": 0.0, "dtmax": 0.25}}}}
+        reference_day = patch("webserver.server.STANDARD_DAY", reference)
+        reference_day.start()
+        self.addCleanup(reference_day.stop)
         published = self.data / "published/web/station_101"
         published.mkdir(parents=True)
         (published / "workspace.json").write_text('{"catchment":{"station":"101"}}', encoding="utf-8")
@@ -227,6 +238,17 @@ class WorkspaceTest(unittest.TestCase):
             with urlopen(Request(self.base + "/api/standard-day", body, headers)) as response:
                 [job] = json.load(response)
             self.assertEqual(job["settings"]["event_product"], event)
+
+    def test_application_without_reference_does_not_invent_a_standard_day(self):
+        with patch("webserver.server.STANDARD_DAY", None):
+            with urlopen(self.base + "/api/events") as response:
+                self.assertIsNone(json.load(response)["standard_day"])
+            request = Request(self.base + "/api/standard-day", b'{"action":"run","model":"itzi"}',
+                              headers={"Content-Type":"application/json","Origin":self.base})
+            with self.assertRaises(HTTPError) as error:
+                urlopen(request)
+            self.assertEqual(error.exception.code, 400)
+            self.assertFalse((self.data / "jobs").exists())
 
     def test_rejects_unknown_case(self):
         for case in (b"other", b"station_999", b"station_../x"):

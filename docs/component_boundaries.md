@@ -45,19 +45,21 @@ the application would be incorrect.
 | Remaining coupling | Current evidence | Intended responsibility |
 |---|---|---|
 | DWD quality/station-count policy | `analysis/data_acquisition/precipitation/event_fields.py`: `MIN_QUALITY = 2`, `MIN_EVENT_STATIONS = 3` | Core implements checks; application/recipe explicitly selects justified acceptance criteria |
-| Default reference event | `analysis/run_control/prepare_case.py`: October 2026 `STANDARD_EVENT`; older Itzi CLI defaults also retain regional examples | Application supplies its reference event; generic core must not silently choose Burgwald data |
-| Forecast operating policy | `analysis/run_control/operational.py`: `DEFAULT_POLICY`, Berlin timezone and provisional heavy-rain thresholds | Core implements scheduling; regional/deployment configuration chooses policy |
+| Reference event (resolved in 0.1.0) | `prepare_case.py` requires explicit bounds or the selected application recipe; no generic regional fallback | Application chooses its reference event; existing prepared cases remain reusable |
+| Forecast operating policy | `analysis/run_control/operational.py`: `DEFAULT_POLICY`, configurable IANA timezone and provisional heavy-rain threshold defaults | Core implements scheduling; regional/deployment configuration chooses policy |
 | Roughness and soil presets | `analysis/modelling/dynamic/itzi/prepare.py`: `MANNING`; `green_ampt.py`: texture tables and regional soil translation | Versioned general reference presets may stay in core; application selects/justifies regional mappings and overrides |
 | Legacy connection names/cache | `shared_weather.py`: canonical `METEODOCK_ARCHIVE` / `METEODOCK_CLI` with former `BURGWALDHYDRO_METEO_*` fallbacks; adapter's optional `--cached-from` legacy layout | Connection naming migrated; legacy cache import format remains explicit work |
 
-No numerical method or policy was changed by this review. Extraction must keep
+The 0.1.0 anchor removes implicit event/data-path assumptions while preserving numerical methods and existing configured policies. Extraction must keep
 existing recipes reproducible and be agreed before code changes. A reusable
 reference table is not automatically regional code; scientific ownership is about
 selection and justification as well as file location.
 
 ## Products and plans
 
-Current adapter products are ICON-D2 short-lead fields and full deterministic
+MeteoDock 0.1.0 additionally supplies direct on-demand DWD station access and a local
+GUI. Nineteen registered CDC families do not imply live acceptance of every family
+or a new hydrological forcing recipe. Existing adapter products include ICON-D2 short-lead fields and full deterministic
 48 h precipitation, RADOLAN YW/RW and RS_05 station precipitation. RW is not a
 regular Burgwald hydraulic event recipe. Existing Open-Meteo monthly files are
 readable by the consumer, but Open-Meteo is not a registered adapter connector.
@@ -69,6 +71,6 @@ The canonical source implementation/roadmap is owned by the adapter:
 [semantics](https://github.com/gisma/meteodock/blob/main/SCIENCE.md),
 [source roadmap](https://github.com/gisma/meteodock/blob/main/SOURCE_ROADMAP.md).
 This prevents a regional source wishlist becoming an accidental claim of core
-or adapter implementation. GitHub public exports and Zenodo preparation remain
-paused until the adapter extension/coverage boundary review is settled; the
-software name MeteoDock has been decided and implemented.
+or adapter implementation. MeteoDock v0.1.0 is independently released. Core source
+hosting exists; the local HyMoSim 0.1.0 anchor is not yet a pushed/tagged release.
+A later manual Zenodo deposit needs separate approval; integration is not authorized.

@@ -144,9 +144,27 @@ def listing(data):
     status_file = Path(data) / "operations/forecast-status.json"
     try:
         status = read(data,status_file)
-        operation = {key:status.get(key) for key in ("state","updated_utc","forecast_reference_time_utc")}
+        operation = {"state": status.get("state"),
+                     "updated_utc": timestamp(status.get("updated_utc")),
+                     "forecast_reference_time_utc": timestamp(status.get("forecast_reference_time_utc"))}
+        metrics = status.get("trigger_metrics")
+        operation["below_rain_threshold"] = bool(
+            operation["state"] == "ready" and isinstance(metrics, dict) and metrics
+            and all(isinstance(value, dict) and value.get("triggered") is False
+                    for value in metrics.values()))
     except (OSError,ValueError):
         operation = {"state":"unconfigured"}
+    # Model summaries are derived only from already admitted public results.
+    # Never expose private/unfinished job identifiers through scheduler metadata.
+    latest = {}
+    for result in sorted(records, key=lambda row: (row["input"].get("forecast_reference_time_utc") or "",
+                                                  row["updated_utc"] or ""), reverse=True):
+        if result["quantity_type"] != "forecast" or result["case"] in latest:
+            continue
+        latest[result["case"]] = {key: result[key] for key in
+                                  ("case", "status", "start_utc", "end_utc", "updated_utc")}
+        latest[result["case"]]["forecast_reference_time_utc"] = result["input"]["forecast_reference_time_utc"]
+    operation["latest_public_model_runs"] = list(latest.values())
     return {"schema_version": 1, "runs": sorted(records, key=lambda row: row["updated_utc"] or "", reverse=True),
             "operational": operation}
 

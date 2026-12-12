@@ -17,3 +17,7 @@
 
 - Keep installation-specific source, data and protected-state paths in operator configuration outside the repository.
 - Repository visibility, release tags and external integrations are operator decisions; do not change them as incidental code edits.
+
+- Before each upload, push, release or deposit, obtain explicit operator approval
+  for the concrete content, destination and visibility. Do not connect GitHub to
+  Zenodo, send emails or invite contributors automatically.

@@ -38,7 +38,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-DATA = REPO.parent / "burgwaldhydro-data"
+from hymosim.application import data_root
+
+DATA = data_root()
 
 # Public Overpass instances (OSM wiki "Overpass API", public instances), tried in this order.
 OVERPASS = ("https://overpass-api.de/api/interpreter",

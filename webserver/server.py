@@ -28,7 +28,7 @@ from webserver.layers import (INFILTRATION, catalog, infiltration_frame, infiltr
                               layer_root, model_result, read_json, read_point, run_case)
 
 ROOT = Path(__file__).resolve().parent
-from hymosim.application import data_root, reference_day, manual_directory
+from hymosim.application import data_root, reference_day, manual_directory, manual_pdf
 
 DATA = data_root()
 STANDARD_DAY = reference_day()
@@ -164,7 +164,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             manual = manual_directory()
             assets[f"/manual/{language}.json"] = (manual / f"manual.{language}.json", "application/json; charset=utf-8")
             assets[f"/manual/{language}.html"] = (manual / f"manual.{language}.html", "text/html; charset=utf-8")
-            assets[f"/manual/{language}.pdf"] = (manual / f"burgwaldhydro-manual.{language}.pdf", "application/pdf")
+            assets[f"/manual/{language}.pdf"] = (manual_pdf(language), "application/pdf")
         if route == "/api/application":
             from hymosim.application import load as application_settings
             from hymosim import __version__

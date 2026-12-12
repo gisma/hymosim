@@ -1173,7 +1173,14 @@
     "DWD ICON-D2 forecast": "DWD ICON-D2 forecast",
     "DWD station precipitation": "DWD station precipitation",
     "DWD ICON-D2 archive": "DWD ICON-D2 archive",
-    "DWD ICON-D2 via Open-Meteo": "DWD ICON-D2 via Open-Meteo"
+    "DWD ICON-D2 via Open-Meteo": "DWD ICON-D2 via Open-Meteo",
+    "Weather forecast check completed.": "Weather forecast check completed.",
+    "Last checked weather run: {date}": "Last checked weather run: {date}",
+    "Rain thresholds were not reached; this check started no new model run.": "Rain thresholds were not reached; this check started no new model run.",
+    "Latest public model result · {case}: weather run {issued}, valid {start} – {end}, status: {status}": "Latest public model result · {case}: weather run {issued}, valid {start} – {end}, status: {status}",
+    "No completed public forecast model result is available yet.": "No completed public forecast model result is available yet.",
+    "Review required": "Review required",
+    "Completed": "Completed"
   },
   "issues": {
     "unverified_assignment": "Assignment not verified",

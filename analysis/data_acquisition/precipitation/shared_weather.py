@@ -5,11 +5,14 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import sleep
+
+RAIN_UNITS = {"mm", "kg m**-2", "kg m-2"}
 
 FORECAST_PRODUCT = "dwd.icon-d2-forecast"
 FORECAST_LEADS = tuple(range(0, 48 * 60 + 1, 15))
@@ -32,7 +35,10 @@ def configured():
 
 
 def _command(action, *args):
-    archive = Path(archive_root()).expanduser().resolve()
+    configured_archive = archive_root()
+    if not configured_archive:
+        raise ValueError("Configure METEODOCK_ARCHIVE before requesting weather data")
+    archive = Path(configured_archive).expanduser().resolve()
     executable = os.environ.get(EXECUTABLE_ENV) or os.environ.get(LEGACY_EXECUTABLE_ENV) or "meteodock"
     command = [executable, action, "--archive", str(archive), *map(str, args)]
     if action == "ensure-observations":
@@ -76,23 +82,40 @@ def export(product, output, *, cached_from=None, min_stations=0, min_quality=0, 
 
 
 def read_bundle(output, product):
-    """Validate an exported bundle without accessing the provider archive."""
+    """Validate the portable handoff; never open a provider's internal archive."""
     output = Path(output)
-    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("schema_version") != 1 or manifest.get("product") != product:
+    path = output / "manifest.json"
+    try:
+        if path.is_symlink():
+            raise ValueError("Bundle manifest must be a regular file")
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError("Invalid weather bundle manifest") from error
+    if (not isinstance(manifest, dict) or type(manifest.get("schema_version")) is not int
+            or manifest["schema_version"] != 1 or manifest.get("product") != product):
         raise ValueError(f"Unexpected manifest for {product}")
-    for item in manifest["files"].values():
-        name = item["path"]
-        if Path(name).name != name or name in ("", ".", ".."):
-            raise ValueError("Invalid bundle payload name")
+    files = manifest.get("files")
+    if not isinstance(files, dict) or not files:
+        raise ValueError("Weather bundle must declare payload files")
+    for role, item in files.items():
+        if not isinstance(role, str) or not role or not isinstance(item, dict):
+            raise ValueError("Invalid weather bundle payload record")
+        name, size, expected = item.get("path"), item.get("bytes"), item.get("sha256")
+        if (not isinstance(name, str) or Path(name).name != name or name in ("", ".", "..", "manifest.json")
+                or type(size) is not int or size < 0 or not isinstance(expected, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", expected)):
+            raise ValueError("Invalid weather bundle payload metadata")
         payload = output / name
-        if payload.is_symlink() or payload.stat().st_size != item["bytes"]:
-            raise ValueError(f"Invalid bundle payload {name}")
-        digest = hashlib.sha256()
-        with payload.open("rb") as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(chunk)
-        if digest.hexdigest() != item["sha256"]:
+        try:
+            if payload.is_symlink() or not payload.is_file() or payload.stat().st_size != size:
+                raise ValueError(f"Invalid bundle payload {name}")
+            digest = hashlib.sha256()
+            with payload.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(chunk)
+        except OSError as error:
+            raise ValueError(f"Cannot read bundle payload {name}") from error
+        if digest.hexdigest() != expected:
             raise ValueError(f"Bundle checksum differs for {name}")
     return manifest
 
@@ -113,6 +136,13 @@ def read_forecast_bundle(output, run="latest"):
 
 
 def _validate_forecast_bundle(output, manifest, run):
+    try:
+        return _forecast_contents(output, manifest, run)
+    except (KeyError, TypeError, AttributeError, IndexError, OSError, RuntimeError) as error:
+        raise ValueError(f"Invalid ICON-D2 forecast bundle metadata or payload: {error}") from error
+
+
+def _forecast_contents(output, manifest, run):
     import numpy as np
     from netCDF4 import Dataset
 
@@ -120,7 +150,8 @@ def _validate_forecast_bundle(output, manifest, run):
     if run != "latest" and start != datetime.fromisoformat(run.replace("Z", "+00:00")):
         raise ValueError("ICON-D2 forecast model start differs from the request")
     samples = manifest["samples"]
-    if (start.utcoffset() != timedelta(0) or manifest["field"] != "TOT_PREC"
+    if (start.utcoffset() != timedelta(0) or start.hour % 3 or start.minute or start.second or start.microsecond
+            or manifest.get("units") not in RAIN_UNITS or manifest["field"] != "TOT_PREC"
             or manifest["field_kind"] != "accum_since_start"
             or manifest["completeness"] != {"state": "complete", "required_leads": 193,
                                             "verified_leads": 193, "step_minutes": 15, "horizon_hours": 48}
@@ -132,10 +163,29 @@ def _validate_forecast_bundle(output, manifest, run):
            or sample["provenance"]["step_minutes"] != lead
            for sample, valid, lead in zip(samples, times, FORECAST_LEADS)):
         raise ValueError("ICON-D2 forecast has inconsistent provenance or validity times")
+    packing = []
+    for sample in samples:
+        value = sample["provenance"].get("grib", {}).get("packingError", 0)
+        if type(value) not in (int, float) or not np.isfinite(value) or value < 0:
+            raise ValueError("Invalid forecast GRIB packing tolerance")
+        packing.append(value)
+    tolerance = np.asarray(packing[1:]) + np.asarray(packing[:-1])
+    if not {"data", "grid"} <= set(manifest["files"]):
+        raise ValueError("Forecast bundle requires data and grid payload roles")
     stamps = np.array([time.timestamp() for time in times])
     with Dataset(payload(output, manifest, "data")) as data, Dataset(payload(output, manifest, "grid")) as grid:
         rain = data["precipitation_depth"][:].filled(np.nan)
         cumulative = data["TOT_PREC"][:].filled(np.nan)
+        cells = np.asarray(grid["cell_index"][:])
+        if (cells.ndim != 1 or not cells.size or not np.isfinite(cells).all()
+                or (cells < 0).any() or not np.equal(cells, np.floor(cells)).all()
+                or len(np.unique(cells)) != cells.size
+                or cumulative.shape != (193, cells.size) or rain.shape != (192, cells.size)):
+            raise ValueError("Forecast array dimensions or cell identifiers are inconsistent")
+        differences = np.diff(cumulative, axis=0)
+        if ((cumulative < 0).any() or (rain < 0).any()
+                or (differences < -tolerance[:, None]).any()):
+            raise ValueError("Forecast precipitation is negative or decreases beyond packing tolerance")
         if (data["precipitation_depth"].units != "mm" or data["TOT_PREC"].units != manifest["units"]
                 or data["TOT_PREC"].kind != "accum_since_start"
                 or data.forecast_reference_time_utc != start.isoformat()

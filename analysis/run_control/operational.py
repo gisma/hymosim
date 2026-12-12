@@ -9,7 +9,7 @@ from pathlib import Path
 import shlex
 import subprocess
 import sys
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from spec import cases
 from spec.job_protocol import jobs, store, submit
@@ -50,12 +50,17 @@ def validate_configuration(config):
         raise ValueError("Unknown forecast scheduler.")
     policy = config.get("run_policy")
     if policy is not None:
-        if (set(policy) != set(DEFAULT_POLICY) or policy["mode"] != "daily_and_heavy_rain"
-                or policy["timezone"] != "Europe/Berlin" or policy["approval"] != "provisional_project_group_review"
+        if (not isinstance(policy, dict) or set(policy) != set(DEFAULT_POLICY) or policy["mode"] != "daily_and_heavy_rain"
+                or not isinstance(policy["timezone"], str) or policy["approval"] != "provisional_project_group_review"
                 or type(policy["daily_hour"]) is not int or not 0 <= policy["daily_hour"] <= 23
                 or policy["heavy_check_hours"] not in (3, 6, 12, 24) or policy["lookahead_hours"] != 24
                 or any(type(policy[k]) not in (int, float) or not 0 < policy[k] <= 500 for k in ("threshold_1h_mm", "threshold_6h_mm"))):
             raise ValueError("Invalid provisional forecast run policy.")
+    if policy is not None:
+        try:
+            ZoneInfo(policy["timezone"])
+        except (ValueError, ZoneInfoNotFoundError) as error:
+            raise ValueError("Choose a valid IANA forecast time zone") from error
     if type(config.get("retention_days", 7)) is not int or not 1 <= config.get("retention_days", 7) <= 365:
         raise ValueError("Retention must be between 1 and 365 days.")
     if config.get("retention_scope", "automatic") != "automatic":

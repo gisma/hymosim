@@ -1,12 +1,14 @@
-# Source repository and release status
+# Source repository and anchor status
 
-This source tree starts from a curated export with a fresh publication history.
-Private development history, datasets, credentials, runtime configuration and
-operating logs are excluded. Software licences and data rights remain separate.
+This tree extends the curated public source history. Private development history,
+project datasets, accounts, credentials, local configuration and operating logs
+remain excluded. The local 0.1.0 anchor has not been pushed or published as a
+release; earlier source-hosting permission does not authorize later transfers.
 
-Public source hosting is authorized. This is a development source publication,
-not a tagged software release or Zenodo deposit. Existing package versions are
-retained; release-version finalization, release tags and DOI registration are
-separate steps.
+Only Chris Reudenbach is credited as core software author. The separate regional
+application manages its own team and data permissions. Original software licences
+do not grant provider or project data rights. See [the anchor report](docs/anchor_0.1.0.md).
 
-See `PUBLICATION_STATUS.json` for source visibility and the remaining gates.
+An upload, push, release or manual Zenodo deposit requires explicit approval for
+its concrete content, destination and visibility. No DOI or automatic integration
+is claimed or authorized.
