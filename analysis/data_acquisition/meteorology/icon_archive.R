@@ -24,36 +24,6 @@ icon_archive_coverage <- function(target, start, end) {
   )
 }
 
-retrieve_icon_archive <- function(data_dir, start, end,
-                                  source = Sys.getenv("BURGWALDHYDRO_ICON_ARCHIVE")) {
-  if (!nzchar(source)) {
-    stop("Set BURGWALDHYDRO_ICON_ARCHIVE to the archive root (host:/path or a local path).")
-  }
-  if (!nzchar(Sys.which("rsync"))) stop("rsync is not installed")
-  target <- file.path(data_dir, "raw", "icon-d2-archive")
-  dir.create(file.path(target, "sync"), recursive = TRUE, showWarnings = FALSE)
-  started <- format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-  output <- suppressWarnings(system2(
-    "rsync",
-    shQuote(c("-a", "--itemize-changes", icon_archive_filters(start, end),
-              paste0(sub("/+$", "", source), "/"), paste0(target, "/"))),
-    stdout = TRUE, stderr = TRUE))
-  status <- attr(output, "status")
-  if (is.null(status)) status <- 0L
-  finished <- format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-  stamp <- gsub("[-:]", "", finished)
-  writeLines(output, file.path(target, "sync", sprintf("rsync_%s.log", stamp)))
-  record <- data.frame(source = source, window_start = format(start), window_end = format(end),
-                       started_utc = started, finished_utc = finished, rsync_status = status,
-                       files_changed = sum(startsWith(output, ">f")),
-                       rsync_version = sub("^rsync +version +([^ ]+).*", "\\1",
-                                           system2("rsync", "--version", stdout = TRUE)[1]))
-  log <- file.path(target, "sync", "sync_log.csv")
-  write.table(record, log, sep = ",", row.names = FALSE, append = file.exists(log),
-              col.names = !file.exists(log))
-  if (status != 0L) stop("rsync failed with status ", status, ", see ", log)
-  if (!file.exists(file.path(target, "grid.nc"))) stop("grid.nc missing in ", source)
-  write.csv(icon_archive_coverage(target, start, end),
-            file.path(target, "sync", sprintf("coverage_%s_%s.csv", start, end)), row.names = FALSE)
-  invisible(record)
+retrieve_icon_archive <- function(data_dir, start, end, source = NULL) {
+  stop("Weather acquisition moved to MeteoDock; HyMoSim does not download or mirror provider data.", call. = FALSE)
 }

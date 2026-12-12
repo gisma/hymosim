@@ -58,7 +58,7 @@ field validation is claimed. Existing roughness/texture/quality presets and lega
 storage names remain compatibility constraints. Output intervals, adaptive solver
 steps and access-session lifetime are separate concerns.
 
-## Review evidence
+## Operational anchor evidence
 
 | Check | Result and limits |
 |---|---|
@@ -75,7 +75,10 @@ steps and access-session lifetime are separate concerns.
 The closed-domain test intentionally has no outlet flow; it tests the known input
 and storage relation, not connectivity of a real catchment outlet. The real bundle
 probe uses already retained public weather data and does not start collection.
-The operational installation is authorized locally; its exact handover, runtime
+The table records the operational anchor before final release packaging. The
+release additionally declares/checks PyProj for ODIM radar projection and includes
+two regressions for missing projection/GDAL array runtimes. See [release notes](../RELEASE_NOTES.md)
+for the final package verification. The operational installation is authorized locally; its exact handover, runtime
 paths and HTTP checks are recorded in a protected deployment journal. Public
 source hosting and tagged publication are independent of this local handover.
 

@@ -1,12 +1,14 @@
 # HyMoSim framework software citation; see CREDITS.md.
 cff-version: 1.2.0
 message: >-
-  Citation for HyMoSim version 0.1.0.
-  This local release candidate has not been published as a tagged release or assigned a DOI.
+  If you use HyMoSim version 0.1.0, please cite this software.
+  No DOI has been assigned.
   Cite the BurgwaldHydro application separately when used; see CREDITS.md.
 type: software
 title: "HyMoSim: A modular framework for hydrological monitoring, data integration and simulation"
 version: 0.1.0
+repository-code: "https://github.com/gisma/hymosim"
+url: "https://github.com/gisma/hymosim"
 license: AGPL-3.0-or-later
 authors:
   - family-names: Reudenbach

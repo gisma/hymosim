@@ -52,6 +52,18 @@ class IconFieldsTest(unittest.TestCase):
             self.assertTrue(np.allclose(total, [3.0, 6.0]))
             self.assertEqual(prov["native_interval_min"], 60)
 
+    def test_openmeteo_negative_rain_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            write_openmeteo(data, 2)
+            path = data/"raw/open-meteo/icon_d2/2026-11.json.gz"
+            with gzip.open(path,"rt") as stream:body=json.load(stream)
+            body[0]["hourly"]["precipitation"][1] = -1
+            with gzip.open(path,"wt") as stream:json.dump(body,stream)
+            with self.assertRaises(ValueError):
+                icon_fields.openmeteo_series(data,np.array([8.82]),np.array([50.92]),
+                    datetime(2026,11,1,tzinfo=timezone.utc),datetime(2026,11,1,1,tzinfo=timezone.utc))
+
     def test_openmeteo_missing_hour(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)

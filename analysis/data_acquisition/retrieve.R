@@ -13,11 +13,16 @@ if (anyNA(c(start, end)) || start >= end || !identical(as.character(c(start, end
        call. = FALSE)
 }
 
+legacy_weather <- c("stations", "radar", "icon-archive", "open-meteo")
+if (args[1] %in% legacy_weather) {
+  stop("Weather acquisition belongs to MeteoDock; HyMoSim has no provider-download fallback.", call. = FALSE)
+}
+
 path <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
 directory <- dirname(normalizePath(path))
 repository <- dirname(dirname(directory))
-data_dir <- path.expand(Sys.getenv("BURGWALDHYDRO_DATA",
-                                   file.path(dirname(repository), "burgwaldhydro-data")))
+data_dir <- path.expand(Sys.getenv("HYMOSIM_DATA", Sys.getenv("BURGWALDHYDRO_DATA",
+                                   file.path(path.expand("~"), ".local", "share", "hymosim", "data"))))
 course_dir <- path.expand(Sys.getenv("BURGWALDHYDRO_COURSE",
                                      ""))
 network_dir <- path.expand(Sys.getenv("BURGWALDHYDRO_NETWORK", ""))
@@ -63,11 +68,8 @@ jobs <- list(static = function() seed_geodata(data_dir, course_dir, network_dir,
 optional <- c("elevation", "watercourses", "open-meteo",
               if (!nzchar(Sys.getenv("BURGWALDHYDRO_ICON_ARCHIVE"))) "icon-archive")
 selected <- if (args[1] == "all") setdiff(names(jobs), optional) else args[1]
-if (any(nzchar(Sys.getenv(c("METEODOCK_ARCHIVE", "BURGWALDHYDRO_METEO_ARCHIVE"))))) {
-  legacy_weather <- c("stations", "radar", "icon-archive", "open-meteo")
-  if (args[1] %in% legacy_weather) stop("Weather acquisition belongs to the configured shared archive.", call. = FALSE)
-  selected <- setdiff(selected, legacy_weather)
-}
+selected <- setdiff(selected, legacy_weather)
+
 failed <- vapply(selected, function(name) {
   tryCatch({
     jobs[[name]]()

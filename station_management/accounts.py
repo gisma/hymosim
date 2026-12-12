@@ -291,7 +291,6 @@ def provision(data, root):
 
 def main():
     import getpass
-    from .storage import native_root
     parser = argparse.ArgumentParser(description="Reset a local Burgwald account password through its OS owner.")
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("username")

@@ -7,9 +7,8 @@ Future authors should be credited according to their actual software contributio
 > Reudenbach, C. (2026). *HyMoSim: A modular framework for hydrological monitoring,
 > data integration and simulation* (Version 0.1.0) [Software].
 
-Use [CITATION.cff](CITATION.cff) for machine-readable citation. Version 0.1.0 is a
-local anchor candidate until a separately approved release is published. No DOI
-has been assigned. Existing model results retain the software version actually
+Use [CITATION.cff](CITATION.cff) for machine-readable citation of version 0.1.0.
+The repository is https://github.com/gisma/hymosim. No DOI has been assigned. Existing model results retain the software version actually
 executed; checking a new package does not change their provenance.
 
 BurgwaldHydro is a separately credited regional application. Regional project

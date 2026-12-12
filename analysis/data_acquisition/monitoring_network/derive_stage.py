@@ -28,14 +28,14 @@ import csv
 import json
 import math
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mikrotik import data_root  # noqa: E402
 
-from station_management.projections import ASSIGN_FIELDS, assignments, export, stage_inputs
+from station_management.projections import assignments, export, stage_inputs
 
 
 def init(root: Path) -> Path:

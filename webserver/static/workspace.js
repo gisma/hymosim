@@ -847,7 +847,7 @@ appI18n.ready.then(async function init() {
 
 });
 
-const TASK_LABELS = {catchment_batch: "Prepare or calculate selected catchments", operational_forecast: "Run the operational ICON-D2 forecast lane", mikrotik_ingest: "Fetch Mikrotik sensor data", derive_stage: "Derive water level per site", init_assignment: "Export assignments from station registry", build_event: "Fetch and prepare a rainfall event", prepare_catchment: "Prepare a catchment for model runs", sync_icon_archive: "Sync ICON-D2 archive (last days)"};
+const TASK_LABELS = {catchment_batch: "Prepare or calculate selected catchments", operational_forecast: "Run the operational ICON-D2 forecast lane", mikrotik_ingest: "Fetch Mikrotik sensor data", derive_stage: "Derive water level per site", init_assignment: "Export assignments from station registry", build_event: "Fetch and prepare a rainfall event", prepare_catchment: "Prepare a catchment for model runs", sync_icon_archive: "Check the shared weather archive"};
 function taskLabel(task) {
   const sharedArchiveCheck = task.task === "sync_icon_archive" && task.title === "Check the shared weather archive";
   const name = appI18n.known(sharedArchiveCheck ? task.title : TASK_LABELS[task.task] || task.title);

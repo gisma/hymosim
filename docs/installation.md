@@ -43,9 +43,14 @@ collection job. Use `hymosim web --help` and `hymosim worker --help` for actual
 component options. Root options such as `--application` precede the component.
 
 A **full scientific** installation additionally needs `--science` at bootstrap,
-R/GDAL dependencies and the separately pinned GRASS/Itzi runtime. The instance
+R/GDAL dependencies and the separately pinned GRASS/Itzi runtime. A system GIS
+installation can be exposed with bootstrap `--system-site-packages --science`;
+otherwise install matching GDAL bindings into the selected worker environment. The scientific
+Python extra includes NumPy, SciPy, NetCDF4 and PyProj; ODIM radar-grid projection
+requires PyProj in both worker and GIS Python. The instance
 installer's `plan`, `--system-packages`, `--prepare-itzi` and `check` expose those
-requirements. Full checks verify both the worker Python and GIS Python; a working
+requirements. Full checks verify an actual GDAL/NumPy raster write/read in both worker and GIS
+Python, so missing bindings or incompatible array binaries fail preflight; a working
 web workspace does not prove a numerical model environment is ready. Scientific
 input data and an appropriate prepared case remain necessary.
 
@@ -79,8 +84,8 @@ bash /path/to/regional-application/scripts/install.sh --venv /path/to/regional-e
 
 `--core-source` accepts an explicit source directory or wheel. Without it pip must
 resolve the declared dependency from an installed package, supplied wheelhouse or
-package index. The reviewed local anchor has not been published to an index; use
-an explicit reviewed local artifact now. `requirements-dev.txt` remains a
+package index. The project is not published to a Python package index; use an explicit
+reviewed release wheel or source artifact. `requirements-dev.txt` remains a
 convenience for the documented sibling development layout, not the deployment
 contract. Prepared EN/DE help/PDFs are package resources. Their authoring sources
 and HyMoSim's Pandoc/Node/Chrome renderer remain a source-development workflow.

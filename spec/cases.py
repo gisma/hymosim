@@ -23,7 +23,6 @@ date and the reason given.
 import argparse
 import csv
 from datetime import datetime, timezone
-import os
 from pathlib import Path
 import re
 import sqlite3

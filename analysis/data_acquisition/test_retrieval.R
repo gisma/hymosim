@@ -83,29 +83,15 @@ local({
   writeLines(jsonlite::toJSON(partial_point, auto_unbox = TRUE), connection)
   close(connection)
   partial_size <- file.info(partial_path)$size
-  retrieve <- retrieve_open_meteo
-  environment(retrieve) <- environment()
-  open_meteo_points <- function(...) points
-  payload <- partial_point
-  calls <- 0L
-  open_meteo_fetch <- function(...) {
-    calls <<- calls + 1L
-    list(status_code = 200L, content = charToRaw(jsonlite::toJSON(payload, auto_unbox = TRUE)))
+  # Historical cache validation remains local; acquisition entry points fail closed.
+  for (retrieve in list(retrieve_open_meteo, retrieve_icon_archive, retrieve_stations, retrieve_radar)) {
+    failed <- tryCatch({retrieve(); FALSE}, error = function(e) grepl("MeteoDock", conditionMessage(e)))
+    stopifnot(failed)
   }
-  suppressWarnings(retrieve(data_dir, NULL, from, end))
-  coverage <- file.path(target, "coverage", "2022-11.json")
-  stopifnot(calls == 1L, !file.exists(coverage), file.info(partial_path)$size == partial_size)
-  payload <- point
-  retrieve(data_dir, NULL, from, end)
-  record <- jsonlite::read_json(coverage)
-  stopifnot(calls == 2L, record$complete, record$hours == 168L, record$from == "2022-11-24")
-  unlink(coverage)
-  retrieve(data_dir, NULL, from, end)
-  stopifnot(calls == 2L, file.exists(coverage))  # valid legacy files are verified without a request
-  retrieve(data_dir, NULL, from, end)
-  stopifnot(calls == 2L)
-  log <- read.csv(file.path(target, "requests.csv"))
-  stopifnot(identical(log$hours_received, c(1L, 168L)), nzchar(log$detail[1]))
+  chunk <- open_meteo_months(from, end)
+  stopifnot(nzchar(open_meteo_validate(partial_point, points, chunk)$detail),
+            identical(open_meteo_validate(point, points, chunk)$detail, ""),
+            file.info(partial_path)$size == partial_size)
   duplicate <- point
   duplicate$hourly$time[2] <- times[1]
   wrong_units <- point

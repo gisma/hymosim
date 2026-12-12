@@ -66,50 +66,5 @@ merge_station_rows <- function(rows) {
 }
 
 retrieve_stations <- function(data_dir, bbox, start, end) {
-  base <- paste0(dwd_root, "/climate_environment/CDC/observations_germany/climate/5_minutes/precipitation/")
-  raw <- file.path(data_dir, "raw", "dwd", "stations_5min")
-  metadata_path <- file.path(raw, "5min_rr_Beschreibung_Stationen.txt")
-  download_files(paste0(base, "historical/", basename(metadata_path)), metadata_path, TRUE)
-  stations <- station_metadata(metadata_path, bbox, start, end)
-  ids <- unique(stations$station_id)
-  if (!length(ids)) stop("No stations in the acquisition area")
-  historical <- paste0(base, "historical/")
-  years <- paste0(seq(as.integer(format(start, "%Y")), as.integer(format(end - 1, "%Y"))), "/")
-  lists <- intersect(years, index_links(historical))
-  recent <- paste0(base, "recent/")
-  catalogs <- c(lapply(lists, function(year) {
-    url <- paste0(historical, year)
-    station_archives(url, index_links(url), ids, start, end, "historical")
-  }), list(station_archives(recent, index_links(recent), ids, start, end, "recent")))
-  if (end >= Sys.Date()) {
-    now <- paste0(base, "now/")
-    catalogs <- c(catalogs, list(station_archives(now, index_links(now), ids, start, end, "now")))
-  }
-  catalog <- do.call(rbind, catalogs)
-  catalog$path <- file.path(raw, catalog$type, catalog$file)
-  catalog$downloaded <- download_files(catalog$url, catalog$path, catalog$type != "historical")
-  ready <- which(catalog$downloaded)
-  if (!length(ready)) stop("No station archives available")
-  start_utc <- as.POSIXct(start, tz = "UTC")
-  end_utc <- as.POSIXct(end, tz = "UTC")
-  records <- data.table::rbindlist(lapply(ready, function(i) {
-    rows <- read_station_archive(catalog$path[i], start_utc, end_utc)
-    rows[, `:=`(type = catalog$type[i], source_file = catalog$file[i])]
-    rows
-  }))
-  unique_rows <- merge_station_rows(records)
-  if (!nrow(unique_rows)) stop("No observations in the requested period")
-  output <- file.path(data_dir, "observations", "dwd_stations_5min", sprintf("%s_%s", start, end))
-  dir.create(output, recursive = TRUE, showWarnings = FALSE)
-  data.table::fwrite(unique_rows, file.path(output, "precipitation.csv.gz"), compress = "gzip")
-  data.table::fwrite(stations, file.path(output, "stations.csv"))
-  data.table::fwrite(catalog, file.path(output, "sources.csv"))
-  expected <- as.integer(end - start) * 288L
-  coverage <- unique_rows[, .(records = .N, valid_values = sum(!is.na(precipitation_mm)),
-                              first_interval = min(interval_start), last_interval = max(interval_end)),
-                          by = station_id]
-  coverage[, expected_intervals := expected]
-  data.table::fwrite(coverage, file.path(output, "coverage.csv"))
-  message(nrow(unique_rows), " station observations from ", nrow(coverage), " stations; ",
-          nrow(records) - nrow(unique_rows), " overlapping records removed")
+  stop("Weather acquisition moved to MeteoDock; HyMoSim does not download or mirror provider data.", call. = FALSE)
 }

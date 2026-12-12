@@ -11,6 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import sleep
+from threading import Thread
 
 RAIN_UNITS = {"mm", "kg m**-2", "kg m-2"}
 
@@ -44,12 +45,19 @@ def _command(action, *args):
     if action == "ensure-observations":
         for attempt in range(25):
             with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
-                message = ""
-                for line in process.stderr:
-                    print(line.rstrip(), file=sys.stderr, flush=True)
-                    message = line.strip() or message
-                stdout = process.stdout.read()
-                result = subprocess.CompletedProcess(command, process.wait(), stdout, message)
+                last_message = [""]
+                def progress():
+                    for line in process.stderr:
+                        print(line.rstrip(), file=sys.stderr, flush=True)
+                        last_message[0] = line.strip() or last_message[0]
+                reader = Thread(target=progress)
+                reader.start()
+                try:
+                    stdout = process.stdout.read()
+                    code = process.wait()
+                finally:
+                    reader.join()
+                result = subprocess.CompletedProcess(command, code, stdout, last_message[0])
             if result.returncode != 75 or attempt == 24:
                 break
             sleep(5)

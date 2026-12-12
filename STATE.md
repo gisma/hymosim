@@ -1,14 +1,16 @@
 # HyMoSim status
 
-Reviewed 12 December 2026. **HyMoSim 0.1.0 is the local operational anchor**.
-The reference instance switched at 12:33 UTC after idle-worker, package, regression
-and browser checks. Both web and worker use the canonical application/core link;
-scientific data, private-state identity, existing jobs and configured operating
-policy were preserved. The public catchment overview and linked whole-run
-comparison are active. No GitHub push, tagged HyMoSim release or DOI was created.
-The public source repository is [github.com/gisma/hymosim](https://github.com/gisma/hymosim);
-its currently hosted source is older than this local anchor. Private development
-history remains separate from the curated publication candidate.
+Reviewed 12 December 2026. **HyMoSim software version: 0.1.0**. Its checked
+operational implementation is in use by the first regional reference application.
+The curated operational source was pushed publicly on 12 December. Private
+development history remains separate. Final release preparation adds the missing
+PyProj installation dependency/preflight and aligns package/citation documentation;
+no scientific method, live worker or existing result provenance is changed.
+
+Source: [github.com/gisma/hymosim](https://github.com/gisma/hymosim).
+Consult its release record for tag/asset publication. Local preparation is not a
+published release, and no DOI or Zenodo deposit exists. See
+[release notes](RELEASE_NOTES.md) and [operational evidence](docs/anchor_0.1.0.md).
 
 | Area | Implemented | Remaining limits |
 |---|---|---|

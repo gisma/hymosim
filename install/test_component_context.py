@@ -52,3 +52,22 @@ class ComponentContextTests(unittest.TestCase):
             source.chmod(0o600)
             with patch.dict("os.environ",{"XDG_STATE_HOME":str(root/"unrelated-state")},clear=True):
                 self.assertEqual(manage.runtime_environment(config)["METEODOCK_ARCHIVE"],"/synthetic/weather-archive")
+
+    def test_scientific_preflight_detects_missing_radar_projection_runtime(self):
+        def available(command, **kwargs):
+            return not any("pyproj" in str(argument) for argument in command)
+        config = {"python": "/synthetic/worker-python", "profile": "full", "itzi_env": "/synthetic/solver"}
+        with patch.object(manage, "probe", side_effect=available), patch.object(manage, "grass_version", return_value=True):
+            checks = manage.dependencies(config)
+        self.assertFalse(checks["Worker Python: GDAL/NumPy raster I/O, SciPy, NetCDF4, PyProj"])
+        self.assertFalse(checks["GIS Python: GDAL/NumPy raster I/O, SciPy, NetCDF4, PyProj"])
+        self.assertTrue(all(value for name, value in checks.items() if not name.startswith(("Worker Python:", "GIS Python:"))))
+
+    def test_scientific_preflight_requires_worker_gdal_array_support(self):
+        config = {"python": "/synthetic/worker-python", "profile": "full", "itzi_env": "/synthetic/solver"}
+        def available(command, **kwargs):
+            return not (command[0] == config["python"] and "ReadAsArray" in command[-1])
+        with patch.object(manage, "probe", side_effect=available), patch.object(manage, "grass_version", return_value=True):
+            checks = manage.dependencies(config)
+        self.assertFalse(checks["Worker Python: GDAL/NumPy raster I/O, SciPy, NetCDF4, PyProj"])
+        self.assertTrue(checks["GIS Python: GDAL/NumPy raster I/O, SciPy, NetCDF4, PyProj"])

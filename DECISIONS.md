@@ -19,7 +19,7 @@ their documented provisional/implemented status.
 | Separate scientific, display and access decisions | Output intervals do not define solver steps or session expiry; public metadata is not measurement validation |
 | Separate licences/credits | Own code AGPL-3.0-or-later; own standalone documentation CC-BY-SA-4.0; citation metadata CC0-1.0; provider/project data retain their rights |
 | Separate citation scopes | Current core software author is Chris Reudenbach; the regional application retains its proposed joint team citation |
-| Local development before publication | Local anchor candidate 0.1.0; each upload/push/release/deposit needs explicit operator approval |
+| Local development before publication | Software version 0.1.0; source hosting, operational deployment and tagged releases remain distinct; each transfer needs explicit operator approval |
 
 Regional scheduling thresholds, retention choices, measurement-site scope and team
 contributions are maintained by BurgwaldHydro (private regional application).
@@ -42,3 +42,11 @@ state from a dated review.
   Record exact source/artifact identities before proposing any deployment.
 - Do not use GitHub-Zenodo integration. A later manual deposit requires its own
   approval and must not invent a DOI in advance.
+
+## Final 0.1.0 packaging
+
+PyProj is a scientific dependency because the existing ODIM radar path transforms
+coordinates with it. Full preflight checks both scientific Python environments.
+Release preparation remains isolated from the operational source checkout. Source,
+wheel and sdist must derive from the same curated commit; tagged publication and
+asset upload require explicit approval of that exact package and destination.

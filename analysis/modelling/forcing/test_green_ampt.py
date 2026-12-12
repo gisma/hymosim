@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from analysis.modelling.forcing.green_ampt import step
+from analysis.modelling.forcing.green_ampt import step, effective_rain
 
 
 class GreenAmptTests(unittest.TestCase):
@@ -27,3 +27,11 @@ class GreenAmptTests(unittest.TestCase):
     def test_invalid_inputs_are_rejected(self):
         for value in ([-1], [float("nan")]):
             with self.assertRaises(ValueError): step(value,[0],[1],[2])
+
+    def test_invalid_duration_and_impervious_fraction_cannot_create_water(self):
+        for hours in (float("nan"),float("inf"),0,-1,[1,2]):
+            with self.subTest(hours=hours), self.assertRaises(ValueError):
+                step([1],[0],[1],[2],hours=hours)
+        for fraction in (float("nan"),float("inf"),-.1,1.1):
+            with self.subTest(fraction=fraction), self.assertRaises(ValueError):
+                effective_rain(np.array([1.]),np.array([0.]),np.array([1.]),np.array([2.]),fraction)

@@ -29,6 +29,9 @@ or historical third-party report is relicensed by the project grant.
 - Third-party proposals, attachments, historical session records and ambiguous
   mixed material are excluded from the new open grant and from public packaging.
 
-Standard texts in LICENSES are included for reference and do not assert that every
-listed component is bundled. `LICENSES/manifest.json` identifies the downloaded
-SPDX texts. Dataset terms and attribution are in DATA_LICENSES.md and its register.
+The LICENSES directory contains the three licence texts applying to shipped
+original works. `licensing/spdx-license-texts.json` records their provenance and
+external reference licences without bundling unneeded texts. Separately installed
+dependencies retain their complete upstream notices. No provider datasets or
+third-party runtimes are bundled; their rights remain in DATA_LICENSES.md and its
+register. Removing unused reference texts does not change any licence grant.

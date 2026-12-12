@@ -49,10 +49,12 @@ See [DATA_LICENSES.md](DATA_LICENSES.md) and [THIRD_PARTY_NOTICES.md](THIRD_PART
 
 ## Version, citation and publication
 
-This repository's current version is **0.1.0.dev0**, an unpublished development
-snapshot. The intended first public version is 0.1.0. No DOI, public repository URL
-or release date is assigned here. Cite the work actually used: framework software,
-regional application, adapter, solver and released data products as appropriate.
+This software version is **0.1.0**. Its curated source repository is
+https://github.com/gisma/hymosim. No DOI has been assigned. Source hosting,
+operational deployment and a tagged software release are separate events; use
+the GitHub release record for publication status. Cite the work actually used:
+framework software, regional application, adapter, solver and released data
+products as appropriate.
 Citing a work is requested scholarly practice, not an added licence restriction.
 A public source release requires a reviewed export without private records,
 credentials or copied private histories. The draft Zenodo file is deliberately

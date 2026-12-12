@@ -32,6 +32,6 @@ are not release permissions. Application overrides must not create collectors,
 provider profiles, grid-repair code or archive-internal acquisition fallbacks.
 Scientific extensions remain in analysis, not web handlers.
 
-The core anchor candidate is 0.1.0; the regional application retains its own
+The core software version is 0.1.0; the regional application retains its own
 version. An independent second real-catchment test remains open. Local migration details are maintained
 separately in development_migration.md (private operational guide).

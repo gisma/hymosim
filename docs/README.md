@@ -2,6 +2,8 @@
 
 | Need | Maintained source |
 |---|---|
+| Inspect the file/source release review | [Review findings and scope](release_review_0.1.0.md) |
+| Read the 0.1.0 release scope | [Release notes](../RELEASE_NOTES.md) |
 | Distinguish adapter, core and application | [Three-component responsibility map](component_boundaries.md) |
 | Install components independently or together | [Installation contract](installation.md) |
 | Understand core responsibilities | [Architecture](../ARCHITECTURE.md) |

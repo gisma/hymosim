@@ -36,6 +36,8 @@ def _utc(text):
 def _build_event(params, data):
     if set(params) - {"start", "end", "source", "method", "parameters", "fetch", "case"}:
         raise ValueError("Unknown event parameters")
+    if not {"start", "end", "source", "method"} <= set(params):
+        raise ValueError("Event start, end, source and method are required")
     start, end = _utc(params["start"]), _utc(params["end"])
     if not start < end <= start + timedelta(days=3):
         raise ValueError("The event must be longer than 0 and at most three days")
@@ -51,21 +53,15 @@ def _build_event(params, data):
         raise ValueError("Unknown method parameters")
     case = cases.check_case(params.get("case", cases.DEFAULT_CASE))
     cases.runnable(data, case)
-    fetch = bool(params.get("fetch", True)) and not shared_weather.configured()
+    fetch = params.get("fetch", True)
+    if type(fetch) is not bool:
+        raise ValueError("fetch must be a boolean")
+    if not shared_weather.configured() and (fetch or source == "icon_archive"):
+        raise ValueError("Configure MeteoDock for weather acquisition; HyMoSim does not download provider data")
     clean = {"start": start.strftime("%Y-%m-%dT%H:%M"), "end": end.strftime("%Y-%m-%dT%H:%M"),
-             "source": source, "method": method, "parameters": extra, "fetch": fetch,
+             "source": source, "method": method, "parameters": extra, "fetch": False,
              "case": case}
     commands = []
-    if fetch:
-        first_day = start.date()
-        last_day = (end - timedelta(minutes=5)).date() + timedelta(days=1)
-        if source == "icon_openmeteo":
-            # An hour ending at midnight is stored under the following UTC date.
-            first_day = (start.replace(minute=0) + timedelta(hours=1)).date()
-            last_hour = end.replace(minute=0) + timedelta(hours=bool(end.minute))
-            last_day = last_hour.date() + timedelta(days=1)
-        commands.append(["Rscript", "analysis/data_acquisition/retrieve.R", RETRIEVE_JOB[source],
-                         first_day.isoformat(), last_day.isoformat()])
     commands.append(["{python}", "-B", "-m", "analysis.data_acquisition.precipitation.event_fields", "build",
                      "--data", "{data}", "--start", clean["start"], "--end", clean["end"], "--source", source,
                      "--method", method, "--params", json.dumps(extra), "--case", case])
@@ -94,17 +90,13 @@ def _catchment_batch(params, data):
 
 
 def _sync_icon_archive(params, data):
-    """Check the shared archive or refresh the legacy ICON-D2 mirror."""
+    """Check the adapter catalogue; never refresh a provider mirror in the core."""
     if params:
         raise ValueError("This task takes no parameters")
     if shared_weather.configured():
         return ({}, "Check the shared weather archive",
                 [["{python}", "-B", "-m", "analysis.data_acquisition.precipitation.shared_weather"]])
-    from datetime import date, timedelta
-    end = date.today() + timedelta(days=1)
-    start = end - timedelta(days=4)
-    return ({"start": str(start), "end": str(end)}, f"Sync ICON-D2 archive {start} to {end}",
-            [["Rscript", "analysis/data_acquisition/retrieve.R", "icon-archive", str(start), str(end)]])
+    raise ValueError("Configure MeteoDock before checking its weather catalogue")
 
 
 TASKS = {
@@ -127,13 +119,15 @@ TASKS = {
     },
     "build_event": {"title": "Fetch and prepare a rainfall event", "builder": _build_event},
     "prepare_catchment": {"title": "Prepare a catchment for model runs", "builder": _prepare_catchment},
-    "sync_icon_archive": {"title": "Sync ICON-D2 archive (last days)", "builder": _sync_icon_archive},
+    "sync_icon_archive": {"title": "Check the shared weather archive", "builder": _sync_icon_archive},
 }
 
 
 def submit_task(queue, request):
     if not isinstance(request, dict) or set(request) - {"task", "params"} or request.get("task") not in TASKS:
         raise ValueError("Unknown task")
+    if request.get("params") is not None and not isinstance(request["params"], dict):
+        raise ValueError("Task params must be an object")
     spec = TASKS[request["task"]]
     if "builder" in spec:
         params, title, commands = spec["builder"](request.get("params") or {}, queue.parent)

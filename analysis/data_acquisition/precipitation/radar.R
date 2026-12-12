@@ -26,28 +26,5 @@ live_radar_catalog <- function(base, links, product, days) {
 }
 
 retrieve_radar <- function(data_dir, start, end) {
-  sources <- c(RW = "/climate_environment/CDC/grids_germany/hourly/radolan/recent/asc/",
-               YW = "/climate_environment/CDC/grids_germany/5_minutes/radolan/recent/")
-  for (product in names(sources)) {
-    base <- paste0(dwd_root, sources[[product]])
-    catalog <- radar_archive(base, index_links(base), product, start, end)
-    directory <- file.path(data_dir, "raw", "dwd", "radolan", tolower(product))
-    dir.create(directory, recursive = TRUE, showWarnings = FALSE)
-    catalog$downloaded <- download_files(catalog$url, file.path(directory, catalog$file))
-    days <- data.frame(date = seq(start, end - 1, by = "day"))
-    coverage <- merge(days, catalog, by = "date", all.x = TRUE)
-    coverage$downloaded[is.na(coverage$downloaded)] <- FALSE
-    outfile <- sprintf("coverage_%s_%s.csv", start, end)
-    write.csv(coverage, file.path(directory, outfile), row.names = FALSE, na = "")
-    message(product, ": ", sum(coverage$downloaded), "/", nrow(coverage), " daily archives")
-
-    recent_gap <- coverage$date[!coverage$downloaded & coverage$date >= Sys.Date() - 2]
-    if (length(recent_gap)) {
-      live_base <- paste0(dwd_root, "/weather/radar/radolan/", tolower(product), "/")
-      live <- live_radar_catalog(live_base, index_links(live_base), product, recent_gap)
-      live$downloaded <- download_files(live$url, file.path(directory, "live", live$file))
-      write.csv(live, file.path(directory, paste0("live_", outfile)), row.names = FALSE, na = "")
-      message(product, ": ", sum(live$downloaded), " live files for recent archive gaps")
-    }
-  }
+  stop("Weather acquisition moved to MeteoDock; HyMoSim does not download or mirror provider data.", call. = FALSE)
 }

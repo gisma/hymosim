@@ -3,13 +3,12 @@
 import csv
 import json
 import sqlite3
-from pathlib import Path
 import unittest
 
 from station_management import test_import_existing as fixtures
 from station_management.import_existing import import_inventory
 from station_management.migration import migrate
-from station_management.projections import assignments, model_sites
+from station_management.projections import model_sites
 from station_management.registry import Registry
 from analysis.data_acquisition.monitoring_network import derive_stage
 from webserver import monitoring

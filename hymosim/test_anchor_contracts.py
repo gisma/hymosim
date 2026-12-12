@@ -188,3 +188,43 @@ class BundleContractTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReleaseWeatherBoundaryTests(unittest.TestCase):
+    def test_unconfigured_acquisition_and_malformed_requests_do_not_queue(self):
+        from spec.task_protocol import submit_task
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'METEODOCK_ARCHIVE':'', 'BURGWALDHYDRO_METEO_ARCHIVE':''}), patch('spec.task_protocol.cases.runnable'):
+            queue = Path(folder)/'tasks'
+            base = {'case':'station_other','start':'2020-01-01T00:00Z','end':'2020-01-01T00:05Z'}
+            for source, method in (('stations','nearest'),('radar','nearest'),('icon_archive','triangle'),('icon_openmeteo','triangle')):
+                with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'MeteoDock'):
+                    submit_task(queue, {'task':'build_event','params':base|{'source':source,'method':method}})
+            with self.assertRaisesRegex(ValueError, 'MeteoDock'):
+                submit_task(queue, {'task':'build_event','params':base|{'source':'icon_archive','method':'triangle','fetch':False}})
+            for params in ([], {'source':'radar'}, {'source':'radar','method':'nearest'}):
+                with self.subTest(params=params), self.assertRaises(ValueError):
+                    submit_task(queue, {'task':'build_event','params':params})
+            with self.assertRaisesRegex(ValueError, 'MeteoDock'):
+                submit_task(queue, {'task':'sync_icon_archive'})
+            self.assertFalse(queue.exists())
+            item = submit_task(queue, {'task':'build_event','params':base|{'source':'icon_openmeteo','method':'triangle','fetch':False}})
+            self.assertEqual(len(item['commands']), 1)
+            self.assertNotIn('Rscript', item['commands'][0])
+
+    def test_icon_reader_rejects_direct_archive_access(self):
+        from analysis.data_acquisition.precipitation.icon_fields import archive_series
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, 'MeteoDock bundles'):
+                archive_series(Path(folder), np.array([9.]), np.array([51.]), None, None)
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
+    def test_adapter_large_json_output_does_not_deadlock_progress_pipe(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cli = Path(folder)/'adapter'
+            cli.write_text('#!'+sys.executable+'\nimport sys,json\nsys.stderr.write("progress\\n");sys.stderr.flush()\nprint(json.dumps({"payload":"x"*200000}))\n')
+            cli.chmod(0o700)
+            env = dict(os.environ, METEODOCK_ARCHIVE=folder, METEODOCK_CLI=str(cli))
+            code = 'from analysis.data_acquisition.precipitation.shared_weather import _command; print(len(_command("ensure-observations")["payload"]))'
+            result = subprocess.run([sys.executable,'-B','-c',code],env=env,capture_output=True,text=True,timeout=10,check=True)
+            self.assertEqual(result.stdout.strip(),'200000')
+            self.assertIn('progress',result.stderr)

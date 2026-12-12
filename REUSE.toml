@@ -27,7 +27,7 @@ SPDX-FileCopyrightText = "2026 Chris Reudenbach"
 SPDX-License-Identifier = "AGPL-3.0-or-later OR CC-BY-SA-4.0"
 
 [[annotations]]
-path = ["CITATION.cff", ".zenodo.draft.json", "REUSE.toml", "LICENSES/manifest.json"]
+path = ["CITATION.cff", ".zenodo.draft.json", "REUSE.toml", "licensing/spdx-license-texts.json"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Chris Reudenbach"
 SPDX-License-Identifier = "CC0-1.0"

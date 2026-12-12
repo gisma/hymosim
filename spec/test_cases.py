@@ -98,7 +98,7 @@ class CasesTest(unittest.TestCase):
         submit(self.data / "jobs", request)
         submit_task(self.data / "tasks", {"task": "build_event", "params": {
             "start": "2022-11-30T23:55", "end": "2022-12-01T00:00",
-            "source": "icon_openmeteo", "method": "triangle", "case": case,
+            "source": "icon_openmeteo", "method": "triangle", "case": case, "fetch": False,
         }})
         cases.hold(self.data, "122 neu", "Eder tributaries are set aside by project decision")
         self.assertEqual(self.status()["122 neu"], "on_hold")
@@ -121,13 +121,14 @@ class CasesTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 cases.runnable(self.data, case)
 
-    def test_open_meteo_retrieval_fetches_month_of_midnight_label(self):
+    def test_cached_open_meteo_event_does_not_queue_acquisition(self):
         case = self.prepare_fixture("101")
         item = submit_task(self.data / "tasks", {"task": "build_event", "params": {
             "start": "2022-11-30T23:55", "end": "2022-12-01T00:00",
-            "source": "icon_openmeteo", "method": "triangle", "case": case,
+            "source": "icon_openmeteo", "method": "triangle", "case": case, "fetch": False,
         }})
-        self.assertEqual(item["commands"][0][-2:], ["2022-12-01", "2022-12-02"])
+        self.assertEqual(len(item["commands"]), 1)
+        self.assertIn("analysis.data_acquisition.precipitation.event_fields", item["commands"][0])
 
 
 if __name__ == "__main__":

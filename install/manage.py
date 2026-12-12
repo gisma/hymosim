@@ -22,7 +22,7 @@ DEFAULT_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")
 BASE_PACKAGES = ["python3", "gnupg"]
 R_PACKAGES = ["sf", "terra", "readxl", "jsonlite", "curl", "ncdf4", "data.table", "filelock", "openssl", "xml2"]
 FULL_PACKAGES = ["r-base", "gdal-bin", "python3-gdal", "python3-numpy", "python3-scipy",
-                 "python3-netcdf4", "unzip", "curl", "ca-certificates"] + ["r-cran-" + v.lower() for v in R_PACKAGES]
+                 "python3-netcdf4", "python3-pyproj", "unzip", "curl", "ca-certificates"] + ["r-cran-" + v.lower() for v in R_PACKAGES]
 ENVIRONMENT_KEYS = {
     "TTN_APP_ID", "TTN_REGION", "TTN_API_KEY",
     "METEODOCK_ARCHIVE", "METEODOCK_CLI",
@@ -98,10 +98,15 @@ def dependencies(config):
         [config["python"], "-c", "import sqlite3, ssl, fcntl"]),
         "GnuPG with loopback passphrase input": probe(["gpg", "--dump-options"])}
     if config["profile"] == "full":
-        checks["Worker Python: NumPy, SciPy, NetCDF4"] = probe(
-            [config["python"], "-c", "import numpy, scipy, netCDF4"])
-        checks["GIS Python: GDAL, NumPy, SciPy, NetCDF4"] = probe(
-            ["/usr/bin/python3", "-c", "from osgeo import gdal, ogr, osr; import numpy, scipy, netCDF4"])
+        scientific_probe = (
+            "from osgeo import gdal, ogr, osr; import numpy, scipy, netCDF4, pyproj; "
+            "raster=gdal.GetDriverByName('MEM').Create('',1,1,1,gdal.GDT_Float32); "
+            "raster.GetRasterBand(1).WriteArray(numpy.ones((1,1),dtype=numpy.float32)); "
+            "assert raster.ReadAsArray()[0,0] == 1")
+        checks["Worker Python: GDAL/NumPy raster I/O, SciPy, NetCDF4, PyProj"] = probe(
+            [config["python"], "-c", scientific_probe])
+        checks["GIS Python: GDAL/NumPy raster I/O, SciPy, NetCDF4, PyProj"] = probe(
+            ["/usr/bin/python3", "-c", scientific_probe])
         checks["GDAL command-line tools"] = probe(["gdalinfo", "--version"])
         expression = "quit(status=if(all(vapply(c(" + ",".join(json.dumps(v) for v in R_PACKAGES) + "),requireNamespace,logical(1),quietly=TRUE))) 0 else 1)"
         checks["R spatial and acquisition packages"] = probe(["Rscript", "--vanilla", "-e", expression])

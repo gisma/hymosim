@@ -75,8 +75,11 @@ class MonitoringTest(unittest.TestCase):
         self.assertIn("partial: 2026-11 through 2026-11-02", detail)
         self.assertIn("1 unverified month files", detail)
         self.assertIn("HTTP 200", detail)
-        item = submit_task(self.data / "tasks", {"task": "sync_icon_archive"})
-        self.assertEqual(item["commands"][0][:3], ["Rscript", "analysis/data_acquisition/retrieve.R", "icon-archive"])
+        with self.assertRaisesRegex(ValueError, "MeteoDock"):
+            submit_task(self.data / "tasks", {"task": "sync_icon_archive"})
+        with patch("spec.task_protocol.shared_weather.configured", return_value=True):
+            item = submit_task(self.data / "tasks", {"task": "sync_icon_archive"})
+        self.assertEqual(item["commands"][0][3], "analysis.data_acquisition.precipitation.shared_weather")
 
     def test_task_roundtrip(self):
         item = submit_task(self.data / "tasks", {"task": "init_assignment"})

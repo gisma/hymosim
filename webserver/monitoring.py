@@ -6,7 +6,6 @@ Standard library only. GeoPackage geometries are decoded from their WKB payload
 
 import csv
 import json
-import os
 import sqlite3
 import struct
 from datetime import datetime, timezone

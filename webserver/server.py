@@ -24,8 +24,7 @@ from spec.task_protocol import TASKS, submit_task, tasks
 from webserver import access, monitoring, stations, public_models, public_weather
 from station_management.accounts import AccessError
 from station_management import publication
-from webserver.layers import (INFILTRATION, catalog, infiltration_frame, infiltration_layers, infiltration_preview, job_case,
-                              layer_root, model_result, read_json, read_point, run_case)
+from webserver.layers import (INFILTRATION, catalog, infiltration_frame, infiltration_layers, infiltration_preview, layer_root, model_result, read_json, read_point, run_case)
 
 ROOT = Path(__file__).resolve().parent
 from hymosim.application import data_root, reference_day, manual_directory, manual_pdf

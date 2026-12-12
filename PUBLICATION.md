@@ -1,14 +1,15 @@
-# Source repository and anchor status
+# Curated software source
 
-This tree extends the curated public source history. Private development history,
-project datasets, accounts, credentials, local configuration and operating logs
-remain excluded. The local 0.1.0 anchor has not been pushed or published as a
-release; earlier source-hosting permission does not authorize later transfers.
+This tree contains the reusable HyMoSim 0.1.0 source and its public source history.
+Private development history, datasets, measurements, accounts, credentials,
+local operating configuration and pending regional team metadata are excluded.
+Source distribution, wheel and source ZIP derive from one reviewed commit.
 
-Only Chris Reudenbach is credited as core software author. The separate regional
-application manages its own team and data permissions. Original software licences
-do not grant provider or project data rights. See [the anchor report](docs/anchor_0.1.0.md).
+Source hosting, local operation and a tagged software release are separate events.
+Use the GitHub release record for tag/asset publication, not this source file as a
+claim that an upload has already occurred. No DOI or Zenodo deposit exists.
+See [release notes](RELEASE_NOTES.md) and [citation](CITATION.cff).
 
-An upload, push, release or manual Zenodo deposit requires explicit approval for
-its concrete content, destination and visibility. No DOI or automatic integration
-is claimed or authorized.
+Each push, upload, release or deposit requires the operator's explicit approval
+of concrete content, destination and visibility. Do not connect GitHub to Zenodo
+or send email/contributor messages automatically.

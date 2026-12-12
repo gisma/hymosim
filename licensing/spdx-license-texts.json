@@ -16,41 +16,50 @@
       "id": "CC0-1.0",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/CC0-1.0.json",
       "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
-    },
+    }
+  ],
+  "external_license_references": [
     {
       "id": "MIT",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/MIT.json",
-      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
+      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+      "bundled": false
     },
     {
       "id": "BSD-3-Clause",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/BSD-3-Clause.json",
-      "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+      "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+      "bundled": false
     },
     {
       "id": "Apache-2.0",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/Apache-2.0.json",
-      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bundled": false
     },
     {
       "id": "GPL-2.0-or-later",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/GPL-2.0-or-later.json",
-      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+      "bundled": false
     },
     {
       "id": "GPL-3.0-or-later",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/GPL-3.0-or-later.json",
-      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "bundled": false
     },
     {
       "id": "MPL-2.0",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/MPL-2.0.json",
-      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "bundled": false
     },
     {
       "id": "ODbL-1.0",
       "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/details/ODbL-1.0.json",
-      "sha256": "77d2692c3d64efdd4db18dce2407699baf62930e2b50d6e5ed90b48acf16b7c1"
+      "sha256": "77d2692c3d64efdd4db18dce2407699baf62930e2b50d6e5ed90b48acf16b7c1",
+      "bundled": false
     }
   ]
 }

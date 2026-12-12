@@ -109,7 +109,7 @@ def read_rw(archives, day):
 def test_a(yw, rw):
     res = {}
     for hyp, offsets in (("end", range(-55, 1, 5)), ("start", range(-60, -4, 5))):
-        diffs, obs, est = [], [], []
+        obs, est = [], []
         for t, r in rw.items():
             stamps = [t + timedelta(minutes=o) for o in offsets]
             if not all(s in yw for s in stamps):

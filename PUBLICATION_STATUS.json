@@ -1,12 +1,13 @@
 {
   "software": "HyMoSim",
   "version": "0.1.0",
-  "state": "local anchor candidate; not pushed",
-  "source_repository": "https://github.com/gisma/hymosim",
-  "source_history": "curated public history; private development history excluded",
-  "author": "Chris Reudenbach",
+  "source_kind": "curated software source",
+  "repository": "https://github.com/gisma/hymosim",
+  "release_tag": "v0.1.0",
+  "private_development_history_included": false,
+  "datasets_included": false,
+  "software_author": "Chris Reudenbach",
   "doi": null,
-  "tagged_release_published": false,
-  "publication_authorized_for_this_candidate": false,
+  "publication_status_source": "GitHub release record; local preparation does not publish artifacts",
   "github_zenodo_integration_authorized": false
 }

@@ -72,5 +72,6 @@ The canonical source implementation/roadmap is owned by the adapter:
 [source roadmap](https://github.com/gisma/meteodock/blob/main/SOURCE_ROADMAP.md).
 This prevents a regional source wishlist becoming an accidental claim of core
 or adapter implementation. MeteoDock v0.1.0 is independently released. Core source
-hosting exists; the local HyMoSim 0.1.0 anchor is not yet a pushed/tagged release.
+hosting includes the operational HyMoSim 0.1.0 anchor. Release artifacts and the
+version tag are prepared separately; consult the GitHub release record for publication.
 A later manual Zenodo deposit needs separate approval; integration is not authorized.

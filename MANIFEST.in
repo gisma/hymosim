@@ -1,4 +1,4 @@
-include README.md ARCHITECTURE.md SCIENCE.md STATE.md DECISIONS.md
+include README.md ARCHITECTURE.md SCIENCE.md STATE.md DECISIONS.md RELEASE_NOTES.md
 include REUSE.toml CITATION.cff LICENSING.md DATA_LICENSES.md THIRD_PARTY_NOTICES.md
 recursive-include scripts *.py *.sh *.R
 recursive-include docs *.md *.py *.css *.mjs *.svg *.json

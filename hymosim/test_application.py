@@ -6,7 +6,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 from hymosim.application import load
 
 ROOT = Path(__file__).resolve().parents[1]

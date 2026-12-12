@@ -7,6 +7,9 @@ LAYER_UNITS = {"saturated_conductivity": "mm/h", "suction_deficit": "mm",
 
 
 def effective_rain(rain, cumulative, conductivity, drive, impervious):
+    impervious = np.asarray(impervious, float)
+    if not np.isfinite(impervious).all() or ((impervious < 0) | (impervious > 1)).any():
+        raise ValueError("Impervious fraction must be finite and within [0,1].")
     remaining, cumulative = step(rain, cumulative, conductivity, drive)
     return impervious * rain + (1 - impervious) * remaining, cumulative
 
@@ -35,6 +38,10 @@ TEXTURES = {"sand": (117.8, 35.1, .437), "loamy_sand": (29.9, 56.45, .437),
 
 def step(rain_mm, cumulative_mm, conductivity_mm_h, suction_deficit_mm, hours=1/12):
     """Exact constant-rain ponding time, followed by bounded implicit integration."""
+    duration = np.asarray(hours, float)
+    if duration.ndim != 0 or not np.isfinite(duration) or duration <= 0:
+        raise ValueError("Green-Ampt duration must be a finite positive scalar.")
+    hours = float(duration)
     rain, initial, conductivity, drive = np.broadcast_arrays(
         np.asarray(rain_mm, float), np.asarray(cumulative_mm, float),
         np.asarray(conductivity_mm_h, float), np.asarray(suction_deficit_mm, float))

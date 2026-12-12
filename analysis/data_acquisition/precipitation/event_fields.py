@@ -164,8 +164,7 @@ def station_window(data, start, end):
         if lo <= start and end <= hi:
             return folder
     raise FileNotFoundError(f"No DWD station retrieval covers {start:%Y-%m-%d %H:%M} to {end:%Y-%m-%d %H:%M} UTC; "
-                            f"run: Rscript analysis/data_acquisition/retrieve.R stations {start:%Y-%m-%d} "
-                            f"{(end + timedelta(days=1)):%Y-%m-%d}")
+                            "supply an existing observation window or configure MeteoDock")
 
 
 MIN_QUALITY = 2
@@ -422,8 +421,7 @@ def radar_fields(data, grid, start, end, method):
         archive = next((p for p in candidates if p.is_file()), None)
         if archive is None:
             raise FileNotFoundError(f"No YW daily archive for {day:%Y-%m-%d}; "
-                                    f"run: Rscript analysis/data_acquisition/retrieve.R radar {day:%Y-%m-%d} "
-                                    f"{(day + timedelta(days=1)):%Y-%m-%d}")
+                                    "supply the retained radar input or configure MeteoDock")
         with tarfile.open(archive, "r|gz") as tar:
             for member in tar:
                 match = MEMBER.fullmatch(Path(member.name).name)
@@ -455,7 +453,7 @@ def write_asc_gz(path, grid, values):
 
 def product_id(source, method, params):
     text = json.dumps(params, sort_keys=True)
-    return f"{source}-{method}" + (f"-{hashlib.sha1(text.encode()).hexdigest()[:6]}" if params else "")
+    return f"{source}-{method}" + (f"-{hashlib.sha1(text.encode(), usedforsecurity=False).hexdigest()[:6]}" if params else "")
 
 
 def event_id(start, end):
@@ -493,6 +491,8 @@ def build(data, start, end, source, method, params=None, case=DEFAULT_CASE, outp
         raise ValueError("Events are limited to three days")
     from analysis.data_acquisition.precipitation import shared_weather
 
+    if source == "icon_archive" and not shared_weather.configured():
+        raise ValueError("Configure MeteoDock for ICON-D2 inputs; direct archive reads are disabled")
     if shared_weather.configured() and source in shared_weather.PRODUCTS:
         start, end = start.astimezone(timezone.utc), end.astimezone(timezone.utc)
         station_checks = {"min_stations": MIN_EVENT_STATIONS, "min_quality": MIN_QUALITY} if source == "stations" else {}
