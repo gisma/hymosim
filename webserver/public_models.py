@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 import re
+import sqlite3
+import struct
 
 from spec import cases
 from spec.pilot_recipe import PRODUCT
@@ -169,7 +171,36 @@ def listing(data):
             "operational": operation}
 
 
-def detail(data, identifier):
+def catchment_geometry(data, case):
+    """Project only a public result's prepared catchment, never station attributes."""
+    path = cases.paths(data, case).domain / "domain.gpkg"
+    if not path.resolve().is_relative_to(Path(data).resolve()):
+        raise ValueError("Catchment is outside the workspace.")
+    if not path.is_file():
+        return None
+    try:
+        with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
+            if db.execute("SELECT srs_id FROM gpkg_geometry_columns WHERE table_name='catchment' AND column_name='geom'").fetchone() != (25832,):
+                return None
+            rows = db.execute("SELECT geom FROM catchment WHERE length(geom)<=16000000 LIMIT 2").fetchall()
+        if len(rows) != 1:
+            return None
+        geometry = monitoring.gpkg_geometry(rows[0][0])
+        if not geometry or geometry.get("type") not in ("Polygon", "MultiPolygon"):
+            return None
+        polygons = [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
+        if not polygons or any(not polygon for polygon in polygons):
+            return None
+        for polygon in polygons:
+            for ring in polygon:
+                if len(ring) < 4 or ring[0] != ring[-1] or any(len(point) != 2 or any(number(v) is None for v in point) for point in ring):
+                    return None
+        return geometry
+    except (sqlite3.Error, ValueError, KeyError, TypeError, IndexError, struct.error):
+        return None
+
+
+def detail(data, identifier, *, include_geometry=True):
     result = record(data, identifier)
     grid = read(data, cases.paths(data, result["case"]).viewer / "grid.json")
     if not all(number(grid.get(key)) is not None for key in ("width", "height", "west", "north", "step")):
@@ -206,12 +237,14 @@ def detail(data, identifier):
         except FileNotFoundError:
             continue
     _, result["infiltration"] = infiltration_layers(Path(data), identifier, result["case"], result["settings"], result["grid"])
+    if include_geometry:
+        result["catchment_geometry"] = catchment_geometry(data, result["case"])
     result.update(layers=layers, has_maximum=(root / "maximum_depth.f32.gz").is_file())
     return result
 
 
 def frame(data, identifier, key, index):
-    result = detail(data, identifier)
+    result = detail(data, identifier, include_geometry=False)
     if key in INFILTRATION:
         workspace = Path(data)
         root, info = infiltration_layers(workspace, identifier, result["case"], result["settings"], result["grid"])
@@ -248,7 +281,7 @@ def outlet(data, identifier):
 
 
 def point(data, identifier, row, column):
-    result = detail(data, identifier)
+    result = detail(data, identifier, include_geometry=False)
     grid = result["grid"]
     if not 0 <= row < grid["height"] or not 0 <= column < grid["width"]:
         raise ValueError("Point is outside the result grid.")

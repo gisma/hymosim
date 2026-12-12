@@ -61,7 +61,7 @@ class TextLibraryTests(unittest.TestCase):
     def test_public_model_help_separates_basic_and_scientific_text_in_both_languages(self):
         editions = [self.catalogs[language]["help"]["public_model"]["topics"] for language in ("en", "de")]
         self.assertEqual(editions[0].keys(), editions[1].keys())
-        self.assertEqual(set(editions[0]), {"itzi", "rain", "infiltration", "maps", "time", "flow", "budget", "soil"})
+        self.assertEqual(set(editions[0]), {"itzi", "rain", "infiltration", "maps", "time", "flow", "budget", "soil", "overview"})
         for topics in editions:
             for topic in topics.values():
                 self.assertTrue(topic["title"])

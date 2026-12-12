@@ -1180,7 +1180,28 @@
     "Latest public model result · {case}: weather run {issued}, valid {start} – {end}, status: {status}": "Letztes öffentliches Modellergebnis · {case}: Wetterlauf {issued}, gültig {start} – {end}, Status: {status}",
     "No completed public forecast model result is available yet.": "Es ist noch kein abgeschlossenes öffentliches Prognose-Modellergebnis verfügbar.",
     "Review required": "Prüfung erforderlich",
-    "Completed": "Abgeschlossen"
+    "Completed": "Abgeschlossen",
+    "All public runs": "Alle öffentlichen Läufe",
+    "Catchments and model runs at a glance": "Einzugsgebiete und Modellläufe im Überblick",
+    "The latest public result for each catchment is selected initially. Choose all runs or individual runs to compare them without recalculation.": "Zu Beginn ist je Einzugsgebiet das neueste öffentliche Ergebnis ausgewählt. Alle oder einzelne Läufe lassen sich ohne Neuberechnung vergleichen.",
+    "Latest per catchment": "Neueste je Einzugsgebiet",
+    "Compare all public runs": "Alle öffentlichen Läufe vergleichen",
+    "Map arrangement": "Kartenanordnung",
+    "Shared overview map": "Gemeinsame Übersichtskarte",
+    "Maps side by side": "Karten nebeneinander",
+    "Static layer · whole run": "Statische Ebene · Gesamtlauf",
+    "Choose individual model runs": "Einzelne Modellläufe auswählen",
+    "These are static maxima or totals over each run, not values at one shared instant. Check each run’s weather issue time and validity. Overlapping catchments can hide one another; use side-by-side maps to compare them. Pan and zoom are linked in the comparison.": "Gezeigt werden statische Maxima oder Summen über den jeweiligen Lauf, keine Werte zu einem gemeinsamen Zeitpunkt. Ausgabezeit und Gültigkeit jedes Wetterlaufs beachten. Überlagerte Einzugsgebiete können einander verdecken; dafür die Karten nebeneinander verwenden. Verschieben und Zoomen sind im Vergleich gekoppelt.",
+    "Shared catchment overview": "Gemeinsame Einzugsgebietsübersicht",
+    "Select at least one public model run.": "Mindestens einen öffentlichen Modelllauf auswählen.",
+    "This layer is unavailable for this run.": "Diese Ebene liegt für diesen Lauf nicht vor.",
+    "Catchment outline unavailable.": "Einzugsgebietsgrenze nicht verfügbar.",
+    "{count} selected runs · static whole-run results · shared colour scale.": "{count} ausgewählte Läufe · statische Gesamtlaufergebnisse · gemeinsame Farbskala.",
+    "Some selected results are unavailable.": "Einige ausgewählte Ergebnisse sind nicht verfügbar.",
+    "The overview could not load every selected result. Reload or choose fewer runs.": "Die Übersicht konnte nicht alle ausgewählten Ergebnisse laden. Neu laden oder weniger Läufe auswählen.",
+    "Updated: {date}": "Aktualisiert: {date}",
+    "Gross precipitation · whole run (mm)": "Bruttoniederschlag · Gesamtlauf (mm)",
+    "Infiltration · whole run (mm)": "Infiltration · Gesamtlauf (mm)"
   },
   "issues": {
     "unverified_assignment": "Assignment not verified",
@@ -2348,6 +2369,27 @@
             {
               "label": "Green-Ampt-Verfahren und Parameterreferenz",
               "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+            }
+          ]
+        },
+        "overview": {
+          "title": "Gebietsübersicht und Laufvergleich",
+          "basic": [
+            "Zu Beginn wird je Einzugsgebiet das neueste zulässige öffentliche Ergebnis gezeigt. Diese Ergebnisse können aus unterschiedlichen Wetterläufen stammen. Gültigkeit und Prüfstatus bleiben je Lauf angegeben.",
+            "Alle öffentlichen Läufe vergleichen öffnet getrennte Karten. Einzelne Läufe können abgewählt werden. Farbskala, Startausschnitt, Verschieben und Zoomen sind gemeinsam; überlagerte Wassermengen werden nicht addiert. Diese Ebenen sind statische Maxima oder Summen über den vollständigen Lauf. Ein Maximum kann in jeder Zelle zu einem anderen Zeitpunkt auftreten. Die Übersicht ist keine Animation zu einer gemeinsamen UTC-Zeit; die Zeitreihe findet sich in der Einzelkarte."
+          ],
+          "science": [
+            "Die Raster verbleiben auf ihren vorbereiteten EPSG:25832-Gittern. Sie werden ohne Neurasterung oder Modellrechnung gemeinsam gezeichnet. Nur die Einzugsgebietsgeometrie eines freigegebenen Ergebnispakets wird ausgegeben; Messstellenattribute sowie private und unfertige Läufe bleiben ausgeschlossen.",
+            "Die gemeinsame Wassertiefenskala kann oberhalb ihres letzten Skalenwerts sättigen, ebenso wie die Einzelansicht. Niederschlagssummen erhalten eine gemeinsame Skala aus den ausgewählten verfügbaren Bildern. Fehlende Ebenen oder Grenzen werden benannt und nicht ergänzt."
+          ],
+          "sources": [
+            {
+              "label": "Itzï-Dokumentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            },
+            {
+              "label": "HLNUG-BFD50-Bodenkarten",
+              "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
             }
           ]
         }

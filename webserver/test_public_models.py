@@ -3,6 +3,7 @@ from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
 import struct
+import sqlite3
 import tempfile
 import threading
 import unittest
@@ -62,6 +63,34 @@ class PublicModelTests(unittest.TestCase):
         (root / "layer.json").write_text(json.dumps(metadata))
         with self.assertRaisesRegex(ValueError, "bounds"):
             public_models.detail(self.data, self.run)
+
+    def test_overview_exposes_only_the_admitted_catchment_geometry(self):
+        domain = self.data/"derived/domain/101"
+        domain.mkdir(parents=True)
+        points = [(400000.,5600000.),(400020.,5600000.),(400020.,5599990.),(400000.,5600000.)]
+        blob = (b"GP"+bytes([0,1])+struct.pack("<i",25832)
+                +struct.pack("<BIII",1,3,1,len(points))
+                +b"".join(struct.pack("<dd",*point) for point in points))
+        path = domain/"domain.gpkg"
+        with sqlite3.connect(path) as db:
+            db.execute("CREATE TABLE gpkg_geometry_columns (table_name, column_name, srs_id)")
+            db.execute("INSERT INTO gpkg_geometry_columns VALUES ('catchment','geom',25832)")
+            db.execute("CREATE TABLE catchment (geom BLOB, private_note)")
+            db.execute("INSERT INTO catchment VALUES (?,'CANARY')",(blob,))
+            db.execute("CREATE TABLE measurement_site (private_note)")
+            db.execute("INSERT INTO measurement_site VALUES ('CANARY')")
+        result = public_models.detail(self.data,self.run)
+        self.assertEqual(result["catchment_geometry"]["type"],"Polygon")
+        self.assertEqual(result["catchment_geometry"]["coordinates"][0][1],[400020.,5600000.])
+        self.assertNotIn("CANARY",json.dumps(result))
+        self.assertNotIn("catchment_geometry",public_models.detail(self.data,self.run,include_geometry=False))
+        with sqlite3.connect(path) as db:
+            db.execute("UPDATE gpkg_geometry_columns SET srs_id=4326")
+        self.assertIsNone(public_models.detail(self.data,self.run)["catchment_geometry"])
+        self.job["private_inputs"]=True
+        (self.result.parent/"status.json").write_text(json.dumps(self.job))
+        self.assertEqual(public_models.listing(self.data)["runs"],[])
+        with self.assertRaises(ValueError):public_models.detail(self.data,self.run)
 
     def test_weather_check_does_not_claim_a_new_model_result(self):
         self.product.write_text(json.dumps({"source":"icon_forecast",

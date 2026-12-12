@@ -1180,7 +1180,28 @@
     "Latest public model result · {case}: weather run {issued}, valid {start} – {end}, status: {status}": "Latest public model result · {case}: weather run {issued}, valid {start} – {end}, status: {status}",
     "No completed public forecast model result is available yet.": "No completed public forecast model result is available yet.",
     "Review required": "Review required",
-    "Completed": "Completed"
+    "Completed": "Completed",
+    "All public runs": "All public runs",
+    "Catchments and model runs at a glance": "Catchments and model runs at a glance",
+    "The latest public result for each catchment is selected initially. Choose all runs or individual runs to compare them without recalculation.": "The latest public result for each catchment is selected initially. Choose all runs or individual runs to compare them without recalculation.",
+    "Latest per catchment": "Latest per catchment",
+    "Compare all public runs": "Compare all public runs",
+    "Map arrangement": "Map arrangement",
+    "Shared overview map": "Shared overview map",
+    "Maps side by side": "Maps side by side",
+    "Static layer · whole run": "Static layer · whole run",
+    "Choose individual model runs": "Choose individual model runs",
+    "These are static maxima or totals over each run, not values at one shared instant. Check each run’s weather issue time and validity. Overlapping catchments can hide one another; use side-by-side maps to compare them. Pan and zoom are linked in the comparison.": "These are static maxima or totals over each run, not values at one shared instant. Check each run’s weather issue time and validity. Overlapping catchments can hide one another; use side-by-side maps to compare them. Pan and zoom are linked in the comparison.",
+    "Shared catchment overview": "Shared catchment overview",
+    "Select at least one public model run.": "Select at least one public model run.",
+    "This layer is unavailable for this run.": "This layer is unavailable for this run.",
+    "Catchment outline unavailable.": "Catchment outline unavailable.",
+    "{count} selected runs · static whole-run results · shared colour scale.": "{count} selected runs · static whole-run results · shared colour scale.",
+    "Some selected results are unavailable.": "Some selected results are unavailable.",
+    "The overview could not load every selected result. Reload or choose fewer runs.": "The overview could not load every selected result. Reload or choose fewer runs.",
+    "Updated: {date}": "Updated: {date}",
+    "Gross precipitation · whole run (mm)": "Gross precipitation · whole run (mm)",
+    "Infiltration · whole run (mm)": "Infiltration · whole run (mm)"
   },
   "issues": {
     "unverified_assignment": "Assignment not verified",
@@ -2348,6 +2369,27 @@
             {
               "label": "Green-Ampt method and parameter reference",
               "url": "https://www.hec.usace.army.mil/confluence/rasdocs/ras1dtechref/latest/overview-of-optional-capabilities/modeling-precipitation-and-infiltration/green-ampt"
+            }
+          ]
+        },
+        "overview": {
+          "title": "Catchment overview and run comparison",
+          "basic": [
+            "The initial selection shows the latest eligible public result per catchment. These results may use different weather issue times. Each run keeps its own validity and review status.",
+            "Compare all public runs opens separate maps. You can deselect individual runs. The maps share a colour scale, initial extent, pan and zoom; they do not add overlapping water amounts. These layers are static maxima or totals over the complete run. A maximum can occur at a different time in each cell. The overview is not an animation at one simultaneous UTC time; use the individual result map for that run’s time series."
+          ],
+          "science": [
+            "Raster results stay on their prepared EPSG:25832 grids. The overview draws them together without regridding or new model execution. Only the catchment geometry from an admitted result’s prepared package is projected; measurement-site attributes and private/unfinished jobs are excluded.",
+            "A shared depth scale can saturate above its top tick, just as in the individual view. Rainfall totals use one scale derived across the selected available frames. Missing layers or boundaries are labelled rather than inferred."
+          ],
+          "sources": [
+            {
+              "label": "Itzï documentation",
+              "url": "https://itzi.readthedocs.io/en/stable/"
+            },
+            {
+              "label": "HLNUG BFD50 soil maps",
+              "url": "https://www.hlnug.de/themen/boden/information/bodenflaechenkataster-und-kartenwerke/bfd50"
             }
           ]
         }

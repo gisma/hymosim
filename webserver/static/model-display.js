@@ -106,6 +106,14 @@ const tileLonLat = (x, y, z) => { const n = 2 ** z; return [x / n * 360 - 180, M
 const lonLatTile = (lon, lat, z) => { const n = 2 ** z, r = lat * Math.PI / 180; return [(lon + 180) / 360 * n, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n]; };
 
 // ------------------------------------------------------------------ zoomable map
+function rasterImage(grid, values, color) {
+    const off = document.createElement("canvas"); off.width = grid.width; off.height = grid.height;
+    const img = off.getContext("2d").createImageData(grid.width, grid.height);
+    for (let i = 0; i < values.length; i++) { const v = values[i]; if (v === -9999 || !Number.isFinite(v)) continue; const [r, g, b, a] = color(v); img.data[4 * i] = r; img.data[4 * i + 1] = g; img.data[4 * i + 2] = b; img.data[4 * i + 3] = a; }
+    off.getContext("2d").putImageData(img, 0, 0);
+    return off;
+}
+
 class MapView {
   constructor(canvas, opts = {}) {
     mapViews.add(this); this.c = canvas; this.ctx = canvas.getContext("2d"); this.box = canvas.parentElement; this.tip = this.box.querySelector(".maptip");
@@ -113,7 +121,7 @@ class MapView {
     canvas.addEventListener("wheel", e => { e.preventDefault(); const [px, py] = this.px(e); this.zoomAt(px, py, e.deltaY < 0 ? 1.25 : 0.8); }, {passive: false});
     canvas.addEventListener("pointerdown", e => { this.drag = {x: e.clientX, y: e.clientY, ox: this.ox, oy: this.oy, moved: false}; canvas.setPointerCapture(e.pointerId); canvas.classList.add("dragging"); });
     canvas.addEventListener("pointermove", e => {
-      if (this.drag) { const s = this.c.width / this.c.getBoundingClientRect().width; const dx = (e.clientX - this.drag.x) * s, dy = (e.clientY - this.drag.y) * s; if (Math.abs(dx) + Math.abs(dy) > 3) this.drag.moved = true; this.ox = this.drag.ox + dx; this.oy = this.drag.oy + dy; this.draw(); }
+      if (this.drag) { const s = this.c.width / this.c.getBoundingClientRect().width; const dx = (e.clientX - this.drag.x) * s, dy = (e.clientY - this.drag.y) * s; if (Math.abs(dx) + Math.abs(dy) > 3) this.drag.moved = true; this.ox = this.drag.ox + dx; this.oy = this.drag.oy + dy; this.draw(); this.opts.onViewChange?.(this); }
       this.hover(e);
     });
     canvas.addEventListener("pointerup", e => { const d = this.drag; this.drag = null; canvas.classList.remove("dragging"); if (d && !d.moved && this.opts.onClick) this.opts.onClick(this.world(...this.px(e)), this); });
@@ -130,7 +138,8 @@ class MapView {
     const show = open => { body.hidden = !open; uiText(toggle, () => (open ? T("Layers ▴") : T("Layers ▾"))); };
     show(false);
     toggle.addEventListener("click", () => show(body.hidden));
-    document.addEventListener("pointerdown", e => { if (!panel.contains(e.target) && !e.target.closest("#field-help")) show(false); });
+    this.dismissLayers = e => { if (!panel.contains(e.target) && !e.target.closest("#field-help")) show(false); };
+    document.addEventListener("pointerdown", this.dismissLayers);
     const base = panel.querySelector("select"), [bgo, op] = panel.querySelectorAll("input");
     base.replaceChildren(...Object.entries(BASEMAPS).map(([k, v]) => option(() => T(v.name), k))); base.value = this.basemap;
     base.addEventListener("change", () => { this.basemap = base.value; this.draw(); show(false); });
@@ -140,6 +149,7 @@ class MapView {
     this.box.append(panel);
     if (typeof workspaceHelp !== "undefined") workspaceHelp.attach(panel);
   }
+  dispose() { document.removeEventListener("pointerdown", this.dismissLayers); mapViews.delete(this); }
   drawTiles(ctx, source, alpha) {
     if (!source || !source.url || !this.bounds || alpha <= 0) return;
     const W = this.c.width, H = this.c.height, mpp = 1 / this.scale();
@@ -161,17 +171,14 @@ class MapView {
   }
   px(e) { const r = this.c.getBoundingClientRect(); return [(e.clientX - r.left) * this.c.width / r.width, (e.clientY - r.top) * this.c.height / r.height]; }
   setBounds(b) { this.bounds = b; this.reset(); }
-  reset() { if (!this.bounds) return; const [x0, y0, x1, y1] = this.bounds; this.base = Math.min((this.c.width - 30) / (x1 - x0), (this.c.height - 30) / (y1 - y0)); this.k = 1; this.ox = (this.c.width - (x1 - x0) * this.base) / 2; this.oy = (this.c.height - (y1 - y0) * this.base) / 2; this.draw(); }
+  reset() { if (!this.bounds) return; const [x0, y0, x1, y1] = this.bounds; this.base = Math.min((this.c.width - 30) / (x1 - x0), (this.c.height - 30) / (y1 - y0)); this.k = 1; this.ox = (this.c.width - (x1 - x0) * this.base) / 2; this.oy = (this.c.height - (y1 - y0) * this.base) / 2; this.draw(); this.opts.onViewChange?.(this); }
   scale() { return this.base * this.k; }
   sx(x) { return this.ox + (x - this.bounds[0]) * this.scale(); }
   sy(y) { return this.oy + (this.bounds[3] - y) * this.scale(); }
   world(px, py) { return [this.bounds[0] + (px - this.ox) / this.scale(), this.bounds[3] - (py - this.oy) / this.scale()]; }
-  zoomAt(px, py, f) { const [wx, wy] = this.world(px, py); this.k = Math.min(200, Math.max(0.5, this.k * f)); this.ox = px - (wx - this.bounds[0]) * this.scale(); this.oy = py - (this.bounds[3] - wy) * this.scale(); this.draw(); }
+  zoomAt(px, py, f) { const [wx, wy] = this.world(px, py); this.k = Math.min(200, Math.max(0.5, this.k * f)); this.ox = px - (wx - this.bounds[0]) * this.scale(); this.oy = py - (this.bounds[3] - wy) * this.scale(); this.draw(); this.opts.onViewChange?.(this); }
   setRaster(grid, values, color, unit, background = false) {
-    const off = document.createElement("canvas"); off.width = grid.width; off.height = grid.height;
-    const img = off.getContext("2d").createImageData(grid.width, grid.height);
-    for (let i = 0; i < values.length; i++) { const v = values[i]; if (v === -9999 || !Number.isFinite(v)) continue; const [r, g, b, a] = color(v); img.data[4 * i] = r; img.data[4 * i + 1] = g; img.data[4 * i + 2] = b; img.data[4 * i + 3] = a; }
-    off.getContext("2d").putImageData(img, 0, 0);
+    const off = rasterImage(grid, values, color);
     this[background ? "backgroundRaster" : "raster"] = {grid, values, off, unit};
     const b = [grid.west, grid.north - grid.height * grid.step, grid.west + grid.width * grid.step, grid.north];
     if (!this.bounds || this.bounds.join() !== b.join()) this.setBounds(b); else this.draw();

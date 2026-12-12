@@ -41,12 +41,13 @@ async function loadModels() {
     return parts.join(' · ');
   });
   renderModelView();
+  modelOverview.update(runs);
 }
 function renderModelView() {
   const latest = new Map();
   for(const row of runs.filter(row=>row.quantity_type==='forecast' && Date.parse(row.end_utc)>Date.now()).sort((a,b)=>String(b.input.forecast_reference_time_utc).localeCompare(String(a.input.forecast_reference_time_utc)))) if(!latest.has(row.case))latest.set(row.case,row);
   const forecast = $('result-view').value==='forecast';
-  visibleRuns = forecast ? [...latest.values()] : runs.filter(row=>latest.get(row.case)?.id!==row.id).sort((a,b)=>(a.settings.model==='itzi'?0:1)-(b.settings.model==='itzi'?0:1) || String(b.updated_utc).localeCompare(String(a.updated_utc)));
+  visibleRuns = forecast ? [...latest.values()] : runs.filter(row=>$('result-view').value==='all'||latest.get(row.case)?.id!==row.id).sort((a,b)=>(a.settings.model==='itzi'?0:1)-(b.settings.model==='itzi'?0:1) || String(b.updated_utc).localeCompare(String(a.updated_utc)));
   const previous=$('result-case').value, cases=[...new Set(visibleRuns.map(run=>run.case))];
   $('result-case').replaceChildren(...cases.map(caseId=>option(()=>visibleRuns.find(row=>row.case===caseId)?.catchment_name || T('Model catchment {case}',{case:caseId.replace(/^station_/,'')}),caseId)));
   if(cases.includes(previous))$('result-case').value=previous;
@@ -167,7 +168,106 @@ async function selectModelPoint(x,y){
     chart($('result-point-depth'),depth?[{x:depth.times.map(Date.parse),y:depth.values,color:'#126dc2'}]:[],{xlabel:dateLabel,ytitle:T('Water depth (m)')});
   }catch(error){showModelError(error);}
 }
-$('result-view').value = new URLSearchParams(location.search).get('view')==='history' ? 'history' : 'forecast';
+// Static prepared results share one CRS and colour scale; no model inputs are changed.
+const modelOverview = (() => {
+  let records = [], selected = new Set(), mode = 'latest', revision = 0, entries = [], comparisonMaps = [];
+  const colours = PALETTE;
+  const layers = {maximum:'Maximum water depth',rain_gross_total:'Gross precipitation · whole run (mm)',rain_effective_total:'Effective rainfall · whole run (mm)',infiltration_total:'Infiltration · whole run (mm)'};
+  const title = run => (run.catchment_name || run.case) + ' · ' + run.id.slice(0,8);
+  const stamp = run => run.input.forecast_reference_time_utc || run.updated_utc || '';
+  const map = new MapView($('overview-map'), {basemap:'osm',overlay:drawOverview,onClick:point=>{
+    const hit=[...entries].reverse().find(entry=>contains(entry.detail,point));
+    if(hit)focusRun(hit.detail);
+  }});
+  function latestIds(){const found=new Map();for(const run of [...records].sort((a,b)=>stamp(b).localeCompare(stamp(a))))if(!found.has(run.case))found.set(run.case,run.id);return new Set(found.values());}
+  function focusRun(run){
+    $('result-view').value='all';renderModelView();$('result-case').value=run.case;fillRuns();$('result-run').value=run.id;
+    openPublicModel(run.id).catch(showModelError);$('model-detail').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function rings(detail){const g=detail.catchment_geometry;return g?.type==='Polygon'?[g.coordinates]:g?.type==='MultiPolygon'?g.coordinates:[];}
+  function inside(ring,[x,y]){let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)yes=!yes;}return yes;}
+  function contains(detail,point){return rings(detail).some(polygon=>inside(polygon[0],point)&&!polygon.slice(1).some(ring=>inside(ring,point)));}
+  function outline(ctx,view,entry,index,fill=false){
+    ctx.save();ctx.globalAlpha=1;ctx.strokeStyle=colours[index%colours.length];ctx.lineWidth=2;
+    for(const polygon of rings(entry.detail)){
+      ctx.beginPath();for(const ring of polygon)ring.forEach(([x,y],i)=>{i?ctx.lineTo(view.sx(x),view.sy(y)):ctx.moveTo(view.sx(x),view.sy(y));});
+      ctx.closePath();if(fill){ctx.fillStyle=colours[index%colours.length]+'12';ctx.fill('evenodd');}else ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawOverview(ctx,view){
+    entries.forEach((entry,index)=>outline(ctx,view,entry,index,true));
+    for(const entry of entries)if(entry.off){const g=entry.detail.grid;ctx.imageSmoothingEnabled=false;ctx.drawImage(entry.off,view.sx(g.west),view.sy(g.north),g.width*g.step*view.scale(),g.height*g.step*view.scale());}
+    entries.forEach((entry,index)=>outline(ctx,view,entry,index));
+  }
+  function choices(){
+    const box=$('overview-runs');box.replaceChildren();
+    for(const run of records){
+      const label=make('label'),check=make('input');check.type='checkbox';check.value=run.id;check.checked=selected.has(run.id);
+      check.addEventListener('change',()=>{mode='custom';check.checked?selected.add(run.id):selected.delete(run.id);render().catch(failed);});
+      label.append(check,make('span',()=>title(run)+' · '+T(run.quantity_type==='forecast'?'Forecast issued: {date}':'Updated: {date}',{date:utc(stamp(run))+' UTC'})+' · '+T(run.status==='review'?'Review required':'Completed')));box.append(label);
+    }
+  }
+  function failed(error){uiText($('overview-status'),T('The overview could not load every selected result. Reload or choose fewer runs.'));console.error(error);}
+  async function render(){
+    const request=++revision,key=$('overview-layer').value,chosen=records.filter(run=>selected.has(run.id));
+    for(const previous of comparisonMaps)previous.dispose();comparisonMaps=[];$('overview-comparison').replaceChildren();
+    entries=[];map.raster=null;map.bounds=null;map.draw();
+    $('overview-card').hidden=!records.length;
+    if(!chosen.length){uiText($('overview-status'),T('Select at least one public model run.'));return;}
+    uiText($('overview-status'),T('Loading selected layer…'));
+    const loaded=[],errors=[];
+    // Sequential reads limit simultaneous decompression and allow selection cancellation.
+    for(const run of chosen){
+      if(request!==revision)return;
+      try{
+        const detail=await modelRequest(publicEndpoint(run.id));
+        let values=null;
+        if(key==='maximum'?detail.has_maximum:detail.layers[key])values=await modelRequest(publicEndpoint(run.id)+'/frame/'+key+'/0',true);
+        if(request!==revision)return;
+        loaded.push({detail,values});
+      }catch(error){errors.push(run.id);}
+    }
+    if(request!==revision)return;
+    entries=loaded;
+    if(!loaded.length){failed(Error('No selected result loaded'));return;}
+    let maximum=key==='maximum'?1:1;
+    if(key!=='maximum')for(const entry of entries)if(entry.values)for(const value of entry.values)if(Number.isFinite(value)&&value!==-9999)maximum=Math.max(maximum,value);
+    const stops=key==='maximum'?DEPTH_COLORS:[[0,[238,249,246,245]],[maximum/2,[74,173,168,255]],[maximum,[11,80,107,255]]];
+    const colour=ramp(stops),unit=key==='maximum'?'m':'mm';
+    const bounds=entries.map(({detail:{grid:g}})=>[g.west,g.north-g.height*g.step,g.west+g.width*g.step,g.north]);
+    const union=[Math.min(...bounds.map(b=>b[0])),Math.min(...bounds.map(b=>b[1])),Math.max(...bounds.map(b=>b[2])),Math.max(...bounds.map(b=>b[3]))];
+    for(const entry of entries)if(entry.values)entry.off=rasterImage(entry.detail.grid,entry.values,colour);
+    map.setBounds(union);scaleBar($('overview-scale'),stops,unit,T(layers[key]));
+    const legend=$('overview-legend');legend.replaceChildren();
+    entries.forEach((entry,index)=>{
+      const run=entry.detail,row=make('div',undefined,'overview-run'),marker=make('span','●');marker.style.color=colours[index%colours.length];
+      const button=make('button',()=>title(run),'button secondary');button.type='button';button.addEventListener('click',()=>focusRun(run));
+      const info=make('span',()=>T('Whole run: {start} – {end} UTC',{start:utc(run.start_utc),end:utc(run.end_utc)})+' · '+T(run.status==='review'?'Review required':'Completed')+(run.input.forecast_reference_time_utc?' · '+T('Forecast issued: {date}',{date:utc(run.input.forecast_reference_time_utc)+' UTC'}):''));
+      row.append(marker,button,info);
+      if(!entry.values)row.append(make('strong',T('This layer is unavailable for this run.')));
+      if(!run.catchment_geometry)row.append(make('span',T('Catchment outline unavailable.')));
+      legend.append(row);
+      if($('overview-layout').value!=='comparison')return;
+      const card=make('section',undefined,'overview-comparison-card');card.append(make('h3',()=>title(run)),make('p',()=>T('Whole run: {start} – {end} UTC',{start:utc(run.start_utc),end:utc(run.end_utc)})));
+      const box=make('div',undefined,'mapbox'),canvas=make('canvas');canvas.width=1000;canvas.height=520;uiText(canvas,()=>title(run),'aria-label');box.append(canvas,make('div',undefined,'maptip'));card.append(box);$('overview-comparison').append(card);
+      const view=new MapView(canvas,{basemap:'osm',overlay:(ctx,v)=>outline(ctx,v,entry,index),onClick:()=>focusRun(run)});
+      if(entry.values)view.setRaster(run.grid,entry.values,colour,unit);else card.append(make('p',T('This layer is unavailable for this run.')));
+      view.setBounds(union);comparisonMaps.push(view);
+    });
+    for(const view of comparisonMaps)view.opts.onViewChange=source=>{for(const other of comparisonMaps)if(other!==source){other.k=source.k;other.ox=source.ox;other.oy=source.oy;other.draw();}};
+    $('overview-shared').hidden=$('overview-layout').value==='comparison';
+    $('overview-comparison').hidden=$('overview-layout').value!=='comparison';
+    uiText($('overview-status'),()=>T('{count} selected runs · static whole-run results · shared colour scale.',{count:entries.length})+(errors.length?' '+T('Some selected results are unavailable.') :''));
+  }
+  $('overview-latest').addEventListener('click',()=>{mode='latest';selected=latestIds();choices();render().catch(failed);});
+  $('overview-all').addEventListener('click',()=>{mode='all';selected=new Set(records.map(run=>run.id));$('overview-layout').value='comparison';choices();render().catch(failed);});
+  $('overview-layer').addEventListener('change',()=>render().catch(failed));
+  $('overview-layout').addEventListener('change',()=>render().catch(failed));
+  return {update(next){records=next;if(mode==='latest')selected=latestIds();else if(mode==='all')selected=new Set(records.map(run=>run.id));else selected=new Set([...selected].filter(id=>records.some(run=>run.id===id)));choices();render().catch(failed);}};
+})();
+
+$('result-view').value = ['history','all'].includes(new URLSearchParams(location.search).get('view')) ? new URLSearchParams(location.search).get('view') : 'forecast';
 $('result-view').addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('view',$('result-view').value);history.replaceState(null,'',url);renderModelView();});
 setInterval(()=>{if(!document.hidden)loadModels().catch(showModelError);},60000);
 $('result-case').addEventListener('change',fillRuns);

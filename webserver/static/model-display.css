@@ -106,3 +106,13 @@
   .casebar label { display: grid; gap: .25rem; font-size: .85rem; color: var(--muted); font-weight: 650; }
   .casebar select { font: inherit; padding: .45rem .5rem; border: 1px solid #b9c8d8; border-radius: .45rem; background: #fff; min-width: min(18rem, 100%); }
   .flag { display: block; font-size: .8rem; color: var(--muted); }
+
+#overview-runs { display:grid; gap:.5rem; max-height:18rem; overflow:auto; margin:.8rem 0; }
+#overview-runs label { display:flex; gap:.6rem; align-items:start; font-size:.86rem; }
+#overview-runs input { flex:none; margin-top:.3rem; }
+#overview-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:0 1.3rem; }
+#overview-comparison[hidden], #overview-shared[hidden] { display:none; }
+.overview-comparison-card { min-width:0; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+.overview-comparison-card h3,.overview-comparison-card p { margin:.6rem .8rem; overflow-wrap:anywhere; }
+.overview-run { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.45rem 0; border-bottom:1px solid var(--line); font-size:.86rem; }
+@media (max-width:800px) { #overview-comparison { grid-template-columns:1fr; } }

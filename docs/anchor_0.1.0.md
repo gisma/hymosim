@@ -19,6 +19,10 @@ or DOI is implied. Chris Reudenbach is the sole current core software author.
 - Standalone terrain, event-field, structure and Itzi entry points now share
   `HYMOSIM_DATA` (with the old data variable as fallback), rather than assuming a
   neighboring regional data folder.
+- The public catchment overview shows the latest eligible result per catchment
+  and selectable static whole-run comparisons with linked map navigation and a
+  common colour scale. Only admitted catchment geometry is projected; unavailable
+  layers are labelled. EN/DE overview help explains maxima, totals and run timing.
 - The public model status separates the last checked weather run from the latest
   eligible model result per catchment. A below-threshold check says that it started
   no new model. Private and unfinished jobs are excluded from this summary.
@@ -58,7 +62,7 @@ steps and access-session lifetime are separate concerns.
 
 | Check | Result and limits |
 |---|---|
-| Generic core regression | 184 tests, 34 modules; zero failures, errors or skips; ambient application/adapter selection removed |
+| Generic core regression | 185 tests, 34 modules; zero failures, errors or skips; ambient application/adapter selection removed |
 | Independent/common installation | Four fresh regular-package scenarios: core, MeteoDock, application with core, combined; five generic/regional instances; source copies hidden during runtime |
 | Installed workspace | Actual setup, persisted context, login, allowlisted APIs and selected EN/DE manual/PDF routes passed; no production account store used |
 | Released adapter | Exact MeteoDock 0.1.0 wheel SHA256 `1b8057b7219b4a3c69bc0225fddf22b5fd7df797c29c1434d02d4e0e2b1209d0` used; no source reconstruction substituted |
